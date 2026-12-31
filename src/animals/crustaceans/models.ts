@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { type Model, texture } from '../../engine/index.ts';
-import { BODY, CLAW, CLUB, EYE, FEELER, FLAP, LEG, type Paint, Rig, SOFT, TEX, type V3, col, flat, mesh, model, wob } from './rig.ts';
+import { BODY, CLAW, CLUB, col, EYE, FEELER, FLAP, flat, LEG, mesh, model, type Paint, Rig, SOFT, TEX, type V3, wob } from './rig.ts';
 
 const mix = (a: THREE.Color, b: THREE.Color, k: number) => a.clone().lerp(b, THREE.MathUtils.clamp(k, 0, 1)), S = THREE.MathUtils.smoothstep;
 const BLACK = flat('#07080a');
@@ -16,6 +16,7 @@ export async function crab(o: CrabLook): Promise<Model> {
   const [g, [map, normalMap]] = await Promise.all([mesh('crab'), tex('crab')]), r = new Rig(), lift = .16, L = o.legs ?? 1;
   r.scan(g, new THREE.Matrix4().makeTranslation(0, lift, 0), (p, n) => { const k = S(p.x, .19, .23) * (Math.abs(p.z) < .6 ? 1 : 0), tip = S(.17 - Math.abs(p.z), 0, .1) * S(p.x, .25, .28); return k > .5 || Math.abs(p.z) > .24 ? o.claw(p, tip) : o.shell(p, n.y); },
     p => { const c = Math.max(S(p.x, .18, .30), S(Math.abs(p.z), .24, .36) * S(p.x, .05, .15)); return c > 0 ? [CLAW, 0, c, Math.sign(p.z)] : [BODY, 0, 0, 0]; });
+  r.close(g, new THREE.Matrix4().makeTranslation(0, lift, 0), c => new THREE.Vector3(.02, lift + .02, Math.sign(c.z) * .125), p => o.shell(p, -.3).clone().multiplyScalar(.6));
   for (const s of [1, -1]) {
     [[.07, 26], [.01, 5], [-.05, -16], [-.105, -42]].forEach(([x, a], i) => { const q = a * Math.PI / 180, l = [.92, 1, 1, .86][i] * L, X = (d: number) => x + Math.sin(q) * d * l, Z = (d: number) => s * (.15 + Math.cos(q) * d * l); leg(r, [x, lift - .03, s * .13], [X(.17), lift + .10, Z(.17)], [X(.27), lift + .03, Z(.27)], [X(.37), 0, Z(.36)], .021, i * 2.4 + (s > 0 ? 0 : Math.PI), s, o.leg); });
     r.tube([[.155, lift + .035, s * .045], [.185, lift + .06, s * .052]], [[.010, .010], [.011, .011]], { kind: EYE, side: s, w: () => 1, paint: p => o.shell(p, 1), sides: 6 }).blob([.19, lift + .069, s * .053], [.015, .017, .015], { kind: EYE, side: s, w: 1, paint: BLACK });

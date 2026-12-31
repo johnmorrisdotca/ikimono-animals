@@ -41,6 +41,19 @@ export class Rig {
     for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i); z.fromBufferAttribute(n, i); P.push(q.x, q.y, q.z); const c = paint(q, z); C.push(c.r, c.g, c.b); R.push(...rig(q)); }
     this.add(P, C, R, [...h.index!.array], n.array, textured ? h.getAttribute('uv').array : undefined); return this;
   }
+  /** Closes the large openings of a scan, such as the sockets where its legs were, with skin that runs in to a point inside. */
+  close(g: THREE.BufferGeometry, m: THREE.Matrix4, inside: (middle: THREE.Vector3) => THREE.Vector3, paint: (p: THREE.Vector3) => THREE.Color, least = 20) {
+    const p = g.getAttribute('position'), ix = g.index!.array, ids = new Map<string, number>(), at: THREE.Vector3[] = [], edges = new Map<number, number[]>(), used = new Set<string>();
+    const id = (i: number) => { const v = new THREE.Vector3().fromBufferAttribute(p, i), k = `${v.x.toFixed(4)} ${v.y.toFixed(4)} ${v.z.toFixed(4)}`; let n = ids.get(k); if (n === undefined) { n = at.length; ids.set(k, n); at.push(v.applyMatrix4(m)); } return n; };
+    const T = Array.from(ix, id); for (let i = 0; i < T.length; i++) used.add(`${T[i]} ${T[i % 3 === 2 ? i - 2 : i + 1]}`);
+    for (const e of used) { const [a, b] = e.split(' ').map(Number); if (a !== b && !used.has(`${b} ${a}`)) { edges.set(a, [...(edges.get(a) ?? []), b]); if (!edges.has(b)) edges.set(b, []); } }
+    const group = new Map<number, number>(), find = (a: number): number => { const q = group.get(a) ?? a; return q === a ? a : find(q); }; for (const [a, to] of edges) for (const b of to) group.set(find(a), find(b));
+    const rims = new Map<number, [number, number][]>(); for (const [a, to] of edges) for (const b of to) { const k = find(a); rims.set(k, [...(rims.get(k) ?? []), [a, b]]); }
+    for (const rim of rims.values()) { if (rim.length < least) continue; const mid = new THREE.Vector3(); for (const [a] of rim) mid.addScaledVector(at[a], 1 / rim.length); const c = inside(mid), P: number[] = [], C: number[] = [], R: number[] = [], I: number[] = [];
+      for (const [a, b] of rim) { const n = P.length / 3; for (const v of [at[b], at[a], c]) { P.push(v.x, v.y, v.z); const k = paint(v); C.push(k.r, k.g, k.b); R.push(BODY, 0, 0, 0); } I.push(n, n + 1, n + 2); }
+      this.add(P, C, R, I); }
+    return this;
+  }
   geometry() {
     const g = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', this.P, 3], ['normal', this.N, 3], ['uv', this.U, 2], ['color', this.C, 3], ['aRig', this.R, 4]] as [string, number[], number][]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n)); g.setIndex(this.I); return g;
   }

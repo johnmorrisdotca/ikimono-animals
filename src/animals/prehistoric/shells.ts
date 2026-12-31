@@ -16,6 +16,7 @@ function ammonite() {
   const at = (t: number, v: number, inner = 1): [number, number, number, number] => { const a = (1 - t) * W * 6.28318, r = R0 * Math.exp(-g * a), h = r * .30, w = r * .235, th = v * 6.28318, k = 1 + .035 * Math.cos(a * 34 / 6.28318) * (1 - .6 * Math.max(0, -Math.cos(th))), y = Math.cos(th) * h * k * inner, z = Math.sin(th) * w * k * inner, rad = r - h * .95 + y, an = end - a; return [cx + Math.cos(an) * rad, Math.sin(an) * rad + .04, z, a]; };
   m.grid(230, 16, (t, v) => { const p = at(t, v); return [p[0], p[1], p[2], 0, p[3], v, 0]; });
   m.grid(4, 16, (t, v) => { const p = at(1 - t * .012, v, 1 - .10 * t); return [p[0], p[1], p[2], 1, t, v, 0]; }); // the lip turns in
+  m.grid(7, 12, (t, v) => { const th = t * 3.14159, a = v * 6.28318, r = R0 * Math.exp(-g * W * 6.28318); return [cx + Math.sin(th) * Math.cos(a) * r, .04 + Math.sin(th) * Math.sin(a) * r, Math.cos(th) * r * .3, 0, W * 6.28318, v, 0]; }); // the heart of the spiral is solid
   // head: mantle, two eyes, hood and ten arms
   const c = at(1, .25), c2 = at(1, .75), o = new THREE.Vector3((c[0] + c2[0]) / 2, (c[1] + c2[1]) / 2, 0), an = end, dir = new THREE.Vector3(-Math.sin(an), Math.cos(an), 0), out = new THREE.Vector3(Math.cos(an), Math.sin(an), 0);
   const hr = R0 * .27, wr = R0 * .21;

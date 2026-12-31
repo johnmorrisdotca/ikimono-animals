@@ -1,6 +1,6 @@
+import { type Model, registerSpecies, type Species } from '../../engine/index.ts';
+import { move, type Sits, spawn } from './place.ts';
 import { anemone, clam, cucumber, duster, scanStar, snail, star, turban, urchin } from './shapes.ts';
-import { type Sits, move, spawn } from './place.ts';
-import { type Model, type Species, registerSpecies } from '../../engine/index.ts';
 
 const GROUP = 'On the rocks and sand', mine = new Map<string, Sits>();
 type Extra = Partial<Pick<Species, 'diet' | 'temper' | 'most'>>;

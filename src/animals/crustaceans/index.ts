@@ -1,6 +1,6 @@
-import * as M from './models.ts';
-import { type Species, registerSpecies } from '../../engine/index.ts';
+import { registerSpecies, type Species } from '../../engine/index.ts';
 import { type Gait, move, spawn } from './crawl.ts';
+import * as M from './models.ts';
 
 const G = 'Crabs, shrimp and lobsters';
 const add = (id: string, name: string, latin: string, cm: number, temp: [number, number], model: Species['model'], g: Gait, x: Partial<Species>) =>

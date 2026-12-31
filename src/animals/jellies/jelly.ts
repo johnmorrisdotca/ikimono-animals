@@ -159,7 +159,7 @@ export class Jellies extends Shoal {
   protected override async build() {
     const b = BUILDS[this.s.id]; this.tex = new THREE.DataTexture(new Float32Array(NODES * this.cap * 4), NODES, this.cap, THREE.RGBAFormat, THREE.FloatType); this.tex.needsUpdate = true;
     const col = (h: string) => ({ value: new THREE.Color(h) }), uniforms = { ...water, ...lamps, uPx: PIXELS, tRope: { value: this.tex }, uKind: { value: b.kind }, uHigh: { value: b.high }, uRound: { value: b.round }, uSqueeze: { value: b.squeeze }, uReach: { value: b.reach }, uBody: { value: b.body }, uSkin: col(b.skin), uMark: col(b.mark), uLimb: col(b.limb), uArm: col(b.arm) };
-    const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
+    const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, transparent: true, forceSinglePass: false, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
     return { geo: shape(b), m };
   }
   override async load() {

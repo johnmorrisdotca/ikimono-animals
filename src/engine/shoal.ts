@@ -1,11 +1,11 @@
-import * as THREE from 'three';
 import { mulberry32 } from '@johnmorrisdotca/tane';
-import { type MoveContext, SPECIES, type Species } from './species.ts';
-import { lane } from './lane.ts';
+import * as THREE from 'three';
 import { json, texture } from './assets.ts';
 import { BODIES, bodyGeometry, thinBody } from './bodies.ts';
-import { patch, water } from './water.ts';
+import { lane } from './lane.ts';
 import { NOISE } from './noise.ts';
+import { type MoveContext, SPECIES, type Species } from './species.ts';
+import { patch, water } from './water.ts';
 
 interface SideData { ar: number; top: number[]; bot: number[]; w: number[] }
 interface PlanData { ar: number; g: number; z: number[] }
@@ -20,37 +20,68 @@ function finish(P: number[], U: number[], F: number[], C: number[], I: number[])
   g.setAttribute('aFin', new THREE.Float32BufferAttribute(F, 1)); g.setAttribute('aPec', new THREE.Float32BufferAttribute(C, 3));
   g.setIndex(I); return g;
 }
-/** Builds a rounded, closed body plus thin fins from the outline measured in the photograph. Length 1, head towards +x. */
+/** The back runs smoothly under the fins. The measured outline rises into them, which would make humps, so bumps shorter than a quarter of the body are taken off. */
+function smoothBack(d: SideData): SideData {
+  const near = (a: number[], f: (...n: number[]) => number) => a.map((_, i) => f(...a.slice(Math.max(0, i - Math.round(a.length / 8)), i + Math.round(a.length / 8) + 1))), soft = (a: number[]) => a.map((_, i) => { const n = a.slice(Math.max(0, i - 2), i + 3); return n.reduce((x, y) => x + y) / n.length; });
+  const [up, down] = [Math.max, Math.min], cut = (a: number[], one: typeof up, two: typeof up) => soft(near(near(a, one), two)); return { ar: d.ar, top: cut(d.top, up, down).map((x, i) => up(x, d.top[i])), bot: cut(d.bot, down, up).map((x, i) => down(x, d.bot[i])), w: cut(d.w, down, up).map((x, i) => down(x, d.w[i])) };
+}
+/** Builds a rounded, closed body plus fins, thick at the root, from the outline measured in the photograph. Length 1, head towards +x. */
 function sideGeometry(d: SideData, pec: boolean, fine: 0 | 1 | 2) {
   if (fine < 2) { const n = fine ? 41 : 25, m = d.top.length, thin = (a: number[]) => Array.from({ length: n }, (_, i) => { const x = i / (n - 1) * (m - 1), k = Math.min(m - 2, Math.floor(x)); return a[k] + (a[k + 1] - a[k]) * (x - k); }); d = { ar: d.ar, top: thin(d.top), bot: thin(d.bot), w: thin(d.w) }; }
   const P: number[] = [], U: number[] = [], F: number[] = [], C: number[] = [], I: number[] = [], N = d.top.length, R = [8, 11, 14][fine];
   let cy = 0, cw = 0; for (let i = 0; i < N; i++) { const h = d.bot[i] - d.top[i]; cy += (d.bot[i] + d.top[i]) / 2 * h; cw += h; } cy /= cw;
-  const v = (u: number, t: number, z: number, f: number) => { P.push(u - .5, (cy - t) * d.ar, z); U.push(u, t); F.push(f); C.push(0, 0, 0); };
+  const v = (u: number, t: number, z: number, f: number, m = 0) => { P.push(u - .5, (cy - t) * d.ar, z); U.push(u, t); F.push(f); C.push(0, 0, m); };
   const grid = (cols: number, rows: number, base: number, flip: boolean) => { for (let i = 0; i < cols - 1; i++) for (let j = 0; j < rows - 1; j++) { const a = base + i * rows + j, b = a + rows; flip ? I.push(a, a + 1, b, b, a + 1, b + 1) : I.push(a, b, a + 1, b, b + 1, a + 1); } };
   for (const s of [1, -1]) { const b0 = P.length / 3;
-    for (let i = 0; i < N; i++) for (let j = 0; j < R; j++) { const th = j / (R - 1) * Math.PI, m = (d.top[i] + d.bot[i]) / 2, h = (d.bot[i] - d.top[i]) / 2; v(i / (N - 1), m - Math.cos(th) * h, s * Math.sin(th) ** .85 * d.w[i] * .42, 0); }
+    for (let i = 0; i < N; i++) for (let j = 0; j < R; j++) { const th = j / (R - 1) * Math.PI, m = (d.top[i] + d.bot[i]) / 2, h = (d.bot[i] - d.top[i]) / 2; v(i / (N - 1), m - Math.cos(th) * h, s * Math.sin(th) ** .85 * d.w[i] * .42, 0, m); }
     grid(N, R, b0, s > 0); }
-  const g0 = finish(P, U, F, C, I); g0.computeVertexNormals(); const nor = Array.from(g0.getAttribute('normal').array); 
-  for (const top of [true, false]) { const b0 = P.length / 3; for (let i = 0; i < N; i++) for (let j = 0; j < 4; j++) { const k = j / 3; v(i / (N - 1), top ? d.top[i] * k : 1 - (1 - d.bot[i]) * k, 0, 1); nor.push(0, .25, .97); } grid(N, 4, b0, top); }
+  const g0 = finish(P, U, F, C, I); g0.computeVertexNormals(); const nor = Array.from(g0.getAttribute('normal').array);
+  // where the tail is thinner than a hair its faces have no direction of their own
+  for (let i = 0; i < nor.length; i += 3) if (!(Math.hypot(nor[i], nor[i + 1], nor[i + 2]) > .5)) { nor[i] = nor[i + 1] = 0; nor[i + 2] = i < N * R * 3 ? 1 : -1; }
+  // the two halves share their light along the back and the belly, so no seam shows there
+  for (let i = 0; i < N; i++) for (const j of [0, R - 1]) { const a = (i * R + j) * 3, b = a + N * R * 3, x = nor[a] + nor[b], y = nor[a + 1] + nor[b + 1], l = Math.hypot(x, y); for (const k of [a, b]) { nor[k] = l > .01 ? x / l : 0; nor[k + 1] = l > .01 ? y / l : j ? -1 : 1; nor[k + 2] = 0; } }
+
+  for (const top of [true, false]) for (const s of [1, -1]) { const b0 = P.length / 3; for (let i = 0; i < N; i++) { const h = d.bot[i] - d.top[i], room = top ? d.top[i] : 1 - d.bot[i];
+    for (let j = 0; j < 6; j++) { const k = 1 - (1 - j / 5) ** 2, off = room * (1 - k), t = off - (j === 5 ? h * .08 : 0); v(i / (N - 1), top ? d.top[i] - t : d.bot[i] + t, s * d.w[i] * (.004 + .075 * Math.exp(-off * d.ar * 28)), 1); P[P.length - 2] += (top ? -1 : 1) * Math.min(.009, h * d.ar * .12); nor.push(0, top ? .25 : -.4, s * (top ? .97 : .92)); } } grid(N, 6, b0, top === s > 0); }
   if (pec) { const i = Math.round(N * .70), u = i / (N - 1), t = d.top[i] + (d.bot[i] - d.top[i]) * .62, L = Math.min(.13, (d.bot[i] - d.top[i]) * d.ar * .42);
     for (const s of [1, -1]) { const b0 = P.length / 3; for (let a = 0; a < 6; a++) for (let b = 0; b < 5; b++) { const x = a / 5, y = b / 4 - .5; P.push(u - .5 - x * L, (cy - t) * d.ar + y * L * (.35 + x * .9) - x * L * .25, s * d.w[i] * .47); U.push(x, b / 4); F.push(1); C.push(s, x * L, 1); nor.push(0, 0, s); } grid(6, 5, b0, s > 0); } }
   const g = finish(P, U, F, C, I); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
 }
 /** Rays and turtles: photographed from above, raised from a height map. */
-function planGeometry(d: PlanData) {
-  const P: number[] = [], U: number[] = [], F: number[] = [], C: number[] = [], I: number[] = [], G = d.g;
+/** How solid the photograph is at each point of an n by n grid, 0 to 1. */
+function solidity(map: THREE.Texture, n: number): Float32Array | null {
+  try { const c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true }); c.width = c.height = n * 2; if (!x) return null; x.drawImage(map.image as CanvasImageSource, 0, 0, n * 2, n * 2); const p = x.getImageData(0, 0, n * 2, n * 2).data;
+    return Float32Array.from({ length: n * n }, (_, k) => { const i = k % n * 2, j = Math.floor(k / n) * 2, at = (a: number, b: number) => p[((j + b) * n * 2 + i + a) * 4 + 3]; return (at(0, 0) + at(1, 0) + at(0, 1) + at(1, 1)) / 1020; }); } catch { return null; }
+}
+/** Two shells from the height map of a photograph taken from above. They come together near the outline, and a narrow rim along it closes the body. */
+function planGeometry(d: PlanData, map: THREE.Texture) {
+  const P: number[] = [], U: number[] = [], F: number[] = [], C: number[] = [], I: number[] = [], G = d.g, n = G * 2, a = solidity(map, n), z = d.z.slice(), UP = .8, DOWN = .42;
+  const clear = (u: number, t: number) => { if (!a) return 1; const x = THREE.MathUtils.clamp(u * n - .5, 0, n - 1.001), y = THREE.MathUtils.clamp(t * n - .5, 0, n - 1.001), i = Math.floor(x), j = Math.floor(y), p = x - i, q = y - j, k = j * n + i; return (a[k] * (1 - p) + a[k + 1] * p) * (1 - q) + (a[k + n] * (1 - p) + a[k + n + 1] * p) * q; };
+  const v = (u: number, t: number, h: number, f: number) => { P.push(u - .5, h, (t - .5) * d.ar); U.push(u, t); F.push(f); C.push(0, 0, 0); };
+  const near = 5, solid = z.map((_, k) => clear(k % G / (G - 1), Math.floor(k / G) / (G - 1)) > .5);
+  if (a) for (let k = 0; k < z.length; k++) { const i = k % G, j = Math.floor(k / G); let far = near; for (let y = -near; y <= near; y++) for (let x = -near; x <= near; x++) { const X = i + x, Y = j + y; if (X < 0 || Y < 0 || X >= G || Y >= G || !solid[Y * G + X]) far = Math.min(far, Math.hypot(x, y * d.ar)); } z[k] *= .3 + .7 * Math.sqrt(1 - (1 - far / near) ** 2); }
   for (const s of [1, -1]) { const b0 = P.length / 3;
-    for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) { const u = i / (G - 1), t = j / (G - 1), z = d.z[Math.min(G - 1, j) * G + i]; P.push(u - .5, s * z * (s > 0 ? .8 : .42), (t - .5) * d.ar); U.push(u, t); F.push(s < 0 ? 1 : 0); C.push(0, 0, 0); }
+    for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) v(i / (G - 1), j / (G - 1), s * z[j * G + i] * (s > 0 ? UP : DOWN), s < 0 ? 1 : 0);
     for (let i = 0; i < G - 1; i++) for (let j = 0; j < G - 1; j++) { const a = b0 + i * G + j, b = a + G; s > 0 ? I.push(a, a + 1, b, b, a + 1, b + 1) : I.push(a, b, a + 1, b, b + 1, a + 1); } }
-  const g = finish(P, U, F, C, I); g.computeVertexNormals(); return g;
+  const g0 = finish(P, U, F, C, I); g0.computeVertexNormals(); const nor = Array.from(g0.getAttribute('normal').array);
+  // the height of the shell exactly as its triangles run
+  const high = (u: number, t: number) => { const x = Math.min(u * (G - 1), G - 1.001), y = Math.min(t * (G - 1), G - 1.001), i = Math.floor(x), j = Math.floor(y), p = x - i, q = y - j, k = j * G + i; return p + q < 1 ? z[k] + (z[k + 1] - z[k]) * p + (z[k + G] - z[k]) * q : z[k + G + 1] + (z[k + G] - z[k + G + 1]) * (1 - p) + (z[k + 1] - z[k + G + 1]) * (1 - q); };
+  if (a) for (let i = 0; i < n - 1; i++) for (let j = 0; j < n - 1; j++) {
+    const k = j * n + i, c: [number, number, number][] = [[i, j, a[k]], [i + 1, j, a[k + 1]], [i + 1, j + 1, a[k + n + 1]], [i, j + 1, a[k + n]]], cut: [number, number][] = [];
+    c.forEach((p, m) => { const q = c[(m + 1) % 4]; if (p[2] > .5 !== q[2] > .5) { const w = (.5 - p[2]) / (q[2] - p[2]); cut.push([(p[0] + (q[0] - p[0]) * w + .5) / n, (p[1] + (q[1] - p[1]) * w + .5) / n]); } });
+    for (let m = 0; m + 1 < cut.length; m += 2) { let p = cut[m], q = cut[m + 1]; const slope = (u: number, t: number) => { const e = 1.5 / n, x = clear(u + e, t) - clear(u - e, t), y = (clear(u, t + e) - clear(u, t - e)) / d.ar, l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+      const [x, y] = slope((p[0] + q[0]) / 2, (p[1] + q[1]) / 2); if ((q[1] - p[1]) * d.ar * x - (q[0] - p[0]) * y > 0) [p, q] = [q, p]; const b0 = P.length / 3;
+      for (const e of [p, q]) { const [ex, ey] = slope(e[0], e[1]), h = high(e[0], e[1]) + .0012; for (const [up, f] of [[h * UP, 0], [h * (UP - DOWN) / 2, 0], [h * (UP - DOWN) / 2, 1], [-h * DOWN, 1]]) { v(e[0], e[1], up, f); U[U.length - 2] += ex * 1.6 / n; U[U.length - 1] += ey * 1.6 / n / d.ar; const t = up > h * .5 ? .6 : up < 0 ? -.6 : 0; nor.push(-ex * Math.sqrt(1 - t * t), t, -ey * Math.sqrt(1 - t * t)); } }
+      for (const r of [0, 2]) I.push(b0 + r, b0 + r + 1, b0 + r + 4, b0 + r + 1, b0 + r + 5, b0 + r + 4); } }
+  const g = finish(P, U, F, C, I); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); return g;
 }
 
 const HEAD = /* glsl */`
-attribute float aFin; attribute vec3 aPec; attribute vec4 aSwim; attribute vec3 aTint; varying float vFin, vPec; varying vec3 vTint; varying vec2 vPUv; varying float vBelly;
+attribute float aFin; attribute vec3 aPec; attribute vec4 aSwim; attribute vec3 aTint; varying float vFin, vPec; varying vec3 vTint; varying vec2 vPUv; varying float vBelly, vMid;
 uniform float uWave; uniform float uPlan;`;
 // aSwim: phase, amplitude, bend, spare
 const SWIM_SIDE = /* glsl */`
-  vFin = aFin; vPec = abs(aPec.x); vTint = aTint; vPUv = uv; vBelly = 0.0;
+  vFin = aFin; vPec = abs(aPec.x); vTint = aTint; vPUv = uv; vBelly = 0.0; vMid = aPec.z;
   transformed.y *= 1.0 + aFin*aSwim.w*0.28;
   { float s = clamp(0.5 - transformed.x, 0.0, 1.0);
     if(vPec > 0.5){ float fl = 0.55 + 0.45*sin(aSwim.x*1.7 + aPec.x*0.8 + aPec.y*9.0); transformed.z += aPec.x*aPec.y*(0.25 + fl); transformed.y += aPec.y*0.35*sin(aSwim.x*1.7+1.2+aPec.x*.8); transformed.x += aPec.y*fl*0.35; }
@@ -62,7 +93,7 @@ const SWIM_SIDE_N = /* glsl */`
   { float s = clamp(0.5 - position.x, 0.0, 1.0); float k = mix(2.2, 5.6, uWave); float sl = aSwim.y*(0.12+0.88*s*s)*k*cos(k*s - aSwim.x) + aSwim.z*2.0*(s-0.35);
     objectNormal = normalize(vec3(objectNormal.x*1.0 + sl*objectNormal.z, objectNormal.y, objectNormal.z - sl*objectNormal.x)); }`;
 const SWIM_PLAN = /* glsl */`
-  vFin = 0.0; vPec = 0.0; vTint = aTint; vPUv = uv; vBelly = aFin;
+  vFin = 0.0; vPec = 0.0; vTint = aTint; vPUv = uv; vBelly = aFin; vMid = 0.0;
   { float r = abs(transformed.z);
     if(uPlan < 1.5){ float q = max(r-0.06,0.0); float f = sin(aSwim.x*0.55 - r*2.6 + (0.5-transformed.x)*1.4); transformed.y += q*q*1.5*f*(0.6+aSwim.y*4.0) + q*0.10; transformed.z *= 1.0 - q*q*0.9*abs(f); }
     else { float tk = aSwim.w*smoothstep(.24,.30,r); transformed.z *= 1.0 - tk*0.42; transformed.x -= tk*(transformed.x-.02)*.5; transformed.x -= aSwim.w*smoothstep(.30,.36,transformed.x)*(1.0-smoothstep(.10,.16,r))*(transformed.x-.30)*.75; r = abs(transformed.z); float w = smoothstep(0.27, 0.46, r); float front = smoothstep(-0.05, 0.12, transformed.x); float f = sin(aSwim.x*0.45 + (front>0.5?0.0:2.4)); transformed.y += w*(r-0.24)*(1.5*f)*mix(0.45,1.25,front); transformed.x -= w*front*(r-0.24)*0.55*cos(aSwim.x*0.45); }
@@ -103,11 +134,12 @@ function bodyMaterials(id: string) {
 function materials(s: Species, map: THREE.Texture, belly: string | null) {
   const u = { uWave: { value: s.wave ?? .5 }, uPlan: { value: s.shape === 'side' ? 0 : s.id.startsWith('turtle') ? 2 : 1 }, uPecCol: { value: new THREE.Color(s.pec ?? '#fff') }, uBelly: { value: new THREE.Color(belly ?? '#ddd') } };
   const vert = s.shape === 'side' ? SWIM_SIDE : SWIM_PLAN, nv = s.shape === 'side' ? SWIM_SIDE_N : '';
-  const fh = 'varying float vFin, vPec, vBelly; varying vec3 vTint; varying vec2 vPUv; uniform vec3 uPecCol, uBelly; uniform float uPlan;';
+  const fh = 'varying float vFin, vPec, vBelly, vMid; varying vec3 vTint; varying vec2 vPUv; uniform vec3 uPecCol, uBelly; uniform float uPlan;';
   const pecA = `if(vPec > 0.5){ float ty = (vPUv.y-.5)*2.0; float rr = 0.5+0.5*sin(ty*21.0); float ed = 1.0-smoothstep(0.80,1.0,length(vec2(max(vPUv.x-.35,0.0)/.65, ty*(1.25-vPUv.x*.3)))); diffuseColor = vec4(uPecCol*uPecCol*(0.55+0.45*rr), ed*mix(0.55,0.16,vPUv.x)*(0.55+0.75*rr)); }`;
   const m = patch(new THREE.MeshPhysicalMaterial({ map, roughness: s.shape === 'plan' ? .68 : .42, metalness: 0, side: THREE.DoubleSide, alphaTest: .02, alphaToCoverage: true, clearcoat: s.shape === 'plan' ? .06 : .35, clearcoatRoughness: .35, envMapIntensity: s.shape === 'plan' ? .35 : .9 }), {
     key: 'fish' + s.shape, uniforms: u, vertexHead: HEAD, vertex: vert, normalVertex: nv, fragmentHead: fh,
-    color: `diffuseColor.rgb *= vTint; if(uPlan > .5) diffuseColor.rgb = pow(diffuseColor.rgb, vec3(1.3))*.62; ${pecA} if(vBelly > 0.5 && uBelly.r < 2.0) diffuseColor.rgb = uBelly*uBelly*(0.45+0.55*smoothstep(.0,.16,diffuseColor.g));
+    // Where the photograph is clear inside the body, such as in the notch behind a fin, the skin comes from nearer the middle of the flank.
+    color: `if(vFin > .5 && vPec < .5 && !gl_FrontFacing) discard; if(uPlan < .5 && vFin < .001 && vPec < .5){ if(diffuseColor.a < .97) for(int i = 1; i < 13; i++){ vec4 q = textureLod(map, mix(vMapUv, vec2(vMapUv.x, vMid), float(i)/12.), 0.); if(q.a > .97){ diffuseColor = q; break; } } } diffuseColor.rgb *= vTint; if(uPlan > .5) diffuseColor.rgb = pow(diffuseColor.rgb, vec3(1.3))*.62; ${pecA} if(vBelly > 0.5 && uBelly.r < 2.0) diffuseColor.rgb = uBelly*uBelly*(0.45+0.55*smoothstep(.0,.16,diffuseColor.g));
       float fishL = dot(diffuseColor.rgb, vec3(.3,.6,.1));`,
     // The photograph's own fine contrast stands in for scales catching the light.
     normal: `{ float h = dot(texture2D(map, vMapUv).rgb, vec3(.33)); vec3 dx = dFdx(-vViewPosition), dy = dFdy(-vViewPosition); vec2 dh = vec2(dFdx(h), dFdy(h)); vec3 r1 = cross(dy, normal), r2 = cross(normal, dx); float det = dot(dx, r1); if(abs(det) > 1e-9 && vPec < 0.5){ vec3 gr = sign(det)*(dh.x*r1 + dh.y*r2); float gl = length(gr)/abs(det); normal = normalize(normal - gr/abs(det)*min(0.012, 0.35/max(gl,1e-4))); } }`,
@@ -172,7 +204,7 @@ export class Shoal {
   /** The mesh and materials for one animal. A class in MAKERS may replace this. */
   protected async build(): Promise<{ geo: THREE.BufferGeometry; m: THREE.Material; depth?: THREE.Material }> {
     const s = this.s, size = s.cm * this.world.unitsPerCm, body = s.shape === 'body', own = await s.model?.(), map = body || own ? null : await texture(`fish/${s.id}.webp`);
-    const geo = own ? own.geometry : body ? bodyGeometry(s.id) : s.shape === 'side' ? sideGeometry(await side(s.id), !!s.pec, size > .8 || this.cap < 25 ? (size < 3 && this.fish.length > 18 ? (size < 1.6 && this.fish.length > 40 ? 0 : 1) : 2) : 0) : planGeometry(await plan(s.id));
+    const geo = own ? own.geometry : body ? bodyGeometry(s.id) : s.shape === 'side' ? sideGeometry(smoothBack(await side(s.id)), !!s.pec, size > .8 || this.cap < 25 ? (size < 3 && this.fish.length > 18 ? (size < 1.6 && this.fish.length > 40 ? 0 : 1) : 2) : 0) : planGeometry(await plan(s.id), map!);
     const { m, depth } = own ? { m: own.material, depth: own.depth } : body ? bodyMaterials(s.id) : materials(s, map!, s.shape === 'plan' ? (s.belly ? s.belly : s.id === 'manta' ? '#dfe5e6' : s.id === 'eagleray' ? '#e4e6e2' : '#d9cf9f') : null);
     return { geo, m, depth };
   }
