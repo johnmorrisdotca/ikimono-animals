@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ikimono Animals from a CDN</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.188/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188/examples/jsm/",
+          "@johnmorrisdotca/tane": "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/tane@1/dist/index.js"
+        }
+      }
+    </script>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@johnmorrisdotca/ikimono-animals@0/dist/element.js"></script>
+  </head>
+  <body>
+    <ikimono-animal animal="greatwhite" style="width: 480px; height: 320px"></ikimono-animal>
+  </body>
+</html>
