@@ -13,7 +13,7 @@ test('finds an animal, shows it alive and keeps it in the address', async ({ pag
   await page.locator('#startle').click(); await page.locator('#play').click(); await expect(page.locator('#play')).toHaveText('Play');
 });
 test('reads in Japanese', async ({ page }) => {
-  await page.goto('/?animal=bettared&lang=ja'); await shows(page, 'bettared'); await expect(page.locator('#name')).toHaveText('ベタ'); await expect(page.locator('#count')).toHaveText('232種類'); await expect(page.locator('#search-label')).toHaveText('生き物をさがす');
+  await page.goto('/?animal=bettared&lang=ja'); await shows(page, 'bettared'); await expect(page.locator('#name')).toHaveText('ベタ'); await expect(page.locator('#count')).toHaveText('244種類'); await expect(page.locator('#search-label')).toHaveText('生き物をさがす');
 });
 test('the embed page shows one animal and its credits', async ({ page }) => { await page.goto('/embed.html?animal=manta&lang=ja'); await shows(page, 'manta'); await expect(page.locator('kazoku-page-credits a')).toBeVisible(); });
 for (const theme of ['light', 'dark']) test(`has no accessibility faults, and no sideways scroll, in ${theme}`, async ({ page }) => {
