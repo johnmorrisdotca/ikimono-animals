@@ -1,0 +1,122 @@
+# Credits
+
+Thank you to everyone who shares pictures and scans freely.
+
+Each photograph below was cut out, colour corrected and given depth. Each scan was made lighter and recoloured. A note says where one animal stands in for another.
+
+- Clownfish (*Amphiprion percula*): Karim Haddad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/412884739)
+- Blue tang (*Paracanthurus hepatus*): Nicola Crockford, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/339235222)
+- Yellow tang (*Zebrasoma flavescens*): Will Sides, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/100468491)
+- Emperor angelfish (*Pomacanthus imperator*): Robert Taylor, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/9458919)
+- Queen angelfish (*Holacanthus ciliaris*): Pauline Walsh Jacobson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/105525173)
+- French angelfish (*Pomacanthus paru*): Jim Wallace, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/101904366)
+- Regal angelfish (*Pygoplites diacanthus*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/100990832)
+- Copperband butterflyfish (*Chelmon rostratus*): David Pupăză, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/119079976)
+- Threadfin butterflyfish (*Chaetodon auriga*): Susan Prior, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/72579552)
+- Raccoon butterflyfish (*Chaetodon lunula*): jeyre, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/75113600)
+- Moorish idol (*Zanclus cornutus*): Bill Levine, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/178743854)
+- Pennant bannerfish (*Heniochus chrysostomus*): norcalmc, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/166459943)
+- Powder blue tang (*Acanthurus leucosternon*): Storm Martin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/170656605)
+- Achilles tang (*Acanthurus achilles*): Cricket Raspet, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/327382269)
+- Clown triggerfish (*Balistoides conspicillum*): Nicola Crockford, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/421109246)
+- Picasso triggerfish (*Rhinecanthus aculeatus*): Thomas Irvine, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/255721957)
+- Red lionfish (*Pterois volitans*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/107636812)
+- Foxface rabbitfish (*Siganus vulpinus*): libby hepburn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/188466407)
+- Royal gramma (*Gramma loreto*): Pauline Walsh Jacobson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/107911744)
+- Blue damselfish (*Chrysiptera cyanea*): Jan Ebr &amp; Ivana Ebrová, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/156378339)
+- Sergeant major (*Abudefduf saxatilis*): Jay Brasher, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/159981462)
+- Blue-green chromis (*Chromis viridis*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/192568015)
+- Sea goldie (*Pseudanthias squamipinnis*): Storm Martin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/171054505)
+- Pacific sardine (*Sardinops sagax*): Jacobus Retief, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/390493952)
+- Golden trevally (*Gnathanodon speciosus*): Hayley P, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/288377321)
+- Garibaldi (*Hypsypops rubicundus*): Donald Davesne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/140549170)
+- California sheephead (*Bodianus pulcher*): Donald Davesne, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/135916010)
+- Napoleon wrasse (*Cheilinus undulatus*): João D'Andretta, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/66653331)
+- Giant grouper (*Epinephelus lanceolatus*): Navapol Komanasin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/136910662)
+- Yellowfin tuna (*Thunnus albacares*): Zac Peterson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/318343688)
+- Grey reef shark (*Carcharhinus amblyrhynchos*): Daniel Benák, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/134590155)
+- Blacktip reef shark (*Carcharhinus melanopterus*): desertnaturalist, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/26218736)
+- Leopard shark (*Triakis semifasciata*): Matthew Inabinett, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/322173172)
+- Whale shark (*Rhincodon typus*): Kai Squires, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/38182807)
+- Reef manta ray (*Mobula alfredi*): Thomas Wilson, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/420865601)
+- Spotted eagle ray (*Aetobatus narinari*): aarongunnar, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/2682711)
+- Green sea turtle (*Chelonia mydas*): Alexis Tinker-Tsavalas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/111971287)
+- Green sea turtle, young (*Chelonia mydas*): nbasargin, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/335058941)
+- Goldfish (*Carassius auratus*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/246773872)
+- Koi, ochiba (*Cyprinus rubrofuscus*): Jay Pruett, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/313922954)
+- Koi, red (*Cyprinus rubrofuscus*): Karim Haddad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/331292678)
+- Bluegill (*Lepomis macrochirus*): Quinn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/373271811)
+- Largemouth bass (*Micropterus salmoides*): Nigel Hoadley, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/359371914)
+- Channel catfish (*Ictalurus punctatus*): Dean Hester, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/246814623)
+- Florida gar (*Lepisosteus platyrhincus*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/109262985)
+- Oscar (*Astronotus ocellatus*): Igor Balashov, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/183286945)
+- Freshwater angelfish (*Pterophyllum scalare*): Matthew Inabinett, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/253837320)
+- Arctic char (*Salvelinus alpinus*): Alison Copeland, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/179035052)
+- Baikal omul (*Coregonus migratorius*): Andrea Battisti, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/248431406). From a common whitefish, its close relative
+- Bigeye trevally (*Caranx sexfasciatus*): Debra Baker, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/416638189). Colour restored from a blue-water photograph
+- Mexican tetra (*Astyanax mexicanus*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/221939490)
+- Mayan cichlid (*Mayaheros urophthalmus*): Christine Loew, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/25889912)
+- Goliath tigerfish (*Hydrocynus goliath*): Matthew Inabinett, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/175221970). From its smaller cousin, the African tigerfish
+- Elephantnose fish (*Gnathonemus petersii*): Matthew Inabinett, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/236319217)
+- Red reef crab (*Carpilius convexus*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7). Body and claws, from a scan of Callinectes sapidus
+- Green shore crab (*Carcinus maenas*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7). Body and claws, from a scan of Callinectes sapidus
+- Sally Lightfoot crab (*Grapsus grapsus*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7). Body and claws, from a scan of Callinectes sapidus
+- Decorator crab (*Loxorhynchus crispatus*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7). Body and claws, from a scan of Callinectes sapidus
+- Hermit crab (*Dardanus megistos*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:e7a7c23b-32e5-4124-88b6-4af93ce15d98). Harpa amouretta
+- Spiny lobster (*Panulirus longipes*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:baa516b6-ecff-480d-b93e-591dd7ce49c2). Panulirus longipes
+- Sand tiger shark (*Carcharias taurus*): Bryce Watts-Parker, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/381250416)
+- Zebra shark (*Stegostoma tigrinum*): Nico Hernandez, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/150336501)
+- Nurse shark (*Ginglymostoma cirratum*): R Vasconcellos, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/214866152)
+- Southern stingray (*Hypanus americanus*): Matthew Inabinett, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/322662754)
+- Porcupinefish (*Diodon holocanthus*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/241551262)
+- Mandarinfish (*Synchiropus splendidus*): Dan Schofield, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/56929080)
+- Neon tetra (*Paracheirodon innesi*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/360148464)
+- Discus, orange (*Symphysodon aequifasciatus*): Jose Gutierrez Higa, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/334128926)
+- Discus, striped (*Symphysodon aequifasciatus*): Vince Smith, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/52793585)
+- Red-bellied piranha (*Pygocentrus nattereri*): zebedeugalinha, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/357497300)
+- Pacu (*Piaractus mesopotamicus*): R Vasconcellos, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/218740489)
+- Serpae tetra (*Hyphessobrycon eques*): Douglas Lopes, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/270709130)
+- Arapaima (*Arapaima gigas*): Julien Lepage, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/32584038)
+- Arapaima (*Arapaima gigas*): Julien Lepage, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/239816084). Tail fin
+- White-blotched river stingray (*Potamotrygon leopoldi*): Lythronax246, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/145517321)
+- Siamese fighting fish, blue (*Betta splendens*): olmagon, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/274740019)
+- Siamese fighting fish, red (*Betta splendens*): Crap Fou, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/33553652)
+- Red-eared slider (*Trachemys scripta elegans*): Philip Schaffer, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/349028246)
+- Rohu (*Labeo rohita*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/298633375)
+- Catla (*Labeo catla*): Ameet Mandavia, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/74622251)
+- Atlantic herring (*Clupea harengus*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/236574409)
+- Brown trout (*Salmo trutta*): Daniel Benák, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/166561029)
+- Northern pike (*Esox lucius*): Quinn, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/230084502)
+- Zebra mbuna (*Maylandia zebra*): Kai Squires, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/38804628)
+- Cobalt zebra mbuna (*Maylandia callainos*): Igor Balashov, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/185624363)
+- Red zebra mbuna (gold form) (*Maylandia estherae*): Igor Balashov, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/183384839). Gold form
+- Red zebra mbuna (blotched form) (*Maylandia estherae*): scohlendorf, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/141614286). Blotched form
+- Electric yellow cichlid (*Labidochromis caeruleus*): Polona Gorkič, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/351062403)
+- Giraffe cichlid (*Nimbochromis venustus*): Karim Haddad, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/320930271)
+- Boddart's mudskipper (*Boleophthalmus boddarti*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/339010510)
+- Red-clawed mangrove crab (*Perisesarma bidens*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7). Body and claws, from a scan of Callinectes sapidus
+- Banded archerfish (*Toxotes jaculatrix*): Pierre Pericard, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/321013010)
+- Blue maomao (*Scorpis violacea*): Luca Davenport-Thomas, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/263095867)
+- Two-spot demoiselle (*Chromis dispilus*): daan_hoffmann, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/38140379)
+- Red pigfish (*Bodianus unimaculatus*): apteryx54, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/155110566)
+- Short-tail stingray (*Bathytoshia brevicaudata*): biogeek, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/371976421)
+- Golden dorado (*Salminus brasiliensis*): PampaSorro, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/286119095)
+- Ocellate river stingray (*Potamotrygon motoro*): Julien Lepage, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/141985522). One half mirrored, tail drawn
+- Rattail (grenadier) (*Coryphaenoides rupestris*): Julien Savoie, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/362563171)
+- Orange cushioned star (*Pentaceraster*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d.si.edu/object/3d/3ee61b79-2c99-425e-9d81-1b5f8da4c71f)
+- Crown-of-thorns star (*Acanthaster*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d.si.edu/object/3d/50a5728c-75c3-4341-80b8-e08764f37ed9)
+- Fluted giant clam (*Tridacna squamosa*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d.si.edu/object/3d/701a39f3-c97a-4951-9de4-1125229eb703). Shell
+- Textile cone (*Conus textile*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d.si.edu/object/3d/c29a9ede-c224-46c9-8791-69ff36c23828). Shell
+- Harp snail (*Harpa amouretta*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d.si.edu/object/3d/e7a7c23b-32e5-4124-88b6-4af93ce15d98). Shell
+- Venus comb (*Murex pecten*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d.si.edu/object/3d/e4f2f155-de31-4b46-b769-2783571f86e2). Shell
+- Sockeye salmon (*Oncorhynchus nerka*): Victor Hooper, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/99162778)
+- Sockeye salmon (female) (*Oncorhynchus nerka*): Spencer Hurt, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/321133215). Female, and the tail of the male
+- Sardine bait ball (*Sardinops sagax*): Jacobus Retief, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/390493952)
+- Bronze whaler shark (*Carcharhinus brachyurus*): Daniel Benák, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/134590155). Recoloured from a grey reef shark
+- Titicaca killifish (carachi) (*Orestias lutea*): Jacek Pietruszewski, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [source](https://www.inaturalist.org/observations/216410916). Tail repaired
+- Vent crab (*Bythograea thermydron*): Smithsonian Institution, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7). Body and claws, from a scan of Callinectes sapidus
+- Silver carp (*Hypophthalmichthys molitrix*): maker not named, [CC0](https://creativecommons.org/publicdomain/zero/1.0/), [source](https://www.inaturalist.org/observations/348190386)
+
+## Made by this package
+
+These animals are shaped and coloured by the package's own code: Orca, Bottlenose dolphin, Humpback whale, Beluga, California sea lion, Harbour seal, Sea otter, Emperor penguin, Gentoo penguin, Humboldt penguin, West Indian manatee, Weddell seal, Antarctic sea star, Antarctic sea urchin, Baikal seal, Axolotl, American alligator, Red swamp crayfish, Northern leopard frog, Ramshorn snail, Brown bear, Giant Pacific octopus, Common cuttlefish, Cleaner shrimp, Peppermint shrimp, Peacock mantis shrimp, Humpback anglerfish, Sloane's viperfish, Spotted lanternfish, Marine hatchetfish, Giant isopod, Sea angel, Dumbo octopus, Green moray eel, Spotted garden eel, Great white shark, Scalloped hammerhead, Largetooth sawfish, Ocean sunfish, Galápagos penguin, Ganges river dolphin, Gharial, Moon jelly, Pacific sea nettle, Lion's mane jellyfish, Comb jelly, Crown jelly, Golden jelly, Portuguese man o' war, King penguin, Marine iguana, Narwhal, Yacare caiman, Giant otter, Cleaner wrasse, Remora, Pilot fish, Shrimp goby, Tiger pistol shrimp, Swimming pig, Megalodon, Elasmosaurus, Ophthalmosaurus, Ammonite, Giant trilobite, Southern right whale, Southern right whale calf, Southern elephant seal, Blue sea star, Bat star, Ochre star, Sunflower star, Cushion star, Long-spined urchin, Purple sea urchin, Giant green anemone, Bubble-tip anemone, Sea cucumber, Black turban snail, Feather duster worm, Cape gannet, Yellow seahorse, Leafy sea dragon, Spinner dolphin, Titicaca water frog, Giant tube worms, Pompeii worm, Vent eelpout, Yangtze finless porpoise, Chinese sturgeon.

@@ -1,0 +1,3565 @@
+{
+ "Abudefduf saxatilis": {
+  "longest": {
+   "value": 22.9,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Abudefduf-saxatilis.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    20
+   ],
+   "source": "https://www.fishbase.se/summary/Abudefduf-saxatilis.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2070648",
+   "read": "2026-12-31"
+  }
+ },
+ "Acanthaster": {
+  "ja": {
+   "value": "オニヒトデ",
+   "source": "https://www.wikidata.org/wiki/Q26634"
+  }
+ },
+ "Acanthurus achilles": {
+  "ja": {
+   "value": "アカツキハギ",
+   "source": "https://www.wikidata.org/wiki/Q340279"
+  },
+  "longest": {
+   "value": 24,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Acanthurus-achilles.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    10
+   ],
+   "source": "https://www.fishbase.se/summary/Acanthurus-achilles.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q340279",
+   "read": "2026-12-31"
+  }
+ },
+ "Acanthurus leucosternon": {
+  "longest": {
+   "value": 54,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Acanthurus-leucosternon.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    25
+   ],
+   "source": "https://www.fishbase.se/summary/Acanthurus-leucosternon.html"
+  },
+  "temperature": {
+   "value": [
+    23,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Acanthurus-leucosternon.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q128785",
+   "read": "2026-12-31"
+  }
+ },
+ "Acipenser sinensis": {
+  "ja": {
+   "value": "カラチョウザメ",
+   "source": "https://www.wikidata.org/wiki/Q1074259"
+  },
+  "longest": {
+   "value": 346,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Acipenser-sinensis.html"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q1074259",
+   "read": "2026-12-31"
+  }
+ },
+ "Aetobatus narinari": {
+  "ja": {
+   "value": "マダラトビエイ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=217426"
+  },
+  "longest": {
+   "value": 230,
+   "measure": "width",
+   "source": "https://www.fishbase.se/summary/Aetobatus-narinari.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    80
+   ],
+   "source": "https://www.fishbase.se/summary/Aetobatus-narinari.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q655565",
+   "read": "2026-12-31"
+  }
+ },
+ "Alligator mississippiensis": {
+  "ja": {
+   "value": "アメリカアリゲーター",
+   "source": "https://www.wikidata.org/wiki/Q193327"
+  },
+  "longest": {
+   "value": 427,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Alligator-mississippiensis.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q193327",
+   "read": "2026-12-31"
+  }
+ },
+ "Alpheus bellulus": {
+  "ja": {
+   "value": "ニシキテッポウエビ",
+   "source": "https://www.wikidata.org/wiki/Q2651046"
+  },
+  "longest": {
+   "value": 4,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Alpheus-bellulus.html"
+  }
+ },
+ "Amblyeleotris guttata": {
+  "ja": {
+   "value": "ヤマブキハゼ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=278967"
+  },
+  "longest": {
+   "value": 11,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Amblyeleotris-guttata.html"
+  },
+  "depth": {
+   "value": [
+    10,
+    40
+   ],
+   "source": "https://www.fishbase.se/summary/Amblyeleotris-guttata.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Amblyeleotris-guttata.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1902524",
+   "read": "2026-12-31"
+  }
+ },
+ "Amblyrhynchus cristatus": {
+  "ja": {
+   "value": "ウミイグアナ",
+   "source": "https://www.wikidata.org/wiki/Q208796"
+  },
+  "longest": {
+   "value": 130,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Amblyrhynchus-cristatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    12
+   ],
+   "source": "https://www.sealifebase.se/summary/Amblyrhynchus-cristatus.html"
+  },
+  "temperature": {
+   "value": [
+    10,
+    36
+   ],
+   "source": "https://www.sealifebase.se/summary/Amblyrhynchus-cristatus.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q208796",
+   "read": "2026-12-31"
+  }
+ },
+ "Ambystoma mexicanum": {
+  "ja": {
+   "value": "メキシコサンショウウオ",
+   "source": "https://www.wikidata.org/wiki/Q22718"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q22718",
+   "read": "2026-12-31"
+  }
+ },
+ "Amphiprion percula": {
+  "ja": {
+   "value": "クラウンアネモネフィッシュ",
+   "source": "https://www.wikidata.org/wiki/Q926234"
+  },
+  "longest": {
+   "value": 11,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Amphiprion-percula.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    15
+   ],
+   "source": "https://www.fishbase.se/summary/Amphiprion-percula.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q926234",
+   "read": "2026-12-31"
+  }
+ },
+ "Anthopleura xanthogrammica": {
+  "longest": {
+   "value": 30,
+   "source": "https://www.sealifebase.se/summary/Anthopleura-xanthogrammica.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    30
+   ],
+   "source": "https://www.sealifebase.se/summary/Anthopleura-xanthogrammica.html"
+  }
+ },
+ "Aptenodytes forsteri": {
+  "ja": {
+   "value": "コウテイペンギン",
+   "source": "https://www.wikidata.org/wiki/Q161829"
+  },
+  "longest": {
+   "value": 115,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Aptenodytes-forsteri.html"
+  },
+  "status": {
+   "value": "near threatened",
+   "source": "https://www.wikidata.org/wiki/Q161829",
+   "read": "2026-12-31"
+  }
+ },
+ "Aptenodytes patagonicus": {
+  "ja": {
+   "value": "キングペンギン",
+   "source": "https://www.wikidata.org/wiki/Q182209"
+  },
+  "longest": {
+   "value": 95,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Aptenodytes-patagonicus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q182209",
+   "read": "2026-12-31"
+  }
+ },
+ "Arapaima gigas": {
+  "ja": {
+   "value": "ピラルクー",
+   "source": "https://www.wikidata.org/wiki/Q145409"
+  },
+  "longest": {
+   "value": 450,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Arapaima-gigas.html"
+  },
+  "temperature": {
+   "value": [
+    25,
+    29
+   ],
+   "source": "https://www.fishbase.se/summary/Arapaima-gigas.html"
+  },
+  "status": {
+   "value": "data deficient",
+   "source": "https://www.wikidata.org/wiki/Q145409",
+   "read": "2026-12-31"
+  }
+ },
+ "Argyropelecus aculeatus": {
+  "ja": {
+   "value": "トガリムネエソ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=127306"
+  },
+  "longest": {
+   "value": 8.3,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Argyropelecus-aculeatus.html"
+  },
+  "depth": {
+   "value": [
+    100,
+    2056
+   ],
+   "source": "https://www.fishbase.se/summary/Argyropelecus-aculeatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2556566",
+   "read": "2026-12-31"
+  }
+ },
+ "Astronotus ocellatus": {
+  "ja": {
+   "value": "アストロノータス",
+   "source": "https://www.wikidata.org/wiki/Q3442"
+  },
+  "longest": {
+   "value": 45.7,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Astronotus-ocellatus.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    25
+   ],
+   "source": "https://www.fishbase.se/summary/Astronotus-ocellatus.html"
+  }
+ },
+ "Astyanax mexicanus": {
+  "longest": {
+   "value": 12,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Astyanax-mexicanus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q135378",
+   "read": "2026-12-31"
+  }
+ },
+ "Atolla wyvillei": {
+  "ja": {
+   "value": "ムラサキカムリクラゲ",
+   "source": "https://www.wikidata.org/wiki/Q3387426"
+  },
+  "longest": {
+   "value": 15,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Atolla-wyvillei.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1500
+   ],
+   "source": "https://www.sealifebase.se/summary/Atolla-wyvillei.html"
+  }
+ },
+ "Aurelia aurita": {
+  "ja": {
+   "value": "ミズクラゲ",
+   "source": "https://www.wikidata.org/wiki/Q26864"
+  },
+  "longest": {
+   "value": 50,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Aurelia-aurita.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1250
+   ],
+   "source": "https://www.sealifebase.se/summary/Aurelia-aurita.html"
+  }
+ },
+ "Balistoides conspicillum": {
+  "ja": {
+   "value": "モンガラカワハギ",
+   "source": "https://www.wikidata.org/wiki/Q973548"
+  },
+  "longest": {
+   "value": 50,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Balistoides-conspicillum.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    75
+   ],
+   "source": "https://www.fishbase.se/summary/Balistoides-conspicillum.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q973548",
+   "read": "2026-12-31"
+  }
+ },
+ "Bathynomus giganteus": {
+  "ja": {
+   "value": "ダイオウグソクムシ",
+   "source": "https://www.wikidata.org/wiki/Q1366514"
+  },
+  "longest": {
+   "value": 50,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Bathynomus-giganteus.html"
+  },
+  "depth": {
+   "value": [
+    310,
+    2300
+   ],
+   "source": "https://www.sealifebase.se/summary/Bathynomus-giganteus.html"
+  }
+ },
+ "Bathytoshia brevicaudata": {
+  "ja": {
+   "value": "ホシエイ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=316573"
+  },
+  "longest": {
+   "value": 430,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Bathytoshia-brevicaudata.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    476
+   ],
+   "source": "https://www.fishbase.se/summary/Bathytoshia-brevicaudata.html"
+  },
+  "temperature": {
+   "value": [
+    15,
+    29
+   ],
+   "source": "https://www.fishbase.se/summary/Bathytoshia-brevicaudata.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q28927204",
+   "read": "2026-12-31"
+  }
+ },
+ "Betta splendens": {
+  "ja": {
+   "value": "ベタ",
+   "source": "https://www.wikidata.org/wiki/Q549"
+  },
+  "longest": {
+   "value": 6.5,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Betta-splendens.html"
+  },
+  "temperature": {
+   "value": [
+    24,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Betta-splendens.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q549",
+   "read": "2026-12-31"
+  }
+ },
+ "Bodianus pulcher": {
+  "longest": {
+   "value": 91,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Bodianus-pulcher.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    150
+   ],
+   "source": "https://www.fishbase.se/summary/Bodianus-pulcher.html"
+  }
+ },
+ "Bodianus unimaculatus": {
+  "longest": {
+   "value": 50,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Bodianus-unimaculatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    60
+   ],
+   "source": "https://www.fishbase.se/summary/Bodianus-unimaculatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2627015",
+   "read": "2026-12-31"
+  }
+ },
+ "Boleophthalmus boddarti": {
+  "longest": {
+   "value": 22,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Boleophthalmus-boddarti.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2732656",
+   "read": "2026-12-31"
+  }
+ },
+ "Bythograea thermydron": {
+  "ja": {
+   "value": "ガラパゴスユノハナガニ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=440289"
+  }
+ },
+ "Caiman yacare": {
+  "ja": {
+   "value": "パラグアイカイマン",
+   "source": "https://www.wikidata.org/wiki/Q756678"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q756678",
+   "read": "2026-12-31"
+  }
+ },
+ "Caranx sexfasciatus": {
+  "ja": {
+   "value": "ギンガメアジ",
+   "source": "https://www.wikidata.org/wiki/Q2025898"
+  },
+  "longest": {
+   "value": 120,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Caranx-sexfasciatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    146
+   ],
+   "source": "https://www.fishbase.se/summary/Caranx-sexfasciatus.html"
+  },
+  "temperature": {
+   "value": [
+    26,
+    29
+   ],
+   "source": "https://www.fishbase.se/summary/Caranx-sexfasciatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2025898",
+   "read": "2026-12-31"
+  }
+ },
+ "Carassius auratus": {
+  "ja": {
+   "value": "キンギョ",
+   "source": "https://www.wikidata.org/wiki/Q123141"
+  },
+  "longest": {
+   "value": 48,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Carassius-auratus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    20
+   ],
+   "source": "https://www.fishbase.se/summary/Carassius-auratus.html"
+  },
+  "temperature": {
+   "value": [
+    0,
+    41
+   ],
+   "source": "https://www.fishbase.se/summary/Carassius-auratus.html"
+  }
+ },
+ "Carcharhinus amblyrhynchos": {
+  "ja": {
+   "value": "オグロメジロザメ",
+   "source": "https://www.wikidata.org/wiki/Q163523"
+  },
+  "longest": {
+   "value": 255,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Carcharhinus-amblyrhynchos.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1000
+   ],
+   "source": "https://www.fishbase.se/summary/Carcharhinus-amblyrhynchos.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q163523",
+   "read": "2026-12-31"
+  }
+ },
+ "Carcharhinus brachyurus": {
+  "ja": {
+   "value": "クロヘリメジロザメ",
+   "source": "https://www.wikidata.org/wiki/Q928469"
+  },
+  "longest": {
+   "value": 325,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Carcharhinus-brachyurus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    360
+   ],
+   "source": "https://www.fishbase.se/summary/Carcharhinus-brachyurus.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q928469",
+   "read": "2026-12-31"
+  }
+ },
+ "Carcharhinus melanopterus": {
+  "ja": {
+   "value": "ツマグロ",
+   "source": "https://www.wikidata.org/wiki/Q726384"
+  },
+  "longest": {
+   "value": 200,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Carcharhinus-melanopterus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    75
+   ],
+   "source": "https://www.fishbase.se/summary/Carcharhinus-melanopterus.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q726384",
+   "read": "2026-12-31"
+  }
+ },
+ "Carcharias taurus": {
+  "ja": {
+   "value": "シロワニ",
+   "source": "https://www.wikidata.org/wiki/Q625161"
+  },
+  "longest": {
+   "value": 330,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Carcharias-taurus.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    191
+   ],
+   "source": "https://www.fishbase.se/summary/Carcharias-taurus.html"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q625161",
+   "read": "2026-12-31"
+  }
+ },
+ "Carcharodon carcharias": {
+  "ja": {
+   "value": "ホホジロザメ",
+   "source": "https://www.wikidata.org/wiki/Q129026"
+  },
+  "longest": {
+   "value": 640,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Carcharodon-carcharias.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1280
+   ],
+   "source": "https://www.fishbase.se/summary/Carcharodon-carcharias.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q129026",
+   "read": "2026-12-31"
+  }
+ },
+ "Carcinus maenas": {
+  "ja": {
+   "value": "ヨーロッパミドリガニ",
+   "source": "https://www.wikidata.org/wiki/Q27779"
+  },
+  "longest": {
+   "value": 6,
+   "measure": "carapace length",
+   "source": "https://www.sealifebase.se/summary/Carcinus-maenas.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    200
+   ],
+   "source": "https://www.sealifebase.se/summary/Carcinus-maenas.html"
+  },
+  "temperature": {
+   "value": [
+    -1,
+    22
+   ],
+   "source": "https://www.sealifebase.se/summary/Carcinus-maenas.html"
+  }
+ },
+ "Carpilius convexus": {
+  "ja": {
+   "value": "ユウモンガニ",
+   "source": "https://www.wikidata.org/wiki/Q2940140"
+  },
+  "longest": {
+   "value": 15,
+   "measure": "carapace width",
+   "source": "https://www.sealifebase.se/summary/Carpilius-convexus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    95
+   ],
+   "source": "https://www.sealifebase.se/summary/Carpilius-convexus.html"
+  }
+ },
+ "Chaetodon auriga": {
+  "ja": {
+   "value": "トゲチョウチョウウオ",
+   "source": "https://www.wikidata.org/wiki/Q580920"
+  },
+  "longest": {
+   "value": 25,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Chaetodon-auriga.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    60
+   ],
+   "source": "https://www.fishbase.se/summary/Chaetodon-auriga.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q580920",
+   "read": "2026-12-31"
+  }
+ },
+ "Chaetodon lunula": {
+  "ja": {
+   "value": "チョウハン",
+   "source": "https://www.wikidata.org/wiki/Q1759410"
+  },
+  "longest": {
+   "value": 20,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Chaetodon-lunula.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    170
+   ],
+   "source": "https://www.fishbase.se/summary/Chaetodon-lunula.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1759410",
+   "read": "2026-12-31"
+  }
+ },
+ "Chauliodus sloani": {
+  "ja": {
+   "value": "ホウライエソ",
+   "source": "https://www.wikidata.org/wiki/Q849341"
+  },
+  "longest": {
+   "value": 35,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Chauliodus-sloani.html"
+  },
+  "depth": {
+   "value": [
+    200,
+    4700
+   ],
+   "source": "https://www.fishbase.se/summary/Chauliodus-sloani.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q849341",
+   "read": "2026-12-31"
+  }
+ },
+ "Cheilinus undulatus": {
+  "ja": {
+   "value": "メガネモチノウオ",
+   "source": "https://www.wikidata.org/wiki/Q179377"
+  },
+  "longest": {
+   "value": 229,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Cheilinus-undulatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    100
+   ],
+   "source": "https://www.fishbase.se/summary/Cheilinus-undulatus.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q179377",
+   "read": "2026-12-31"
+  }
+ },
+ "Chelmon rostratus": {
+  "ja": {
+   "value": "ハシナガチョウチョウウオ",
+   "source": "https://www.wikidata.org/wiki/Q73897"
+  },
+  "longest": {
+   "value": 20,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Chelmon-rostratus.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    25
+   ],
+   "source": "https://www.fishbase.se/summary/Chelmon-rostratus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q73897",
+   "read": "2026-12-31"
+  }
+ },
+ "Chelonia mydas": {
+  "ja": {
+   "value": "アオウミガメ",
+   "source": "https://www.wikidata.org/wiki/Q199458"
+  },
+  "longest": {
+   "value": 105,
+   "measure": "carapace length",
+   "source": "https://www.sealifebase.se/summary/Chelonia-mydas.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    200
+   ],
+   "source": "https://www.sealifebase.se/summary/Chelonia-mydas.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q199458",
+   "read": "2026-12-31"
+  }
+ },
+ "Chromis viridis": {
+  "ja": {
+   "value": "デバスズメダイ",
+   "source": "https://www.wikidata.org/wiki/Q98099531"
+  },
+  "longest": {
+   "value": 10,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Chromis-viridis.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    20
+   ],
+   "source": "https://www.fishbase.se/summary/Chromis-viridis.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q98099531",
+   "read": "2026-12-31"
+  }
+ },
+ "Chrysaora fuscescens": {
+  "ja": {
+   "value": "パシフィックシーネットル",
+   "source": "https://www.wikidata.org/wiki/Q1615025"
+  }
+ },
+ "Chrysiptera cyanea": {
+  "ja": {
+   "value": "ルリスズメダイ",
+   "source": "https://www.wikidata.org/wiki/Q1123833"
+  },
+  "longest": {
+   "value": 8.5,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Chrysiptera-cyanea.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    10
+   ],
+   "source": "https://www.fishbase.se/summary/Chrysiptera-cyanea.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1123833",
+   "read": "2026-12-31"
+  }
+ },
+ "Clione limacina": {
+  "ja": {
+   "value": "ダイオウハダカカメガイ",
+   "source": "https://www.wikidata.org/wiki/Q2453516"
+  },
+  "longest": {
+   "value": 4,
+   "source": "https://www.sealifebase.se/summary/Clione-limacina.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    600
+   ],
+   "source": "https://www.sealifebase.se/summary/Clione-limacina.html"
+  }
+ },
+ "Clupea harengus": {
+  "ja": {
+   "value": "タイセイヨウニシン",
+   "source": "https://www.wikidata.org/wiki/Q2396858"
+  },
+  "longest": {
+   "value": 45,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Clupea-harengus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    364
+   ],
+   "source": "https://www.fishbase.se/summary/Clupea-harengus.html"
+  },
+  "temperature": {
+   "value": [
+    0,
+    18
+   ],
+   "source": "https://www.fishbase.se/summary/Clupea-harengus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2396858",
+   "read": "2026-12-31"
+  }
+ },
+ "Conus textile": {
+  "ja": {
+   "value": "タガヤサンミナシ",
+   "source": "https://www.wikidata.org/wiki/Q1507512"
+  },
+  "longest": {
+   "value": 15,
+   "measure": "shell",
+   "source": "https://www.sealifebase.se/summary/Conus-textile.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    10
+   ],
+   "source": "https://www.sealifebase.se/summary/Conus-textile.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1507512",
+   "read": "2026-12-31"
+  }
+ },
+ "Coregonus migratorius": {
+  "ja": {
+   "value": "オームリ",
+   "source": "https://www.wikidata.org/wiki/Q82572"
+  },
+  "longest": {
+   "value": 56,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Coregonus-migratorius.html"
+  },
+  "temperature": {
+   "value": [
+    4,
+    16
+   ],
+   "source": "https://www.fishbase.se/summary/Coregonus-migratorius.html"
+  }
+ },
+ "Coryphaenoides rupestris": {
+  "longest": {
+   "value": 110,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Coryphaenoides-rupestris.html"
+  },
+  "depth": {
+   "value": [
+    180,
+    2600
+   ],
+   "source": "https://www.fishbase.se/summary/Coryphaenoides-rupestris.html"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q2176319",
+   "read": "2026-12-31"
+  }
+ },
+ "Culcita novaeguineae": {
+  "ja": {
+   "value": "マンジュウヒトデ",
+   "source": "https://www.wikidata.org/wiki/Q1306833"
+  },
+  "longest": {
+   "value": 40,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Culcita-novaeguineae.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    90
+   ],
+   "source": "https://www.sealifebase.se/summary/Culcita-novaeguineae.html"
+  }
+ },
+ "Cyanea capillata": {
+  "ja": {
+   "value": "キタユウレイクラゲ",
+   "source": "https://www.wikidata.org/wiki/Q522939"
+  },
+  "longest": {
+   "value": 229,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Cyanea-capillata.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    85
+   ],
+   "source": "https://www.sealifebase.se/summary/Cyanea-capillata.html"
+  }
+ },
+ "Dardanus megistos": {
+  "ja": {
+   "value": "コモンヤドカリ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=208700"
+  },
+  "longest": {
+   "value": 20,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Dardanus-megistos.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    50
+   ],
+   "source": "https://www.sealifebase.se/summary/Dardanus-megistos.html"
+  }
+ },
+ "Delphinapterus leucas": {
+  "ja": {
+   "value": "シロイルカ",
+   "source": "https://www.wikidata.org/wiki/Q132072"
+  },
+  "longest": {
+   "value": 550,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Delphinapterus-leucas.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    862
+   ],
+   "source": "https://www.sealifebase.se/summary/Delphinapterus-leucas.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q132072",
+   "read": "2026-12-31"
+  }
+ },
+ "Diadema setosum": {
+  "ja": {
+   "value": "ガンガゼ",
+   "source": "https://www.wikidata.org/wiki/Q2270025"
+  }
+ },
+ "Diodon holocanthus": {
+  "ja": {
+   "value": "ハリセンボン",
+   "source": "https://www.wikidata.org/wiki/Q1329475"
+  },
+  "longest": {
+   "value": 50,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Diodon-holocanthus.html"
+  },
+  "depth": {
+   "value": [
+    2,
+    200
+   ],
+   "source": "https://www.fishbase.se/summary/Diodon-holocanthus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1329475",
+   "read": "2026-12-31"
+  }
+ },
+ "Echeneis naucrates": {
+  "ja": {
+   "value": "コバンザメ",
+   "source": "https://www.wikidata.org/wiki/Q1156517"
+  },
+  "longest": {
+   "value": 110,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Echeneis-naucrates.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    85
+   ],
+   "source": "https://www.fishbase.se/summary/Echeneis-naucrates.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1156517",
+   "read": "2026-12-31"
+  }
+ },
+ "Elasmosaurus platyurus": {
+  "ja": {
+   "value": "エラスモサウルス",
+   "source": "https://www.wikidata.org/wiki/Q131106"
+  }
+ },
+ "Enhydra lutris": {
+  "ja": {
+   "value": "ラッコ",
+   "source": "https://www.wikidata.org/wiki/Q41407"
+  },
+  "longest": {
+   "value": 148,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Enhydra-lutris.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    25
+   ],
+   "source": "https://www.sealifebase.se/summary/Enhydra-lutris.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q41407",
+   "read": "2026-12-31"
+  }
+ },
+ "Entacmaea quadricolor": {
+  "ja": {
+   "value": "サンゴイソギンチャク",
+   "source": "https://www.wikidata.org/wiki/Q881805"
+  },
+  "longest": {
+   "value": 40,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Entacmaea-quadricolor.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    200
+   ],
+   "source": "https://www.sealifebase.se/summary/Entacmaea-quadricolor.html"
+  }
+ },
+ "Enteroctopus dofleini": {
+  "ja": {
+   "value": "ミズダコ",
+   "source": "https://www.wikidata.org/wiki/Q912404"
+  },
+  "longest": {
+   "value": 300,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Enteroctopus-dofleini.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1500
+   ],
+   "source": "https://www.sealifebase.se/summary/Enteroctopus-dofleini.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q912404",
+   "read": "2026-12-31"
+  }
+ },
+ "Epinephelus lanceolatus": {
+  "ja": {
+   "value": "タマカイ",
+   "source": "https://www.wikidata.org/wiki/Q847747"
+  },
+  "longest": {
+   "value": 270,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Epinephelus-lanceolatus.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    200
+   ],
+   "source": "https://www.fishbase.se/summary/Epinephelus-lanceolatus.html"
+  },
+  "status": {
+   "value": "data deficient",
+   "source": "https://www.wikidata.org/wiki/Q847747",
+   "read": "2026-12-31"
+  }
+ },
+ "Esox lucius": {
+  "ja": {
+   "value": "ノーザンパイク",
+   "source": "https://www.wikidata.org/wiki/Q165278"
+  },
+  "longest": {
+   "value": 137,
+   "measure": "fork",
+   "source": "https://www.fishbase.se/summary/Esox-lucius.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Esox-lucius.html"
+  },
+  "temperature": {
+   "value": [
+    10,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Esox-lucius.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q165278",
+   "read": "2026-12-31"
+  }
+ },
+ "Eubalaena australis": {
+  "ja": {
+   "value": "ミナミセミクジラ",
+   "source": "https://www.wikidata.org/wiki/Q244410"
+  },
+  "longest": {
+   "value": 1700,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Eubalaena-australis.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q244410",
+   "read": "2026-12-31"
+  }
+ },
+ "Gavialis gangeticus": {
+  "ja": {
+   "value": "インドガビアル",
+   "source": "https://www.wikidata.org/wiki/Q17134"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q17134",
+   "read": "2026-12-31"
+  }
+ },
+ "Ginglymostoma cirratum": {
+  "ja": {
+   "value": "コモリザメ",
+   "source": "https://www.wikidata.org/wiki/Q756859"
+  },
+  "longest": {
+   "value": 430,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Ginglymostoma-cirratum.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    130
+   ],
+   "source": "https://www.fishbase.se/summary/Ginglymostoma-cirratum.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q756859",
+   "read": "2026-12-31"
+  }
+ },
+ "Gnathanodon speciosus": {
+  "ja": {
+   "value": "コガネシマアジ",
+   "source": "https://www.wikidata.org/wiki/Q973207"
+  },
+  "longest": {
+   "value": 120,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Gnathanodon-speciosus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    80
+   ],
+   "source": "https://www.fishbase.se/summary/Gnathanodon-speciosus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q973207",
+   "read": "2026-12-31"
+  }
+ },
+ "Gnathonemus petersii": {
+  "ja": {
+   "value": "エレファントノーズフィッシュ",
+   "source": "https://www.wikidata.org/wiki/Q945393"
+  },
+  "longest": {
+   "value": 35,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Gnathonemus-petersii.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Gnathonemus-petersii.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q945393",
+   "read": "2026-12-31"
+  }
+ },
+ "Gramma loreto": {
+  "ja": {
+   "value": "ロイヤル・グランマ",
+   "source": "https://www.wikidata.org/wiki/Q1796254"
+  },
+  "longest": {
+   "value": 8,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Gramma-loreto.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    60
+   ],
+   "source": "https://www.fishbase.se/summary/Gramma-loreto.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    27
+   ],
+   "source": "https://www.fishbase.se/summary/Gramma-loreto.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1796254",
+   "read": "2026-12-31"
+  }
+ },
+ "Grapsus grapsus": {
+  "ja": {
+   "value": "ガラパゴスベニイワガニ",
+   "source": "https://www.wikidata.org/wiki/Q181075"
+  },
+  "longest": {
+   "value": 7.7,
+   "measure": "carapace length",
+   "source": "https://www.sealifebase.se/summary/Grapsus-grapsus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    5
+   ],
+   "source": "https://www.sealifebase.se/summary/Grapsus-grapsus.html"
+  }
+ },
+ "Gymnothorax funebris": {
+  "longest": {
+   "value": 250,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Gymnothorax-funebris.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    50
+   ],
+   "source": "https://www.fishbase.se/summary/Gymnothorax-funebris.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1551970",
+   "read": "2026-12-31"
+  }
+ },
+ "Harpa amouretta": {
+  "ja": {
+   "value": "ヒメショクコウラ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=208165"
+  },
+  "longest": {
+   "value": 6,
+   "source": "https://www.sealifebase.se/summary/Harpa-amouretta.html"
+  }
+ },
+ "Heniochus chrysostomus": {
+  "ja": {
+   "value": "ミナミハタタテダイ",
+   "source": "https://www.wikidata.org/wiki/Q2065494"
+  },
+  "longest": {
+   "value": 18,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Heniochus-chrysostomus.html"
+  },
+  "depth": {
+   "value": [
+    2,
+    60
+   ],
+   "source": "https://www.fishbase.se/summary/Heniochus-chrysostomus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2065494",
+   "read": "2026-12-31"
+  }
+ },
+ "Heteroconger hassi": {
+  "ja": {
+   "value": "チンアナゴ",
+   "source": "https://www.wikidata.org/wiki/Q1232721"
+  },
+  "longest": {
+   "value": 45,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Heteroconger-hassi.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    50
+   ],
+   "source": "https://www.fishbase.se/summary/Heteroconger-hassi.html"
+  },
+  "temperature": {
+   "value": [
+    25,
+    29
+   ],
+   "source": "https://www.fishbase.se/summary/Heteroconger-hassi.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1232721",
+   "read": "2026-12-31"
+  }
+ },
+ "Hippocampus kuda": {
+  "ja": {
+   "value": "クロウミウマ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=212237"
+  },
+  "longest": {
+   "value": 30,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Hippocampus-kuda.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    68
+   ],
+   "source": "https://www.fishbase.se/summary/Hippocampus-kuda.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q716470",
+   "read": "2026-12-31"
+  }
+ },
+ "Holacanthus ciliaris": {
+  "ja": {
+   "value": "ホクロヤッコ",
+   "source": "https://www.wikidata.org/wiki/Q453994"
+  },
+  "longest": {
+   "value": 45,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Holacanthus-ciliaris.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    70
+   ],
+   "source": "https://www.fishbase.se/summary/Holacanthus-ciliaris.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q453994",
+   "read": "2026-12-31"
+  }
+ },
+ "Hydrocynus goliath": {
+  "ja": {
+   "value": "ムベンガ",
+   "source": "https://www.wikidata.org/wiki/Q1460026"
+  },
+  "longest": {
+   "value": 133,
+   "measure": "fork",
+   "source": "https://www.fishbase.se/summary/Hydrocynus-goliath.html"
+  },
+  "temperature": {
+   "value": [
+    23,
+    26
+   ],
+   "source": "https://www.fishbase.se/summary/Hydrocynus-goliath.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1460026",
+   "read": "2026-12-31"
+  }
+ },
+ "Hypanus americanus": {
+  "ja": {
+   "value": "アメリカアカエイ",
+   "source": "https://www.fishbase.se/comnames/CommonNamesList.php?ID=1247"
+  },
+  "longest": {
+   "value": 200,
+   "measure": "width",
+   "source": "https://www.fishbase.se/summary/Hypanus-americanus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    53
+   ],
+   "source": "https://www.fishbase.se/summary/Hypanus-americanus.html"
+  },
+  "status": {
+   "value": "near threatened",
+   "source": "https://www.wikidata.org/wiki/Q28927075",
+   "read": "2026-12-31"
+  }
+ },
+ "Hyphessobrycon eques": {
+  "longest": {
+   "value": 4,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Hyphessobrycon-eques.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    26
+   ],
+   "source": "https://www.fishbase.se/summary/Hyphessobrycon-eques.html"
+  }
+ },
+ "Hypophthalmichthys molitrix": {
+  "ja": {
+   "value": "ハクレン",
+   "source": "https://www.wikidata.org/wiki/Q76115"
+  },
+  "longest": {
+   "value": 120,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Hypophthalmichthys-molitrix.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    20
+   ],
+   "source": "https://www.fishbase.se/summary/Hypophthalmichthys-molitrix.html"
+  },
+  "temperature": {
+   "value": [
+    6,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Hypophthalmichthys-molitrix.html"
+  },
+  "status": {
+   "value": "near threatened",
+   "source": "https://www.wikidata.org/wiki/Q76115",
+   "read": "2026-12-31"
+  }
+ },
+ "Hypsypops rubicundus": {
+  "ja": {
+   "value": "ガリバルディ",
+   "source": "https://www.wikidata.org/wiki/Q1338609"
+  },
+  "longest": {
+   "value": 30,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Hypsypops-rubicundus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Hypsypops-rubicundus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1338609",
+   "read": "2026-12-31"
+  }
+ },
+ "Ictalurus punctatus": {
+  "ja": {
+   "value": "アメリカナマズ",
+   "source": "https://www.wikidata.org/wiki/Q836957"
+  },
+  "longest": {
+   "value": 132,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Ictalurus-punctatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    15
+   ],
+   "source": "https://www.fishbase.se/summary/Ictalurus-punctatus.html"
+  },
+  "temperature": {
+   "value": [
+    10,
+    32
+   ],
+   "source": "https://www.fishbase.se/summary/Ictalurus-punctatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q836957",
+   "read": "2026-12-31"
+  }
+ },
+ "Labeo catla": {
+  "longest": {
+   "value": 182,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Labeo-catla.html"
+  },
+  "temperature": {
+   "value": [
+    18,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Labeo-catla.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q129080637",
+   "read": "2026-12-31"
+  }
+ },
+ "Labeo rohita": {
+  "ja": {
+   "value": "ロフー",
+   "source": "https://www.wikidata.org/wiki/Q311727"
+  },
+  "longest": {
+   "value": 200,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Labeo-rohita.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q311727",
+   "read": "2026-12-31"
+  }
+ },
+ "Labidochromis caeruleus": {
+  "longest": {
+   "value": 8.1,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Labidochromis-caeruleus.html"
+  },
+  "temperature": {
+   "value": [
+    23,
+    26
+   ],
+   "source": "https://www.fishbase.se/summary/Labidochromis-caeruleus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q258797",
+   "read": "2026-12-31"
+  }
+ },
+ "Labroides dimidiatus": {
+  "ja": {
+   "value": "ホンソメワケベラ",
+   "source": "https://www.wikidata.org/wiki/Q2000165"
+  },
+  "longest": {
+   "value": 14,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Labroides-dimidiatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    100
+   ],
+   "source": "https://www.fishbase.se/summary/Labroides-dimidiatus.html"
+  },
+  "temperature": {
+   "value": [
+    24,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Labroides-dimidiatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2000165",
+   "read": "2026-12-31"
+  }
+ },
+ "Lepisosteus platyrhincus": {
+  "longest": {
+   "value": 132,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Lepisosteus-platyrhincus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q583737",
+   "read": "2026-12-31"
+  }
+ },
+ "Lepomis macrochirus": {
+  "ja": {
+   "value": "ブルーギル",
+   "source": "https://www.wikidata.org/wiki/Q1148148"
+  },
+  "longest": {
+   "value": 41,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Lepomis-macrochirus.html"
+  },
+  "temperature": {
+   "value": [
+    1,
+    36
+   ],
+   "source": "https://www.fishbase.se/summary/Lepomis-macrochirus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1148148",
+   "read": "2026-12-31"
+  }
+ },
+ "Leptonychotes weddellii": {
+  "ja": {
+   "value": "ウェッデルアザラシ",
+   "source": "https://www.wikidata.org/wiki/Q313166"
+  },
+  "longest": {
+   "value": 330,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Leptonychotes-weddellii.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    700
+   ],
+   "source": "https://www.sealifebase.se/summary/Leptonychotes-weddellii.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q313166",
+   "read": "2026-12-31"
+  }
+ },
+ "Linckia laevigata": {
+  "ja": {
+   "value": "アオヒトデ",
+   "source": "https://www.wikidata.org/wiki/Q882716"
+  },
+  "longest": {
+   "value": 40,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Linckia-laevigata.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    60
+   ],
+   "source": "https://www.sealifebase.se/summary/Linckia-laevigata.html"
+  }
+ },
+ "Lithobates pipiens": {
+  "ja": {
+   "value": "ヒョウガエル",
+   "source": "https://www.wikidata.org/wiki/Q1819586"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1819586",
+   "read": "2026-12-31"
+  }
+ },
+ "Loxorhynchus crispatus": {
+  "longest": {
+   "value": 9,
+   "measure": "carapace width",
+   "source": "https://www.sealifebase.se/summary/Loxorhynchus-crispatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    180
+   ],
+   "source": "https://www.sealifebase.se/summary/Loxorhynchus-crispatus.html"
+  }
+ },
+ "Lysmata amboinensis": {
+  "ja": {
+   "value": "アカシマシラヒゲエビ",
+   "source": "https://www.wikidata.org/wiki/Q1661787"
+  }
+ },
+ "Lysmata wurdemanni": {
+  "longest": {
+   "value": 0.7,
+   "measure": "carapace length",
+   "source": "https://www.sealifebase.se/summary/Lysmata-wurdemanni.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    37
+   ],
+   "source": "https://www.sealifebase.se/summary/Lysmata-wurdemanni.html"
+  }
+ },
+ "Mastigias papua etpisoni": {
+  "ja": {
+   "value": "タコクラゲ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=220485"
+  },
+  "longest": {
+   "value": 8,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Mastigias-papua.html"
+  }
+ },
+ "Mayaheros urophthalmus": {
+  "longest": {
+   "value": 39.4,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Mayaheros-urophthalmus.html"
+  },
+  "temperature": {
+   "value": [
+    20,
+    39
+   ],
+   "source": "https://www.fishbase.se/summary/Mayaheros-urophthalmus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q25354031",
+   "read": "2026-12-31"
+  }
+ },
+ "Maylandia callainos": {
+  "longest": {
+   "value": 8,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Maylandia-callainos.html"
+  },
+  "depth": {
+   "value": [
+    3,
+    4
+   ],
+   "source": "https://www.fishbase.se/summary/Maylandia-callainos.html"
+  },
+  "temperature": {
+   "value": [
+    24,
+    26
+   ],
+   "source": "https://www.fishbase.se/summary/Maylandia-callainos.html"
+  }
+ },
+ "Maylandia estherae": {
+  "longest": {
+   "value": 7.9,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Maylandia-estherae.html"
+  }
+ },
+ "Maylandia zebra": {
+  "longest": {
+   "value": 11.3,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Maylandia-zebra.html"
+  },
+  "depth": {
+   "value": [
+    6,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Maylandia-zebra.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Maylandia-zebra.html"
+  }
+ },
+ "Megaptera novaeangliae": {
+  "ja": {
+   "value": "ザトウクジラ",
+   "source": "https://www.wikidata.org/wiki/Q132905"
+  },
+  "longest": {
+   "value": 1890,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Megaptera-novaeangliae.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    616
+   ],
+   "source": "https://www.sealifebase.se/summary/Megaptera-novaeangliae.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q132905",
+   "read": "2026-12-31"
+  }
+ },
+ "Melanocetus johnsonii": {
+  "ja": {
+   "value": "ペリカンアンコウ",
+   "source": "https://www.wikidata.org/wiki/Q535212"
+  },
+  "longest": {
+   "value": 18,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Melanocetus-johnsonii.html"
+  },
+  "depth": {
+   "value": [
+    100,
+    4500
+   ],
+   "source": "https://www.fishbase.se/summary/Melanocetus-johnsonii.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q535212",
+   "read": "2026-12-31"
+  }
+ },
+ "Micropterus salmoides": {
+  "ja": {
+   "value": "オオクチバス",
+   "source": "https://www.wikidata.org/wiki/Q755105"
+  },
+  "longest": {
+   "value": 97,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Micropterus-salmoides.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    6
+   ],
+   "source": "https://www.fishbase.se/summary/Micropterus-salmoides.html"
+  },
+  "temperature": {
+   "value": [
+    10,
+    32
+   ],
+   "source": "https://www.fishbase.se/summary/Micropterus-salmoides.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q755105",
+   "read": "2026-12-31"
+  }
+ },
+ "Mirounga leonina": {
+  "ja": {
+   "value": "ミナミゾウアザラシ",
+   "source": "https://www.wikidata.org/wiki/Q215343"
+  },
+  "longest": {
+   "value": 685,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Mirounga-leonina.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    8000
+   ],
+   "source": "https://www.sealifebase.se/summary/Mirounga-leonina.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q215343",
+   "read": "2026-12-31"
+  }
+ },
+ "Mobula alfredi": {
+  "ja": {
+   "value": "ナンヨウマンタ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1042871"
+  },
+  "longest": {
+   "value": 450,
+   "measure": "width",
+   "source": "https://www.fishbase.se/summary/Mobula-alfredi.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    120
+   ],
+   "source": "https://www.fishbase.se/summary/Mobula-alfredi.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q46459944",
+   "read": "2026-12-31"
+  }
+ },
+ "Mola mola": {
+  "ja": {
+   "value": "マンボウ",
+   "source": "https://www.wikidata.org/wiki/Q192285"
+  },
+  "longest": {
+   "value": 333,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Mola-mola.html"
+  },
+  "depth": {
+   "value": [
+    30,
+    1515
+   ],
+   "source": "https://www.fishbase.se/summary/Mola-mola.html"
+  },
+  "temperature": {
+   "value": [
+    12,
+    25
+   ],
+   "source": "https://www.fishbase.se/summary/Mola-mola.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q192285",
+   "read": "2026-12-31"
+  }
+ },
+ "Monodon monoceros": {
+  "ja": {
+   "value": "イッカク",
+   "source": "https://www.wikidata.org/wiki/Q159426"
+  },
+  "longest": {
+   "value": 470,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Monodon-monoceros.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1500
+   ],
+   "source": "https://www.sealifebase.se/summary/Monodon-monoceros.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q159426",
+   "read": "2026-12-31"
+  }
+ },
+ "Morus capensis": {
+  "ja": {
+   "value": "ケープシロカツオドリ",
+   "source": "https://www.wikidata.org/wiki/Q923985"
+  },
+  "longest": {
+   "value": 85,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Morus-capensis.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q923985",
+   "read": "2026-12-31"
+  }
+ },
+ "Murex pecten": {
+  "ja": {
+   "value": "ホネガイ",
+   "source": "https://www.wikidata.org/wiki/Q613495"
+  },
+  "longest": {
+   "value": 15,
+   "source": "https://www.sealifebase.se/summary/Murex-pecten.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    340
+   ],
+   "source": "https://www.sealifebase.se/summary/Murex-pecten.html"
+  }
+ },
+ "Myctophum punctatum": {
+  "longest": {
+   "value": 11,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Myctophum-punctatum.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1000
+   ],
+   "source": "https://www.fishbase.se/summary/Myctophum-punctatum.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2096590",
+   "read": "2026-12-31"
+  }
+ },
+ "Naucrates ductor": {
+  "ja": {
+   "value": "ブリモドキ",
+   "source": "https://www.wikidata.org/wiki/Q223289"
+  },
+  "longest": {
+   "value": 70,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Naucrates-ductor.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    300
+   ],
+   "source": "https://www.fishbase.se/summary/Naucrates-ductor.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q223289",
+   "read": "2026-12-31"
+  }
+ },
+ "Neophocaena asiaeorientalis": {
+  "ja": {
+   "value": "ヨウスコウスナメリ",
+   "source": "https://www.wikidata.org/wiki/Q22286308"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q22286308",
+   "read": "2026-12-31"
+  }
+ },
+ "Nimbochromis venustus": {
+  "longest": {
+   "value": 25,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Nimbochromis-venustus.html"
+  },
+  "depth": {
+   "value": [
+    6,
+    23
+   ],
+   "source": "https://www.fishbase.se/summary/Nimbochromis-venustus.html"
+  },
+  "temperature": {
+   "value": [
+    25,
+    27
+   ],
+   "source": "https://www.fishbase.se/summary/Nimbochromis-venustus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q138905",
+   "read": "2026-12-31"
+  }
+ },
+ "Odontaster validus": {
+  "ja": {
+   "value": "オドンタステル・ヴァリデュス",
+   "source": "https://www.wikidata.org/wiki/Q1748711"
+  }
+ },
+ "Odontodactylus scyllarus": {
+  "ja": {
+   "value": "モンハナシャコ",
+   "source": "https://www.wikidata.org/wiki/Q43735"
+  },
+  "longest": {
+   "value": 17,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Odontodactylus-scyllarus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    100
+   ],
+   "source": "https://www.sealifebase.se/summary/Odontodactylus-scyllarus.html"
+  }
+ },
+ "Oncorhynchus nerka": {
+  "ja": {
+   "value": "ベニザケ",
+   "source": "https://www.wikidata.org/wiki/Q44064"
+  },
+  "longest": {
+   "value": 84,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Oncorhynchus-nerka.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    250
+   ],
+   "source": "https://www.fishbase.se/summary/Oncorhynchus-nerka.html"
+  },
+  "temperature": {
+   "value": [
+    0,
+    25
+   ],
+   "source": "https://www.fishbase.se/summary/Oncorhynchus-nerka.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q44064",
+   "read": "2026-12-31"
+  }
+ },
+ "Ophthalmosaurus icenicus": {
+  "ja": {
+   "value": "オフタルモサウルス",
+   "source": "https://www.wikidata.org/wiki/Q131208"
+  }
+ },
+ "Orcinus orca": {
+  "ja": {
+   "value": "シャチ",
+   "source": "https://www.wikidata.org/wiki/Q26843"
+  },
+  "longest": {
+   "value": 980,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Orcinus-orca.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    2652
+   ],
+   "source": "https://www.sealifebase.se/summary/Orcinus-orca.html"
+  },
+  "status": {
+   "value": "data deficient",
+   "source": "https://www.wikidata.org/wiki/Q26843",
+   "read": "2026-12-31"
+  }
+ },
+ "Orestias lutea": {
+  "ja": {
+   "value": "カラチェ",
+   "source": "https://www.wikidata.org/wiki/Q490401"
+  }
+ },
+ "Otodus megalodon": {
+  "ja": {
+   "value": "メガロドン",
+   "source": "https://www.wikidata.org/wiki/Q163873"
+  }
+ },
+ "Panulirus longipes": {
+  "ja": {
+   "value": "カノコイセエビ",
+   "source": "https://www.wikidata.org/wiki/Q6494136"
+  },
+  "longest": {
+   "value": 30,
+   "measure": "body",
+   "source": "https://www.sealifebase.se/summary/Panulirus-longipes.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    122
+   ],
+   "source": "https://www.sealifebase.se/summary/Panulirus-longipes.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q6494136",
+   "read": "2026-12-31"
+  }
+ },
+ "Paracanthurus hepatus": {
+  "ja": {
+   "value": "ナンヨウハギ",
+   "source": "https://www.wikidata.org/wiki/Q278307"
+  },
+  "longest": {
+   "value": 31,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Paracanthurus-hepatus.html"
+  },
+  "depth": {
+   "value": [
+    2,
+    40
+   ],
+   "source": "https://www.fishbase.se/summary/Paracanthurus-hepatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q278307",
+   "read": "2026-12-31"
+  }
+ },
+ "Paracheirodon innesi": {
+  "ja": {
+   "value": "ネオンテトラ",
+   "source": "https://www.wikidata.org/wiki/Q131431"
+  },
+  "longest": {
+   "value": 2.5,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Paracheirodon-innesi.html"
+  },
+  "temperature": {
+   "value": [
+    20,
+    26
+   ],
+   "source": "https://www.fishbase.se/summary/Paracheirodon-innesi.html"
+  }
+ },
+ "Patiria miniata": {
+  "longest": {
+   "value": 20,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Patiria-miniata.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    302
+   ],
+   "source": "https://www.sealifebase.se/summary/Patiria-miniata.html"
+  }
+ },
+ "Perisesarma bidens": {
+  "ja": {
+   "value": "フタバカクガニ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=1061901"
+  }
+ },
+ "Perisphinctes": {
+  "ja": {
+   "value": "ペリスフィンクテス",
+   "source": "https://www.wikidata.org/wiki/Q3899935"
+  }
+ },
+ "Phoca vitulina": {
+  "ja": {
+   "value": "ゼニガタアザラシ",
+   "source": "https://www.wikidata.org/wiki/Q26913"
+  },
+  "longest": {
+   "value": 190,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Phoca-vitulina.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q26913",
+   "read": "2026-12-31"
+  }
+ },
+ "Phycodurus eques": {
+  "ja": {
+   "value": "リーフィーシードラゴン",
+   "source": "https://www.wikidata.org/wiki/Q501644"
+  },
+  "longest": {
+   "value": 35,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Phycodurus-eques.html"
+  },
+  "depth": {
+   "value": [
+    4,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Phycodurus-eques.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q501644",
+   "read": "2026-12-31"
+  }
+ },
+ "Physalia physalis": {
+  "ja": {
+   "value": "カツオノエボシ",
+   "source": "https://www.wikidata.org/wiki/Q202526"
+  }
+ },
+ "Piaractus mesopotamicus": {
+  "ja": {
+   "value": "パクー",
+   "source": "https://www.wikidata.org/wiki/Q345262"
+  },
+  "longest": {
+   "value": 50,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Piaractus-mesopotamicus.html"
+  }
+ },
+ "Pisaster ochraceus": {
+  "ja": {
+   "value": "ピサステル・オクラケウス",
+   "source": "https://www.wikidata.org/wiki/Q2727642"
+  },
+  "longest": {
+   "value": 35,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Pisaster-ochraceus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    90
+   ],
+   "source": "https://www.sealifebase.se/summary/Pisaster-ochraceus.html"
+  }
+ },
+ "Planorbarius corneus": {
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q598612",
+   "read": "2026-12-31"
+  }
+ },
+ "Platanista gangetica": {
+  "ja": {
+   "value": "ガンジスカワイルカ",
+   "source": "https://www.wikidata.org/wiki/Q210872"
+  },
+  "longest": {
+   "value": 260,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Platanista-gangetica.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q210872",
+   "read": "2026-12-31"
+  }
+ },
+ "Pleurobrachia bachei": {
+  "longest": {
+   "value": 1,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Pleurobrachia-bachei.html"
+  }
+ },
+ "Pomacanthus imperator": {
+  "ja": {
+   "value": "タテジマキンチャクダイ",
+   "source": "https://www.wikidata.org/wiki/Q847501"
+  },
+  "longest": {
+   "value": 40,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Pomacanthus-imperator.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    100
+   ],
+   "source": "https://www.fishbase.se/summary/Pomacanthus-imperator.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q847501",
+   "read": "2026-12-31"
+  }
+ },
+ "Pomacanthus paru": {
+  "ja": {
+   "value": "フレンチエンゼルフィッシュ",
+   "source": "https://www.wikidata.org/wiki/Q369441"
+  },
+  "longest": {
+   "value": 41.1,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Pomacanthus-paru.html"
+  },
+  "depth": {
+   "value": [
+    3,
+    100
+   ],
+   "source": "https://www.fishbase.se/summary/Pomacanthus-paru.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q369441",
+   "read": "2026-12-31"
+  }
+ },
+ "Potamotrygon leopoldi": {
+  "ja": {
+   "value": "ポルカドット・スティングレイ",
+   "source": "https://www.wikidata.org/wiki/Q2431915"
+  },
+  "longest": {
+   "value": 111,
+   "measure": "width",
+   "source": "https://www.fishbase.se/summary/Potamotrygon-leopoldi.html"
+  },
+  "temperature": {
+   "value": [
+    20,
+    25
+   ],
+   "source": "https://www.fishbase.se/summary/Potamotrygon-leopoldi.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q2431915",
+   "read": "2026-12-31"
+  }
+ },
+ "Potamotrygon motoro": {
+  "ja": {
+   "value": "ポタモトリゴン・モトロ",
+   "source": "https://www.wikidata.org/wiki/Q1297913"
+  },
+  "longest": {
+   "value": 50,
+   "measure": "width",
+   "source": "https://www.fishbase.se/summary/Potamotrygon-motoro.html"
+  },
+  "temperature": {
+   "value": [
+    24,
+    26
+   ],
+   "source": "https://www.fishbase.se/summary/Potamotrygon-motoro.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1297913",
+   "read": "2026-12-31"
+  }
+ },
+ "Pristis pristis": {
+  "ja": {
+   "value": "オオノコギリエイ",
+   "source": "https://www.wikidata.org/wiki/Q1094698"
+  },
+  "longest": {
+   "value": 750,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Pristis-pristis.html"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q1094698",
+   "read": "2026-12-31"
+  }
+ },
+ "Procambarus clarkii": {
+  "ja": {
+   "value": "アメリカザリガニ",
+   "source": "https://www.wikidata.org/wiki/Q1133124"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1133124",
+   "read": "2026-12-31"
+  }
+ },
+ "Pseudanthias squamipinnis": {
+  "ja": {
+   "value": "キンギョハナダイ",
+   "source": "https://www.wikidata.org/wiki/Q1051716"
+  },
+  "longest": {
+   "value": 15,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Pseudanthias-squamipinnis.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    55
+   ],
+   "source": "https://www.fishbase.se/summary/Pseudanthias-squamipinnis.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Pseudanthias-squamipinnis.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1051716",
+   "read": "2026-12-31"
+  }
+ },
+ "Pterois volitans": {
+  "ja": {
+   "value": "ハナミノカサゴ",
+   "source": "https://www.wikidata.org/wiki/Q824672"
+  },
+  "longest": {
+   "value": 45.7,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Pterois-volitans.html"
+  },
+  "depth": {
+   "value": [
+    2,
+    55
+   ],
+   "source": "https://www.fishbase.se/summary/Pterois-volitans.html"
+  },
+  "temperature": {
+   "value": [
+    22,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Pterois-volitans.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q824672",
+   "read": "2026-12-31"
+  }
+ },
+ "Pteronura brasiliensis": {
+  "ja": {
+   "value": "オオカワウソ",
+   "source": "https://www.wikidata.org/wiki/Q83774"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q83774",
+   "read": "2026-12-31"
+  }
+ },
+ "Pterophyllum scalare": {
+  "ja": {
+   "value": "スカラレ・エンゼル",
+   "source": "https://www.wikidata.org/wiki/Q827441"
+  },
+  "longest": {
+   "value": 10.5,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Pterophyllum-scalare.html"
+  },
+  "temperature": {
+   "value": [
+    24,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Pterophyllum-scalare.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q827441",
+   "read": "2026-12-31"
+  }
+ },
+ "Pusa sibirica": {
+  "ja": {
+   "value": "バイカルアザラシ",
+   "source": "https://www.wikidata.org/wiki/Q4535"
+  },
+  "longest": {
+   "value": 140,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Pusa-sibirica.html"
+  },
+  "depth": {
+   "value": [
+    50,
+    300
+   ],
+   "source": "https://www.sealifebase.se/summary/Pusa-sibirica.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q4535",
+   "read": "2026-12-31"
+  }
+ },
+ "Pycnopodia helianthoides": {
+  "ja": {
+   "value": "ニチリンヒトデ",
+   "source": "https://www.wikidata.org/wiki/Q1857023"
+  },
+  "longest": {
+   "value": 90,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Pycnopodia-helianthoides.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    435
+   ],
+   "source": "https://www.sealifebase.se/summary/Pycnopodia-helianthoides.html"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q1857023",
+   "read": "2026-12-31"
+  }
+ },
+ "Pygocentrus nattereri": {
+  "ja": {
+   "value": "ピラニア・ナッテリー",
+   "source": "https://www.wikidata.org/wiki/Q928382"
+  },
+  "longest": {
+   "value": 50,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Pygocentrus-nattereri.html"
+  },
+  "temperature": {
+   "value": [
+    23,
+    27
+   ],
+   "source": "https://www.fishbase.se/summary/Pygocentrus-nattereri.html"
+  }
+ },
+ "Pygoplites diacanthus": {
+  "ja": {
+   "value": "ニシキヤッコ",
+   "source": "https://www.wikidata.org/wiki/Q1759426"
+  },
+  "longest": {
+   "value": 25,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Pygoplites-diacanthus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    110
+   ],
+   "source": "https://www.fishbase.se/summary/Pygoplites-diacanthus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1759426",
+   "read": "2026-12-31"
+  }
+ },
+ "Pygoscelis papua": {
+  "ja": {
+   "value": "ジェンツーペンギン",
+   "source": "https://www.wikidata.org/wiki/Q213021"
+  },
+  "longest": {
+   "value": 81,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Pygoscelis-papua.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q213021",
+   "read": "2026-12-31"
+  }
+ },
+ "Rhincodon typus": {
+  "ja": {
+   "value": "ジンベエザメ",
+   "source": "https://www.wikidata.org/wiki/Q80378"
+  },
+  "longest": {
+   "value": 2000,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Rhincodon-typus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1928
+   ],
+   "source": "https://www.fishbase.se/summary/Rhincodon-typus.html"
+  },
+  "temperature": {
+   "value": [
+    18,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Rhincodon-typus.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q80378",
+   "read": "2026-12-31"
+  }
+ },
+ "Rhinecanthus aculeatus": {
+  "ja": {
+   "value": "ムラサメモンガラ",
+   "source": "https://www.wikidata.org/wiki/Q1331593"
+  },
+  "longest": {
+   "value": 30,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Rhinecanthus-aculeatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    50
+   ],
+   "source": "https://www.fishbase.se/summary/Rhinecanthus-aculeatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1331593",
+   "read": "2026-12-31"
+  }
+ },
+ "Riftia pachyptila": {
+  "ja": {
+   "value": "ガラパゴスハオリムシ",
+   "source": "https://www.wikidata.org/wiki/Q133020"
+  },
+  "longest": {
+   "value": 200,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Riftia-pachyptila.html"
+  },
+  "depth": {
+   "value": [
+    2564,
+    2673
+   ],
+   "source": "https://www.sealifebase.se/summary/Riftia-pachyptila.html"
+  }
+ },
+ "Salminus brasiliensis": {
+  "ja": {
+   "value": "ドラド",
+   "source": "https://www.wikidata.org/wiki/Q311673"
+  },
+  "longest": {
+   "value": 100,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Salminus-brasiliensis.html"
+  }
+ },
+ "Salmo trutta": {
+  "ja": {
+   "value": "ブラウントラウト",
+   "source": "https://www.wikidata.org/wiki/Q2857311"
+  },
+  "longest": {
+   "value": 140,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Salmo-trutta.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Salmo-trutta.html"
+  },
+  "temperature": {
+   "value": [
+    18,
+    24
+   ],
+   "source": "https://www.fishbase.se/summary/Salmo-trutta.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2857311",
+   "read": "2026-12-31"
+  }
+ },
+ "Salvelinus alpinus": {
+  "ja": {
+   "value": "北極イワナ",
+   "source": "https://www.wikidata.org/wiki/Q421047"
+  },
+  "longest": {
+   "value": 107,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Salvelinus-alpinus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    70
+   ],
+   "source": "https://www.fishbase.se/summary/Salvelinus-alpinus.html"
+  },
+  "temperature": {
+   "value": [
+    4,
+    16
+   ],
+   "source": "https://www.fishbase.se/summary/Salvelinus-alpinus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q421047",
+   "read": "2026-12-31"
+  }
+ },
+ "Sardinops sagax": {
+  "ja": {
+   "value": "マイワシ",
+   "source": "https://www.wikidata.org/wiki/Q2069084"
+  },
+  "longest": {
+   "value": 39.5,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Sardinops-sagax.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    200
+   ],
+   "source": "https://www.fishbase.se/summary/Sardinops-sagax.html"
+  },
+  "temperature": {
+   "value": [
+    9,
+    21
+   ],
+   "source": "https://www.fishbase.se/summary/Sardinops-sagax.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2069084",
+   "read": "2026-12-31"
+  }
+ },
+ "Scorpis violacea": {
+  "longest": {
+   "value": 40,
+   "measure": "fork",
+   "source": "https://www.fishbase.se/summary/Scorpis-violacea.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Scorpis-violacea.html"
+  }
+ },
+ "Sepia officinalis": {
+  "ja": {
+   "value": "ヨーロッパコウイカ",
+   "source": "https://www.wikidata.org/wiki/Q756724"
+  },
+  "longest": {
+   "value": 49,
+   "measure": "mantle",
+   "source": "https://www.sealifebase.se/summary/Sepia-officinalis.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    242
+   ],
+   "source": "https://www.sealifebase.se/summary/Sepia-officinalis.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q756724",
+   "read": "2026-12-31"
+  }
+ },
+ "Siganus vulpinus": {
+  "ja": {
+   "value": "ヒフキアイゴ",
+   "source": "https://www.fishbase.se/comnames/CommonNamesList.php?ID=4629"
+  },
+  "longest": {
+   "value": 25,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Siganus-vulpinus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Siganus-vulpinus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q258544",
+   "read": "2026-12-31"
+  }
+ },
+ "Spheniscus humboldti": {
+  "ja": {
+   "value": "フンボルトペンギン",
+   "source": "https://www.wikidata.org/wiki/Q224151"
+  },
+  "longest": {
+   "value": 65,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Spheniscus-humboldti.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q224151",
+   "read": "2026-12-31"
+  }
+ },
+ "Spheniscus mendiculus": {
+  "ja": {
+   "value": "ガラパゴスペンギン",
+   "source": "https://www.wikidata.org/wiki/Q206668"
+  },
+  "longest": {
+   "value": 53,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Spheniscus-mendiculus.html"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q206668",
+   "read": "2026-12-31"
+  }
+ },
+ "Sphyrna lewini": {
+  "ja": {
+   "value": "アカシュモクザメ",
+   "source": "https://www.wikidata.org/wiki/Q873701"
+  },
+  "longest": {
+   "value": 430,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Sphyrna-lewini.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1043
+   ],
+   "source": "https://www.fishbase.se/summary/Sphyrna-lewini.html"
+  },
+  "status": {
+   "value": "critically endangered",
+   "source": "https://www.wikidata.org/wiki/Q873701",
+   "read": "2026-12-31"
+  }
+ },
+ "Stegostoma tigrinum": {
+  "ja": {
+   "value": "トラフザメ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=313100"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q107055371",
+   "read": "2026-12-31"
+  }
+ },
+ "Stenella longirostris": {
+  "ja": {
+   "value": "ハシナガイルカ",
+   "source": "https://www.wikidata.org/wiki/Q649513"
+  },
+  "longest": {
+   "value": 240,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Stenella-longirostris.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    4330
+   ],
+   "source": "https://www.sealifebase.se/summary/Stenella-longirostris.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q649513",
+   "read": "2026-12-31"
+  }
+ },
+ "Stichopus": {
+  "ja": {
+   "value": "シカクナマコ属",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=123459"
+  }
+ },
+ "Strongylocentrotus purpuratus": {
+  "ja": {
+   "value": "アメリカムラサキウニ",
+   "source": "https://www.wikidata.org/wiki/Q1936405"
+  },
+  "longest": {
+   "value": 8.5,
+   "measure": "width",
+   "source": "https://www.sealifebase.se/summary/Strongylocentrotus-purpuratus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    161
+   ],
+   "source": "https://www.sealifebase.se/summary/Strongylocentrotus-purpuratus.html"
+  }
+ },
+ "Sus domesticus": {
+  "ja": {
+   "value": "ブタ",
+   "source": "https://www.wikidata.org/wiki/Q787"
+  }
+ },
+ "Symphysodon aequifasciatus": {
+  "longest": {
+   "value": 13.7,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Symphysodon-aequifasciatus.html"
+  },
+  "temperature": {
+   "value": [
+    26,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Symphysodon-aequifasciatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q3091839",
+   "read": "2026-12-31"
+  }
+ },
+ "Synchiropus splendidus": {
+  "ja": {
+   "value": "ニシキテグリ",
+   "source": "https://www.wikidata.org/wiki/Q77062"
+  },
+  "longest": {
+   "value": 7,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Synchiropus-splendidus.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    18
+   ],
+   "source": "https://www.fishbase.se/summary/Synchiropus-splendidus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q77062",
+   "read": "2026-12-31"
+  }
+ },
+ "Tegula funebralis": {
+  "longest": {
+   "value": 3,
+   "measure": "shell",
+   "source": "https://www.sealifebase.se/summary/Tegula-funebralis.html"
+  }
+ },
+ "Telmatobius culeus": {
+  "ja": {
+   "value": "チチカカミズガエル",
+   "source": "https://www.wikidata.org/wiki/Q1628083"
+  },
+  "status": {
+   "value": "endangered",
+   "source": "https://www.wikidata.org/wiki/Q1628083",
+   "read": "2026-12-31"
+  }
+ },
+ "Thermarces cerberus": {
+  "longest": {
+   "value": 21.8,
+   "measure": "standard",
+   "source": "https://www.fishbase.se/summary/Thermarces-cerberus.html"
+  },
+  "depth": {
+   "value": [
+    2300,
+    2630
+   ],
+   "source": "https://www.fishbase.se/summary/Thermarces-cerberus.html"
+  }
+ },
+ "Thunnus albacares": {
+  "ja": {
+   "value": "キハダ",
+   "source": "https://www.wikidata.org/wiki/Q269781"
+  },
+  "longest": {
+   "value": 239,
+   "measure": "fork",
+   "source": "https://www.fishbase.se/summary/Thunnus-albacares.html"
+  },
+  "depth": {
+   "value": [
+    1,
+    1602
+   ],
+   "source": "https://www.fishbase.se/summary/Thunnus-albacares.html"
+  },
+  "temperature": {
+   "value": [
+    15,
+    31
+   ],
+   "source": "https://www.fishbase.se/summary/Thunnus-albacares.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q269781",
+   "read": "2026-12-31"
+  }
+ },
+ "Toxotes jaculatrix": {
+  "ja": {
+   "value": "テッポウウオ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=283021"
+  },
+  "longest": {
+   "value": 30,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Toxotes-jaculatrix.html"
+  },
+  "temperature": {
+   "value": [
+    25,
+    30
+   ],
+   "source": "https://www.fishbase.se/summary/Toxotes-jaculatrix.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1522625",
+   "read": "2026-12-31"
+  }
+ },
+ "Trachemys scripta elegans": {
+  "ja": {
+   "value": "ミシシッピアカミミガメ",
+   "source": "https://www.wikidata.org/wiki/Q207839"
+  }
+ },
+ "Triakis semifasciata": {
+  "ja": {
+   "value": "カリフォルニアドチザメ",
+   "source": "https://www.wikidata.org/wiki/Q1478899"
+  },
+  "longest": {
+   "value": 198,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Triakis-semifasciata.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    156
+   ],
+   "source": "https://www.fishbase.se/summary/Triakis-semifasciata.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1478899",
+   "read": "2026-12-31"
+  }
+ },
+ "Trichechus manatus": {
+  "ja": {
+   "value": "アメリカマナティー",
+   "source": "https://www.wikidata.org/wiki/Q40261"
+  },
+  "longest": {
+   "value": 390,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Trichechus-manatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    13
+   ],
+   "source": "https://www.sealifebase.se/summary/Trichechus-manatus.html"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q40261",
+   "read": "2026-12-31"
+  }
+ },
+ "Tridacna squamosa": {
+  "ja": {
+   "value": "ヒレシャコガイ",
+   "source": "https://www.wikidata.org/wiki/Q1057462"
+  },
+  "longest": {
+   "value": 45,
+   "measure": "shell",
+   "source": "https://www.sealifebase.se/summary/Tridacna-squamosa.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    42
+   ],
+   "source": "https://www.sealifebase.se/summary/Tridacna-squamosa.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q1057462",
+   "read": "2026-12-31"
+  }
+ },
+ "Tursiops truncatus": {
+  "ja": {
+   "value": "ハンドウイルカ",
+   "source": "https://www.wikidata.org/wiki/Q174199"
+  },
+  "longest": {
+   "value": 380,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Tursiops-truncatus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    1316
+   ],
+   "source": "https://www.sealifebase.se/summary/Tursiops-truncatus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q174199",
+   "read": "2026-12-31"
+  }
+ },
+ "Ursus arctos": {
+  "ja": {
+   "value": "ヒグマ",
+   "source": "https://www.wikidata.org/wiki/Q36341"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q36341",
+   "read": "2026-12-31"
+  }
+ },
+ "Zalophus californianus": {
+  "ja": {
+   "value": "カリフォルニアアシカ",
+   "source": "https://www.wikidata.org/wiki/Q379732"
+  },
+  "longest": {
+   "value": 240,
+   "measure": "total",
+   "source": "https://www.sealifebase.se/summary/Zalophus-californianus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q379732",
+   "read": "2026-12-31"
+  }
+ },
+ "Zanclus cornutus": {
+  "ja": {
+   "value": "ツノダシ",
+   "source": "https://www.wikidata.org/wiki/Q941448"
+  },
+  "longest": {
+   "value": 23,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Zanclus-cornutus.html"
+  },
+  "depth": {
+   "value": [
+    0,
+    182
+   ],
+   "source": "https://www.fishbase.se/summary/Zanclus-cornutus.html"
+  },
+  "temperature": {
+   "value": [
+    24,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Zanclus-cornutus.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q941448",
+   "read": "2026-12-31"
+  }
+ },
+ "Zebrasoma flavescens": {
+  "ja": {
+   "value": "キイロハギ",
+   "source": "https://www.wikidata.org/wiki/Q900868"
+  },
+  "longest": {
+   "value": 20,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Zebrasoma-flavescens.html"
+  },
+  "depth": {
+   "value": [
+    2,
+    46
+   ],
+   "source": "https://www.fishbase.se/summary/Zebrasoma-flavescens.html"
+  },
+  "temperature": {
+   "value": [
+    24,
+    28
+   ],
+   "source": "https://www.fishbase.se/summary/Zebrasoma-flavescens.html"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q900868",
+   "read": "2026-12-31"
+  }
+ }
+}

@@ -1,0 +1,794 @@
+{
+  "achilles": [
+    {
+      "by": "Cricket Raspet",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/327382269"
+    }
+  ],
+  "angelfish": [
+    {
+      "by": "Matthew Inabinett",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/253837320"
+    }
+  ],
+  "anthias": [
+    {
+      "by": "Storm Martin",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/171054505"
+    }
+  ],
+  "arapaima": [
+    {
+      "by": "Julien Lepage",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/32584038"
+    },
+    {
+      "by": "Julien Lepage",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/239816084",
+      "note": "tail fin"
+    }
+  ],
+  "archerfish": [
+    {
+      "by": "Pierre Pericard",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/321013010"
+    }
+  ],
+  "arcticchar": [
+    {
+      "by": "Alison Copeland",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/179035052"
+    }
+  ],
+  "baitball": [
+    {
+      "by": "Jacobus Retief",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/390493952"
+    }
+  ],
+  "balloonfish": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/241551262"
+    }
+  ],
+  "bannerfish": [
+    {
+      "by": "norcalmc",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/166459943"
+    }
+  ],
+  "bass": [
+    {
+      "by": "Nigel Hoadley",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/359371914"
+    }
+  ],
+  "betta": [
+    {
+      "by": "olmagon",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/274740019"
+    }
+  ],
+  "bettared": [
+    {
+      "by": "Crap Fou",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/33553652"
+    }
+  ],
+  "bigeyejack": [
+    {
+      "by": "Debra Baker",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/416638189",
+      "note": "colour restored from a blue-water photograph"
+    }
+  ],
+  "blacktip": [
+    {
+      "by": "desertnaturalist",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/26218736"
+    }
+  ],
+  "bluegill": [
+    {
+      "by": "Quinn",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/373271811"
+    }
+  ],
+  "bluemaomao": [
+    {
+      "by": "Luca Davenport-Thomas",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/263095867"
+    }
+  ],
+  "bluetang": [
+    {
+      "by": "Nicola Crockford",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/339235222"
+    }
+  ],
+  "bronzewhaler": [
+    {
+      "by": "Daniel Benák",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/134590155",
+      "note": "recoloured from a grey reef shark"
+    }
+  ],
+  "browntrout": [
+    {
+      "by": "Daniel Benák",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/166561029"
+    }
+  ],
+  "catfish": [
+    {
+      "by": "Dean Hester",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/246814623"
+    }
+  ],
+  "catla": [
+    {
+      "by": "Ameet Mandavia",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/74622251"
+    }
+  ],
+  "chromis": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/192568015"
+    }
+  ],
+  "clownfish": [
+    {
+      "by": "Karim Haddad",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/412884739"
+    }
+  ],
+  "clowntrigger": [
+    {
+      "by": "Nicola Crockford",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/421109246"
+    }
+  ],
+  "conesnail": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d.si.edu/object/3d/c29a9ede-c224-46c9-8791-69ff36c23828",
+      "note": "shell"
+    }
+  ],
+  "copperband": [
+    {
+      "by": "David Pupăză",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/119079976"
+    }
+  ],
+  "crownofthorns": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d.si.edu/object/3d/50a5728c-75c3-4341-80b8-e08764f37ed9"
+    }
+  ],
+  "damsel": [
+    {
+      "by": "Jan Ebr &amp; Ivana Ebrová",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/156378339"
+    }
+  ],
+  "decoratorcrab": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7",
+      "note": "body and claws, from a scan of Callinectes sapidus"
+    }
+  ],
+  "demoiselle": [
+    {
+      "by": "daan_hoffmann",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/38140379"
+    }
+  ],
+  "discus": [
+    {
+      "by": "Jose Gutierrez Higa",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/334128926"
+    }
+  ],
+  "discusblue": [
+    {
+      "by": "Vince Smith",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/52793585"
+    }
+  ],
+  "dorado": [
+    {
+      "by": "PampaSorro",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/286119095"
+    }
+  ],
+  "eagleray": [
+    {
+      "by": "aarongunnar",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/2682711"
+    }
+  ],
+  "elephantnose": [
+    {
+      "by": "Matthew Inabinett",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/236319217"
+    }
+  ],
+  "emperor": [
+    {
+      "by": "Robert Taylor",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/9458919"
+    }
+  ],
+  "foxface": [
+    {
+      "by": "libby hepburn",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/188466407"
+    }
+  ],
+  "french": [
+    {
+      "by": "Jim Wallace",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/101904366"
+    }
+  ],
+  "gar": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/109262985"
+    }
+  ],
+  "garibaldi": [
+    {
+      "by": "Donald Davesne",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/140549170"
+    }
+  ],
+  "giantclam": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d.si.edu/object/3d/701a39f3-c97a-4951-9de4-1125229eb703",
+      "note": "shell"
+    }
+  ],
+  "goldfish": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/246773872"
+    }
+  ],
+  "gramma": [
+    {
+      "by": "Pauline Walsh Jacobson",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/107911744"
+    }
+  ],
+  "greyreef": [
+    {
+      "by": "Daniel Benák",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/134590155"
+    }
+  ],
+  "grouper": [
+    {
+      "by": "Navapol Komanasin",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/136910662"
+    }
+  ],
+  "harpsnail": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d.si.edu/object/3d/e7a7c23b-32e5-4124-88b6-4af93ce15d98",
+      "note": "shell"
+    }
+  ],
+  "hermitcrab": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:e7a7c23b-32e5-4124-88b6-4af93ce15d98",
+      "note": "Harpa amouretta"
+    }
+  ],
+  "herring": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/236574409"
+    }
+  ],
+  "koi": [
+    {
+      "by": "Jay Pruett",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/313922954"
+    }
+  ],
+  "koired": [
+    {
+      "by": "Karim Haddad",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/331292678"
+    }
+  ],
+  "leopard": [
+    {
+      "by": "Matthew Inabinett",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/322173172"
+    }
+  ],
+  "lionfish": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/107636812"
+    }
+  ],
+  "mandarin": [
+    {
+      "by": "Dan Schofield",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/56929080"
+    }
+  ],
+  "mangrovecrab": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7",
+      "note": "body and claws, from a scan of Callinectes sapidus"
+    }
+  ],
+  "manta": [
+    {
+      "by": "Thomas Wilson",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/420865601"
+    }
+  ],
+  "mayancichlid": [
+    {
+      "by": "Christine Loew",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/25889912"
+    }
+  ],
+  "mbunacobalt": [
+    {
+      "by": "Igor Balashov",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/185624363"
+    }
+  ],
+  "mbunagold": [
+    {
+      "by": "Igor Balashov",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/183384839",
+      "note": "gold form"
+    }
+  ],
+  "mbunaorange": [
+    {
+      "by": "scohlendorf",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/141614286",
+      "note": "blotched form"
+    }
+  ],
+  "mbunazebra": [
+    {
+      "by": "Kai Squires",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/38804628"
+    }
+  ],
+  "mextetra": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/221939490"
+    }
+  ],
+  "moorish": [
+    {
+      "by": "Bill Levine",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/178743854"
+    }
+  ],
+  "motoro": [
+    {
+      "by": "Julien Lepage",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/141985522",
+      "note": "one half mirrored, tail drawn"
+    }
+  ],
+  "mudskipper": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/339010510"
+    }
+  ],
+  "murexsnail": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d.si.edu/object/3d/e4f2f155-de31-4b46-b769-2783571f86e2",
+      "note": "shell"
+    }
+  ],
+  "napoleon": [
+    {
+      "by": "João D'Andretta",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/66653331"
+    }
+  ],
+  "neon": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/360148464"
+    }
+  ],
+  "nurseshark": [
+    {
+      "by": "R Vasconcellos",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/214866152"
+    }
+  ],
+  "omul": [
+    {
+      "by": "Andrea Battisti",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/248431406",
+      "note": "from a common whitefish, its close relative"
+    }
+  ],
+  "orangestar": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d.si.edu/object/3d/3ee61b79-2c99-425e-9d81-1b5f8da4c71f"
+    }
+  ],
+  "orestias": [
+    {
+      "by": "Jacek Pietruszewski",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/216410916",
+      "note": "tail repaired"
+    }
+  ],
+  "oscar": [
+    {
+      "by": "Igor Balashov",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/183286945"
+    }
+  ],
+  "pacu": [
+    {
+      "by": "R Vasconcellos",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/218740489"
+    }
+  ],
+  "picasso": [
+    {
+      "by": "Thomas Irvine",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/255721957"
+    }
+  ],
+  "pigfish": [
+    {
+      "by": "apteryx54",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/155110566"
+    }
+  ],
+  "pike": [
+    {
+      "by": "Quinn",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/230084502"
+    }
+  ],
+  "piranha": [
+    {
+      "by": "zebedeugalinha",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/357497300"
+    }
+  ],
+  "powderblue": [
+    {
+      "by": "Storm Martin",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/170656605"
+    }
+  ],
+  "queen": [
+    {
+      "by": "Pauline Walsh Jacobson",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/105525173"
+    }
+  ],
+  "raccoon": [
+    {
+      "by": "jeyre",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/75113600"
+    }
+  ],
+  "rattail": [
+    {
+      "by": "Julien Savoie",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/362563171"
+    }
+  ],
+  "reefcrab": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7",
+      "note": "body and claws, from a scan of Callinectes sapidus"
+    }
+  ],
+  "regal": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/100990832"
+    }
+  ],
+  "riverray": [
+    {
+      "by": "Lythronax246",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/145517321"
+    }
+  ],
+  "rohu": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/298633375"
+    }
+  ],
+  "sallycrab": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7",
+      "note": "body and claws, from a scan of Callinectes sapidus"
+    }
+  ],
+  "sandtiger": [
+    {
+      "by": "Bryce Watts-Parker",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/381250416"
+    }
+  ],
+  "sardine": [
+    {
+      "by": "Jacobus Retief",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/390493952"
+    }
+  ],
+  "sergeant": [
+    {
+      "by": "Jay Brasher",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/159981462"
+    }
+  ],
+  "sheephead": [
+    {
+      "by": "Donald Davesne",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/135916010"
+    }
+  ],
+  "shorecrab": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7",
+      "note": "body and claws, from a scan of Callinectes sapidus"
+    }
+  ],
+  "shortray": [
+    {
+      "by": "biogeek",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/371976421"
+    }
+  ],
+  "silvercarp": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/348190386"
+    }
+  ],
+  "sockeye": [
+    {
+      "by": "Victor Hooper",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/99162778"
+    }
+  ],
+  "sockeye_f": [
+    {
+      "by": "Spencer Hurt",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/321133215",
+      "note": "female, and the tail of the male"
+    }
+  ],
+  "spinylobster": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:baa516b6-ecff-480d-b93e-591dd7ce49c2",
+      "note": "Panulirus longipes"
+    }
+  ],
+  "stingray": [
+    {
+      "by": "Matthew Inabinett",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/322662754"
+    }
+  ],
+  "tetra": [
+    {
+      "by": "Douglas Lopes",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/270709130"
+    }
+  ],
+  "threadfin": [
+    {
+      "by": "Susan Prior",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/72579552"
+    }
+  ],
+  "tigerfish": [
+    {
+      "by": "Matthew Inabinett",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/175221970",
+      "note": "from its smaller cousin, the African tigerfish"
+    }
+  ],
+  "trevally": [
+    {
+      "by": "Hayley P",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/288377321"
+    }
+  ],
+  "tuna": [
+    {
+      "by": "Zac Peterson",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/318343688"
+    }
+  ],
+  "turtle": [
+    {
+      "by": "Alexis Tinker-Tsavalas",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/111971287"
+    }
+  ],
+  "turtle2": [
+    {
+      "by": "nbasargin",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/335058941"
+    }
+  ],
+  "turtle_slider": [
+    {
+      "by": "Philip Schaffer",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/349028246"
+    }
+  ],
+  "ventcrab": [
+    {
+      "by": "Smithsonian Institution",
+      "licence": "CC0-1.0",
+      "url": "https://3d-api.si.edu/voyager/3d_package:b0bf6d44-af22-40dc-bd85-7d66255be4a7",
+      "note": "body and claws, from a scan of Callinectes sapidus"
+    }
+  ],
+  "venustus": [
+    {
+      "by": "Karim Haddad",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/320930271"
+    }
+  ],
+  "whaleshark": [
+    {
+      "by": "Kai Squires",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/38182807"
+    }
+  ],
+  "yellowlab": [
+    {
+      "by": "Polona Gorkič",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/351062403"
+    }
+  ],
+  "yellowtang": [
+    {
+      "by": "Will Sides",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/100468491"
+    }
+  ],
+  "zebrashark": [
+    {
+      "by": "Nico Hernandez",
+      "licence": "CC-BY-4.0",
+      "url": "https://www.inaturalist.org/observations/150336501"
+    }
+  ]
+}
