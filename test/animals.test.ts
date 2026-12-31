@@ -32,6 +32,24 @@ describe("every animal loads, moves and stays in its water", () => {
   });
 });
 
+describe("every animal lives through a fright, a meal and a night under an open surface", () => {
+  test.each(Object.keys(SPECIES))("%s", async (id) => {
+    const t = await Tank.open({ animals: { [id]: 3 }, seed: "b", surface: 6, floor: (x) => Math.sin(x) * 0.2 });
+    const [shoal] = t.shoals;
+    const live = (seconds: number) => {
+      for (let i = 0; i < seconds * 30; i++) t.update(1 / 30);
+    };
+    live(1);
+    for (let i = 0; i < shoal.fish.length; i++) shoal.poke(i, new THREE.Vector3(0, 2, 8));
+    live(4);
+    t.feed(shoal.fish[0].p.clone().add(new THREE.Vector3(0.5, 0, 0)));
+    t.world.rest = 1;
+    live(12);
+    for (const f of shoal.fish) expect(f.p.toArray().every(Number.isFinite)).toBe(true);
+    t.dispose();
+  });
+});
+
 test("the same seed swims the same way, another seed another way", async () => {
   const a = places(await swim("clownfish"));
   const b = places(await swim("clownfish"));
