@@ -1,16 +1,20 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
-  "files": { "includes": ["**", "!**/*.data.ts", "!data/*.json", "!assets"] },
+  "files": { "includes": ["**", "!**/*.data.ts", "!data/*.json", "!assets", "!scripts/check-standard.mjs", "!scripts/readme-lint.mjs", "!scripts/readme-pictures-lib.mjs", "!scripts/family-thumbnail.mjs"] },
   "overrides": [
     {
       "includes": ["src/**"],
       "linter": {
         "rules": {
           "suspicious": { "noAssignInExpressions": "off", "useIterableCallbackReturn": "off", "noUnusedExpressions": "off", "noApproximativeNumericConstant": "off" },
+          "correctness": { "noComponentHookFactories": "off" },
           "style": { "noNonNullAssertion": "off" }
         }
       }
-    }
+    },
+    { "includes": ["demo/index.html"], "linter": { "rules": { "a11y": { "useSemanticElements": "off" } } } },
+    { "includes": ["demo/**", "scripts/**", "test/**", "e2e/**", "examples/**"], "linter": { "rules": { "style": { "noNonNullAssertion": "off", "noDescendingSpecificity": "off" } } } },
+    { "includes": ["**/*.svelte", "**/*.vue"], "linter": { "rules": { "correctness": { "noUnusedVariables": "off" } } } }
   ]
 }

@@ -1,21 +1,46 @@
 {
   "name": "@johnmorrisdotca/ikimono-animals",
   "version": "0.1.0",
-  "description": "Ikimono Animals 生き物: living 3D fish, sharks, whales, penguins, jellyfish, crabs and other animals for three.js, with their swimming, sourced facts and names in English and Japanese.",
+  "description": "Ikimono Animals 生き物 — animals in 3D that move: 244 fish, sharks, whales, penguins, crabs, birds and pets for three.js or as one HTML tag, each with sourced facts and names in English and Japanese.",
   "keywords": [
     "animals",
+    "3d-animals",
     "fish",
     "aquarium",
+    "3d",
     "3d-models",
     "threejs",
+    "three",
     "webgl",
+    "animation",
     "ocean",
+    "underwater",
+    "sea",
     "sharks",
+    "whales",
+    "dolphins",
+    "penguins",
     "jellyfish",
+    "turtles",
+    "birds",
+    "insects",
+    "pets",
+    "custom-element",
+    "web-component",
+    "react",
     "typescript",
     "生き物",
+    "動物",
     "魚",
-    "水族館"
+    "水族館",
+    "海",
+    "サメ",
+    "クジラ",
+    "ペンギン",
+    "クラゲ",
+    "鳥",
+    "3Dモデル",
+    "アニメーション"
   ],
   "homepage": "https://johnmorrisdotca.github.io/ikimono-animals/",
   "repository": {
@@ -29,6 +54,8 @@
   "license": "MIT",
   "type": "module",
   "sideEffects": [
+    "./dist/element.js",
+    "./src/element.ts",
     "./dist/three.js",
     "./dist/tank.js",
     "./dist/animals/**",
@@ -44,9 +71,21 @@
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
     },
+    "./element": {
+      "types": "./dist/element.d.ts",
+      "default": "./dist/element.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
     "./three": {
       "types": "./dist/three.d.ts",
       "default": "./dist/three.js"
+    },
+    "./engine": {
+      "types": "./dist/engine/index.d.ts",
+      "default": "./dist/engine/index.js"
     },
     "./animals/*": {
       "types": "./dist/animals/*.d.ts",
@@ -75,26 +114,37 @@
   "scripts": {
     "catalogue": "node scripts/make-catalogue.ts && node scripts/make-credits.ts",
     "build": "node scripts/build.ts",
+    "site": "pnpm build && node scripts/site.ts",
+    "preview": "node scripts/serve.mjs 8500",
+    "angles": "vite",
     "lint": "biome lint .",
     "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:package": "node scripts/check-package.ts",
-    "test:demo": "vite build && playwright test",
-    "test:usage": "pnpm build && node scripts/check-usage.ts",
-    "test:freeze": "vite build && playwright test freeze",
+    "test:usage": "pnpm site && node scripts/check-usage.ts",
+    "test:demo": "pnpm site && playwright test",
+    "test:freeze": "pnpm site && playwright test freeze",
     "check:lines": "node scripts/check-max-lines.mjs",
-    "check:static": "pnpm lint && pnpm check:lines && pnpm typecheck && node scripts/make-catalogue.ts --check && node scripts/make-credits.ts --check && pnpm build && pnpm test:package",
-    "check": "pnpm check:static && pnpm test:coverage",
+    "check:catalogue": "node scripts/make-catalogue.ts --check && node scripts/make-credits.ts --check",
+    "check:standard": "node scripts/check-standard.mjs",
+    "check:readme": "vitest run test/readme.test.ts",
+    "check:wording": "kazoku-wording",
+    "family:readme": "kazoku-family-readme",
+    "docs:check": "kazoku-docs-site check",
+    "pictures": "pnpm site && node scripts/readme-pictures.mjs",
+    "check": "pnpm lint && pnpm check:lines && pnpm check:catalogue && pnpm typecheck && pnpm test:usage && pnpm test:package && pnpm test:coverage && pnpm docs:check && kazoku-family-readme --check && pnpm check:wording",
     "verify": "pnpm check && pnpm test:demo",
-    "dev": "vite",
-    "site": "vite build",
     "prepublishOnly": "pnpm check"
   },
   "peerDependencies": {
+    "react": ">=18",
     "three": ">=0.180.0"
   },
   "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
     "three": {
       "optional": true
     }
@@ -103,20 +153,44 @@
     "@johnmorrisdotca/tane": "^1.5.0"
   },
   "devDependencies": {
+    "@angular/common": "^22.2.4",
+    "@angular/compiler": "^22.2.4",
+    "@angular/core": "^22.2.4",
+    "@angular/platform-browser": "^22.2.4",
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
     "@johnmorrisdotca/kazoku-ui": "^2.7.0",
     "@playwright/test": "1.64.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.1",
     "@types/node": "^24.19.5",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
     "@types/three": "0.188.0",
+    "@vitejs/plugin-vue": "^6.0.10",
     "@vitest/coverage-v8": "5.1.2",
+    "esbuild": "^0.28.2",
+    "marked": "^18.0.0",
+    "pagefind": "^1.5.2",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "rxjs": "^7.8.2",
+    "svelte": "^5.57.3",
     "three": "0.188.0",
     "typescript": "^5.9.3",
     "vite": "^8.4.6",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "vue": "^3.5.44",
+    "webpack": "^5.112.2"
   },
   "publishConfig": {
-    "access": "public"
+    "access": "public",
+    "provenance": true
   },
-  "packageManager": "pnpm@10.34.10"
+  "packageManager": "pnpm@10.34.10",
+  "family": {
+    "ownButtons": {
+      ".cards button": "a card in the grid of animals, with its picture",
+      ".cards button[aria-pressed=\"true\"]": "the chosen card"
+    }
+  }
 }

@@ -7,9 +7,10 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.ts"],
-      exclude: ["src/**/*.data.ts"],
+      // the element and its 3D view need a browser: `pnpm test:demo` and `pnpm test:usage` run them in one
+      exclude: ["src/**/*.data.ts", "src/element.ts", "src/viewer.ts"],
       reporter: ["text-summary", "html"],
-      thresholds: { lines: 93, branches: 71, functions: 89, statements: 85 },
+      thresholds: { lines: 93, branches: 83, functions: 92, statements: 92 },
     },
   },
 });
