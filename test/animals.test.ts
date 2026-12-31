@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { ANIMALS } from '../src/index.ts';
-import { SPECIES, Tank } from '../src/three.ts';
+import { PETS, Pet, SPECIES, Tank } from '../src/three.ts';
 import { useFiles } from './files.ts';
 
 beforeAll(useFiles);
@@ -10,10 +10,10 @@ const WIDE = new THREE.Vector3(14, 4, 14);
 const swim = async (id: string, seconds = 5, seed = 'a') => { const t = await Tank.open({ animals: { [id]: 3 }, seed }); for (let i = 0; i < seconds * 30; i++) t.update(1 / 30); return t; };
 const places = (t: Tank) => t.shoals.flatMap(s => s.fish.flatMap(f => f.p.toArray()));
 
-test('the list and the 3D animals are the same animals', () => { expect(ANIMALS.map(a => a.id).sort()).toEqual(Object.keys(SPECIES).sort()); });
+test('the list and the 3D animals are the same animals', () => { expect(ANIMALS.map(a => a.id).sort()).toEqual([...Object.keys(SPECIES), ...PETS.map(p => p.id)].sort()); });
 
 describe('every animal loads, moves and stays in its water', () => {
-  test.each(ANIMALS.map(a => a.id))('%s', async id => {
+  test.each(Object.keys(SPECIES))('%s', async id => {
     const t = await swim(id), b = new THREE.Box3(t.world.min.clone().sub(WIDE), t.world.max.clone().add(WIDE));
     expect(t.shoals[0].mesh.isObject3D).toBe(true);
     for (const f of t.shoals[0].fish) { expect(f.p.toArray().every(Number.isFinite)).toBe(true); expect(f.v.toArray().every(Number.isFinite)).toBe(true); expect(b.containsPoint(f.p)).toBe(true); }
@@ -36,8 +36,24 @@ test('food is eaten', async () => {
 
 test('an unknown animal is refused by name', async () => { await expect(Tank.open({ animals: { unicorn: 1 } })).rejects.toThrow('unicorn'); await expect(Tank.open({ animals: { constructor: 1 } })).rejects.toThrow('constructor'); });
 
+test('animals swim around what stands in the water, and rest at night', async () => {
+  const rock = new THREE.Mesh(new THREE.BoxGeometry(4, 7, 4)); rock.position.y = 3.5; const t = await Tank.open({ animals: { clownfish: 8, reefcrab: 2 }, around: rock, unitsPerCm: .06 }), inside = () => t.shoals[0].fish.filter(f => Math.abs(f.p.x) < 1.8 && Math.abs(f.p.z) < 1.8 && f.p.y < 6.8).length;
+  let seen = 0; for (let i = 0; i < 600; i++) { t.update(1 / 30); seen += inside(); } expect(seen).toBe(0);
+  t.world.rest = 1; expect(t.shoals[0].sleepy).toBe(1); for (let i = 0; i < 60; i++) t.update(1 / 30); expect(inside()).toBe(0);
+});
+
+describe('every pet looks about, watches what it is given and is startled', () => {
+  test.each(PETS.map(p => p.id))('%s', async id => {
+    const p = await Pet.open(id, { paws: true }), at = new THREE.Vector3(), turns: number[] = []; const width = new THREE.Box3().setFromObject(p.group).getSize(at).x; expect(width).toBeGreaterThan(.8); expect(width).toBeLessThan(2.5);
+    const turn = () => { let y = 0; p.group.traverse(o => { if (Math.abs(o.rotation.y) > Math.abs(y) && Math.abs(o.rotation.y) < .6) y = o.rotation.y; }); return y; };
+    for (const x of [-3, 3]) { for (let i = 0; i < 120; i++) p.update(1 / 30, new THREE.Vector3(x, 0, 3)); turns.push(turn()); } expect(turns[1]).toBeGreaterThan(turns[0]);
+    p.startle(); for (let i = 0; i < 90; i++) p.update(1 / 30); p.group.traverse(o => { expect(o.position.toArray().every(Number.isFinite)).toBe(true); }); p.dispose(); expect(p.group.parent).toBeNull();
+  });
+  test('an unknown pet is refused by name', async () => { await expect(Pet.open('dragon')).rejects.toThrow('dragon'); });
+});
+
 test('only the animals named here are drawn at more than one and a half times the longest on record', () => {
-  const big = ANIMALS.filter(a => a.facts.longest && SPECIES[a.id].cm > a.facts.longest.value * 1.5).map(a => a.id); expect(big.sort()).toEqual([...WHOLE, ...LARGE].sort());
+  const big = ANIMALS.filter(a => a.facts.longest && SPECIES[a.id] && SPECIES[a.id].cm > a.facts.longest.value * 1.5).map(a => a.id); expect(big.sort()).toEqual([...WHOLE, ...LARGE].sort());
 });
 /** The figure on record leaves out part of what is drawn: legs, a tail, arms, or that it is a whole shoal. */
 const WHOLE = ['shorecrab', 'sallycrab', 'decoratorcrab', 'peppermintshrimp', 'motoro', 'baitball'];

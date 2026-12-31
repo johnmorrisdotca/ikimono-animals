@@ -139,6 +139,13 @@
       "url": "https://www.inaturalist.org/observations/166561029"
     }
   ],
+  "cat": [
+    {
+      "by": "0959kedi",
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/234370227"
+    }
+  ],
   "catfish": [
     {
       "by": "Dean Hester",
@@ -273,6 +280,12 @@
       "url": "https://www.inaturalist.org/observations/101904366"
     }
   ],
+  "fusilier": [
+    {
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/191676264"
+    }
+  ],
   "gar": [
     {
       "licence": "CC0-1.0",
@@ -292,6 +305,13 @@
       "licence": "CC0-1.0",
       "url": "https://3d.si.edu/object/3d/701a39f3-c97a-4951-9de4-1125229eb703",
       "note": "shell"
+    }
+  ],
+  "goldenretriever": [
+    {
+      "by": "Sterling Herron",
+      "licence": "CC0-1.0",
+      "url": "https://www.inaturalist.org/observations/336307621"
     }
   ],
   "goldfish": [
@@ -389,7 +409,8 @@
     {
       "by": "Thomas Wilson",
       "licence": "CC-BY-4.0",
-      "url": "https://www.inaturalist.org/observations/420865601"
+      "url": "https://www.inaturalist.org/observations/420865601",
+      "note": "the picture for lists; the animal itself is shaped by this package"
     }
   ],
   "mayancichlid": [
@@ -767,7 +788,8 @@
     {
       "by": "Kai Squires",
       "licence": "CC-BY-4.0",
-      "url": "https://www.inaturalist.org/observations/38182807"
+      "url": "https://www.inaturalist.org/observations/38182807",
+      "note": "the picture for lists; the animal itself is shaped by this package"
     }
   ],
   "yellowlab": [

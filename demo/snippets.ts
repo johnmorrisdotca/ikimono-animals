@@ -1,7 +1,9 @@
 // The code the demo page offers to copy.
+import { PETS } from '../src/pets/list.ts';
 import type { Language } from './words.ts';
 
 const NAME = '@johnmorrisdotca/ikimono-animals', PAGE = 'https://johnmorrisdotca.github.io/ikimono-animals/';
+const look = (id: string) => scene(id).replace("import { Tank }", "import { Pet }").replace('camera.position.set(0, 4, 20)', 'camera.position.set(0, 0, 3)').replace(`const tank = await Tank.open({ animals: { ${id}: 3 } });`, `const tank = await Pet.open('${id}');`).replaceAll('tank', 'pet');
 const scene = (id: string) => `import * as THREE from 'three';
 import { Tank } from '${NAME}/three';
 
@@ -19,7 +21,7 @@ export async function start(canvas) {
 }`;
 /** The code for one tab, for one animal. */
 export function snippet(kind: string, id: string, size: number, lang: Language) {
-  const tall = Math.round(size * .75), canvas = `width="${size}" height="${tall}"`, file = `// tank.js\n${scene(id)}\n\n`;
+  const tall = Math.round(size * .75), canvas = `width="${size}" height="${tall}"`, file = `// tank.js\n${PETS.some(p => p.id === id) ? look(id) : scene(id)}\n\n`;
   if (kind === 'iframe') return `<iframe src="${PAGE}embed.html?animal=${id}&lang=${lang}" ${canvas} loading="lazy" title="Ikimono Animals" style="border:0"></iframe>`;
   if (kind === 'react') return `${file}// Animal.jsx\nimport { useEffect, useRef } from 'react';\nimport { start } from './tank.js';\n\nexport function Animal() {\n  const canvas = useRef(null);\n  useEffect(() => { const stop = start(canvas.current); return () => { stop.then(end => end()); }; }, []);\n  return <canvas ref={canvas} ${canvas} />;\n}`;
   if (kind === 'vue') return `${file}<!-- Animal.vue -->\n<script setup>\nimport { onBeforeUnmount, onMounted, ref } from 'vue';\nimport { start } from './tank.js';\n\nconst canvas = ref();\nlet stop;\nonMounted(() => { stop = start(canvas.value); });\nonBeforeUnmount(() => stop.then(end => end()));\n</script>\n\n<template><canvas ref="canvas" ${canvas} /></template>`;

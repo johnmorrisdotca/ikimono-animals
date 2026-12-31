@@ -2,6 +2,7 @@
 
 ## Unreleased
 
-- 201 living animals for three.js, moved here from Suizokukan Aquarium, with their swimming and their answer to a touch.
-- `Tank`, which puts them into any scene.
+- 205 living animals for three.js, moved here from Suizokukan Aquarium, with their swimming and their answer to a touch.
+- `Tank`, which puts them into any scene. They swim around rocks and wrecks (`around`) and rest at night.
+- `Pet`: a cat, a tabby cat and a golden retriever that watch things. So far only their heads.
 - A list of the animals with names in English and Japanese, sourced facts and picture credits, usable without three.js.

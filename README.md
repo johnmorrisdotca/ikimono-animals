@@ -1,6 +1,6 @@
 <h1 align="center">Ikimono Animals <sub>生き物</sub></h1>
 
-<p align="center"><strong>201 living animals in 3D for three.js: fish, sharks, whales, penguins, jellyfish, crabs and more.</strong><br>
+<p align="center"><strong>205 living animals in 3D for three.js: fish, sharks, whales, penguins, jellyfish, crabs and more.</strong><br>
 Each swims like its kind, answers a touch, and brings its name in English and Japanese, its sourced facts and the credit for its picture.</p>
 
 <p align="center" lang="ja"><strong>three.jsで動く201種類の生き物。魚、サメ、クジラ、ペンギン、クラゲ、カニなど。</strong><br>
@@ -41,12 +41,33 @@ A whole page is in [examples/vite](examples/vite). Another way to start: open th
 | `size` | width, height and depth of the swimming space, standing on y = 0 | 泳ぐ範囲の幅、高さ、奥行き（y = 0 が底） |
 | `unitsPerCm` | how long a centimetre is in your scene | シーンでの1 cmの長さ |
 | `seed` | the same seed swims the same way | 同じ値なら同じ泳ぎ |
+| `around` | solid things to swim around | よけて泳ぐもの |
 | `floor` | height of the ground at a place | 場所ごとの底の高さ |
 | `surface` | where the water ends, for animals that breathe air or leap | 水面の高さ |
 
 `tank.touch(ray)` finds the animal under a pointer and startles it. `tank.feed(place)` drops food. `tank.dispose()` gives everything back. Fast animals take their turns a little outside the space.
 
 `tank.touch(ray)` はポインターの下の生き物を見つけて驚かせ、`tank.feed(place)` はえさを落とし、`tank.dispose()` は後片付けをします。速い生き物は、範囲の少し外で向きを変えます。
+
+`around` takes the rocks or anything else solid in your scene. The animals then swim around it. For night, set `tank.world.rest` from 0 to 1: day animals settle low, and night hunters wake.
+
+`around` に岩などを渡すと、生き物はそれをよけて泳ぎます。`tank.world.rest` を0から1にすると夜になり、昼の生き物は休み、夜の生き物が動き出します。
+
+## Pets / ペット
+
+A cat, a tabby cat and a golden retriever that look at things. So far each is only a head. The cat and the golden retriever are made from photographs, to be seen from in front.
+
+ネコ、トラネコ、ゴールデン・レトリバー。今は頭だけです。ネコとゴールデン・レトリバーは写真から作ったので、正面から見てください。
+
+```js
+import { Pet } from '@johnmorrisdotca/ikimono-animals/three';
+
+const cat = await Pet.open('cat', { unitsPerCm: 1 }); // a large number makes a giant
+scene.add(cat.group); // it faces +z
+
+// in every frame; the second value is the place it watches
+cat.update(seconds, fish.position);
+```
 
 ## Names and facts / 名前と事実
 

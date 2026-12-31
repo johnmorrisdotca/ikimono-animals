@@ -28,6 +28,7 @@ function drawFacts() {
   const L = lang(), f = now.facts, rows: [string, string, string?][] = [[say(L, 'kind'), now.group[L]]], cm = (n: number) => n >= 100 ? `${+(n / 100).toFixed(2)} m` : `${n} cm`;
   if (f.longest) rows.push([say(L, 'longest'), cm(f.longest.value) + (f.longest.measure ? ` (${say(L, f.longest.measure)})` : ''), f.longest.source]);
   if (f.depth) rows.push([say(L, 'depth'), `${f.depth.value.join(' – ')} m`, f.depth.source]); if (f.temperature) rows.push([say(L, 'temperature'), `${f.temperature.value.join(' – ')} °C`, f.temperature.source]);
+  if (f.oldest) rows.push([say(L, 'oldest'), say(L, 'years', { n: f.oldest.value }), f.oldest.source]); if (now.part) rows.push([say(L, 'part'), say(L, now.part)]);
   if (f.status) rows.push([say(L, 'status'), `${say(L, f.status.value)} (${f.status.read})`, f.status.source]);
   $('name').textContent = nameOf(now); $('latin').textContent = now.latin; $('stage').setAttribute('aria-label', nameOf(now)); panel.update();
   $('facts').replaceChildren(...rows.flatMap(([k, v, s]) => { const t = document.createElement('dt'), d = document.createElement('dd'); t.textContent = k; d.append(v); if (s) d.append(' ', link(s, say(L, 'source'))); return [t, d]; }));

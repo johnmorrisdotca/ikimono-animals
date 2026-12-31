@@ -535,6 +535,24 @@
    "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=440289"
   }
  },
+ "Caesio teres": {
+  "ja": {
+   "value": "ウメイロモドキ",
+   "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=219996"
+  },
+  "longest": {
+   "value": 40,
+   "measure": "total",
+   "source": "https://www.fishbase.se/summary/Caesio-teres.html"
+  },
+  "depth": {
+   "value": [
+    5,
+    60
+   ],
+   "source": "https://www.fishbase.se/summary/Caesio-teres.html"
+  }
+ },
  "Caiman yacare": {
   "ja": {
    "value": "パラグアイカイマン",
@@ -544,6 +562,16 @@
    "value": "least concern",
    "source": "https://www.wikidata.org/wiki/Q756678",
    "read": "2026-12-31"
+  }
+ },
+ "Canis familiaris": {
+  "ja": {
+   "value": "イヌ",
+   "source": "https://www.wikidata.org/wiki/Q144"
+  },
+  "oldest": {
+   "value": 27,
+   "source": "https://genomics.senescence.info/species/entry.php?species=Canis_familiaris"
   }
  },
  "Caranx sexfasciatus": {
@@ -1322,6 +1350,16 @@
    "value": "least concern",
    "source": "https://www.wikidata.org/wiki/Q244410",
    "read": "2026-12-31"
+  }
+ },
+ "Felis catus": {
+  "ja": {
+   "value": "ネコ",
+   "source": "https://www.wikidata.org/wiki/Q146"
+  },
+  "oldest": {
+   "value": 38,
+   "source": "https://www.guinnessworldrecords.com/world-records/oldest-cat-ever"
   }
  },
  "Gavialis gangeticus": {

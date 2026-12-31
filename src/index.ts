@@ -9,6 +9,7 @@ export interface Facts {
   /** The longest one on record, in centimetres. */ longest?: Sourced<number> & { measure?: Measure };
   /** Depths it lives at, in metres. */ depth?: Sourced<[number, number]>;
   /** Water temperatures it lives in, in degrees C. */ temperature?: Sourced<[number, number]>;
+  /** The greatest age on record, in years. */ oldest?: Sourced<number>;
   /** How threatened it is on the IUCN Red List, and the day that was read. */ status?: Sourced<Status> & { read: string };
 }
 export type Status = 'least concern' | 'near threatened' | 'vulnerable' | 'endangered' | 'critically endangered' | 'data deficient';
@@ -17,7 +18,8 @@ export interface Credit { by?: string; licence: 'CC0-1.0' | 'CC-BY-4.0'; url: st
 export interface Animal {
   id: string; name: { en: string; /** left out when no source gives one */ ja?: string };
   /** The page that gives the Japanese name. */ nameSource?: string;
-  latin: string; group: { en: string; ja: string }; water: 'salt' | 'fresh' | 'brackish';
+  latin: string; group: { en: string; ja: string }; /** The water it lives in, or `none` for an animal of the land. */ water: 'salt' | 'fresh' | 'brackish' | 'none';
+  /** How much of the animal there is so far. Left out, it is whole. */ part?: 'head';
   facts: Facts; credits: Credit[];
 }
 

@@ -1,4 +1,8 @@
 {
+ "goldenretriever": {
+  "value": "ゴールデン・レトリバー",
+  "source": "https://www.wikidata.org/wiki/Q38686"
+ },
  "koi": {
   "value": "錦鯉",
   "source": "https://www.wikidata.org/wiki/Q378846"
