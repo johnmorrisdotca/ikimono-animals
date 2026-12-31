@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ikimono Animals · living 3D animals</title>
+<meta name="description" content="201 living 3D animals for three.js, with their swimming, sourced facts and names in English and Japanese.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./demo.css">
+</head>
+<body>
+<header class="top">
+<kazoku-page-header meta name="Ikimono Animals" name-ja="生き物 Ikimono Animals" what="201 living animals in 3D" what-ja="3Dで動く201の生き物" description="201 living 3D animals for three.js, with their swimming, sourced facts and names in English and Japanese." description-ja="three.jsで動く201の生き物。泳ぎ方、出典つきの事実、英語と日本語の名前つき。">Ikimono Animals 生き物</kazoku-page-header>
+<div class="tools"><kazoku-language-picker address></kazoku-language-picker><kazoku-theme-switch address></kazoku-theme-switch></div>
+</header>
+<main>
+  <section class="look">
+    <div id="stage" role="img" aria-label="Animal"></div>
+    <div class="bar"><button type="button" class="fam-button" id="play">Pause</button><button type="button" class="fam-button" id="startle">Startle it</button></div>
+    <h1 id="name">Clownfish</h1>
+    <p id="latin" lang="la"></p>
+    <dl id="facts"></dl>
+    <p id="credit"></p>
+  </section>
+  <section class="pick">
+    <label for="search" id="search-label">Find an animal</label>
+    <input id="search" type="search" autocomplete="off" spellcheck="false">
+    <fieldset id="groups"></fieldset>
+    <p id="count" role="status"></p>
+    <ul id="list"></ul>
+  </section>
+  <section class="use"><h2 id="use-title">Put it in your page</h2><kazoku-embed-panel id="use" kinds="module react vue svelte angular iframe" sizes="320 480 640" size="480" aspect="0.75" address></kazoku-embed-panel></section>
+</main>
+<kazoku-page-credits credits="Photographs and scans: their makers, CC0 and CC BY 4.0." credits-ja="写真とスキャン：各作者（CC0、CC BY 4.0）。" href="https://github.com/johnmorrisdotca/ikimono-animals/blob/main/CREDITS.md"></kazoku-page-credits>
+<script type="module" src="./demo.ts"></script>
+</body>
+</html>
