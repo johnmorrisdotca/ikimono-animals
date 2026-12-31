@@ -8,8 +8,6 @@ import { setAssetBase } from '../src/three.ts';
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const HOST = 'http://files.test/';
 const file = (url: string) => { const path = `${ROOT}assets${new URL(url).pathname}`; if (!url.startsWith(HOST) || !existsSync(path)) throw new Error(`No such file: ${url}`); return path; };
-/** Animals whose picture has not been added to the repository yet. The list must get empty before the first release. */
-export const PENDING = new Set(JSON.parse(readFileSync(`${ROOT}data/pending-pictures.json`, 'utf8')) as string[]);
 export const pictured = (id: string) => existsSync(`${ROOT}assets/fish/${id}.webp`);
 export function useFiles() {
   setAssetBase(HOST);

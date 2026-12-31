@@ -8,7 +8,6 @@ import { ANIMALS } from '../src/index.ts';
 
 const root = fileURLToPath(new URL('..', import.meta.url)), scratch = mkdtempSync(join(tmpdir(), 'ikimono-')), project = join(scratch, 'project'), shell = process.platform === 'win32';
 const run = (command: string, args: string[], cwd: string) => execFileSync(command, args, { cwd, encoding: 'utf8', shell: shell && command === 'npm', stdio: ['ignore', 'pipe', 'inherit'] });
-const pending = JSON.parse(readFileSync(join(root, 'data/pending-pictures.json'), 'utf8')) as string[];
 const need = (ok: unknown, say: string) => { if (!ok) throw new Error(say); };
 try {
   const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as { name: string; files: string[]; exports: Record<string, string | Record<string, string>>; devDependencies: Record<string, string> };
@@ -16,7 +15,7 @@ try {
   const strays = [...inside].filter(f => !/^(dist\/|LICENSES\/|(README|NOTICE|CREDITS|CHANGELOG)\.md$|LICENSE$|package\.json$)/.test(f) || /\.(?:test|map)\.|(?<!\.d)\.ts$/.test(f)); need(!strays.length, `The package holds what should not ship: ${strays.slice(0, 9).join(', ')}`);
   for (const e of Object.values(pkg.exports).flatMap(x => typeof x === 'string' ? [x] : Object.values(x))) if (!e.includes('*')) need(inside.has(e.slice(2)), `package.json points at ${e}, which is not in the package`);
   for (const f of pkg.files) need([...inside].some(x => x === f || x.startsWith(`${f}/`)), `package.json's files names ${f}, which is not in the package`);
-  for (const a of ANIMALS) need(pending.includes(a.id) || inside.has(`dist/assets/fish/${a.id}.webp`), `There is no picture of ${a.id}`);
+  for (const a of ANIMALS) need(inside.has(`dist/assets/fish/${a.id}.webp`), `There is no picture of ${a.id}`);
   mkdirSync(project); writeFileSync(join(project, 'package.json'), '{"name":"scratch","private":true,"type":"module"}'); run('npm', ['install', '--no-audit', '--no-fund', '--silent', join(scratch, packed.filename), `three@${pkg.devDependencies.three}`], project);
   writeFileSync(join(project, 'use.js'), `import { animal, ANIMALS } from ${JSON.stringify(pkg.name)};
 import { SPECIES, Tank, assetUrl } from ${JSON.stringify(`${pkg.name}/three`)};

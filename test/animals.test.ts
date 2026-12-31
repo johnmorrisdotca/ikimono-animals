@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { ANIMALS } from '../src/index.ts';
 import { SPECIES, Tank } from '../src/three.ts';
-import { PENDING, pictured, useFiles } from './files.ts';
+import { useFiles } from './files.ts';
 
 beforeAll(useFiles);
 /** Fast animals take their turns outside the swimming space, but come back. */
@@ -13,7 +13,7 @@ const places = (t: Tank) => t.shoals.flatMap(s => s.fish.flatMap(f => f.p.toArra
 test('the list and the 3D animals are the same animals', () => { expect(ANIMALS.map(a => a.id).sort()).toEqual(Object.keys(SPECIES).sort()); });
 
 describe('every animal loads, moves and stays in its water', () => {
-  test.each(ANIMALS.map(a => a.id).filter(id => pictured(id) || !PENDING.has(id) || SPECIES[id].shape === 'body' || SPECIES[id].model))('%s', async id => {
+  test.each(ANIMALS.map(a => a.id))('%s', async id => {
     const t = await swim(id), b = new THREE.Box3(t.world.min.clone().sub(WIDE), t.world.max.clone().add(WIDE));
     expect(t.shoals[0].mesh.isObject3D).toBe(true);
     for (const f of t.shoals[0].fish) { expect(f.p.toArray().every(Number.isFinite)).toBe(true); expect(f.v.toArray().every(Number.isFinite)).toBe(true); expect(b.containsPoint(f.p)).toBe(true); }

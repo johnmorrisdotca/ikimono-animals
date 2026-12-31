@@ -19,7 +19,7 @@ Thank you for helping. Bug reports, ideas and pull requests are welcome in the [
 1. Make a file in `src/animals/`, or add to the one its relatives are in, and call `registerSpecies([{ id, name, latin, group, cm, … }])`. `cm` is the length it is drawn at. The fields are described in `src/engine/species.ts`.
 2. Give it a body. A photo cut-out is `assets/fish/<id>.webp`, facing right with a clear background, and `shape: 'side'` or `'plan'` (seen from above). A sculpted one has `shape: 'body'` or its own `model()`.
 3. Import a new file in `src/animals/index.ts`.
-4. If its picture cannot be added yet, name it in `data/pending-pictures.json`. Add its credit, facts and Japanese name in `data/`, then run `pnpm catalogue`.
+4. Add its credit, facts and Japanese name in `data/`, then run `pnpm catalogue`.
 5. Look at it alive: `pnpm dev`, then `http://127.0.0.1:8500/?animal=<id>`.
 
 `pnpm check` then loads it, swims it for five seconds and checks its picture, credit, facts and size.
