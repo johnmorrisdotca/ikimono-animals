@@ -29,6 +29,8 @@ test("finds an animal, shows it alive and gives it an address of its own", async
   await expect(page.locator("#facts")).toContainText("6.4 m");
   expect(new URL(page.url()).pathname).toBe("/greatwhite/");
   await page.reload();
+  // the browser keeps the place in the page, which on a phone is below the animal, and nothing is drawn out of sight
+  await page.locator("#scene").scrollIntoViewIfNeeded();
   await shows(page, "greatwhite");
 });
 test("the filters count what they would leave, and clear", async ({ page }) => {
