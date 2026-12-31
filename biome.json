@@ -1,0 +1,16 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": { "includes": ["**", "!**/*.data.ts", "!data/*.json", "!assets"] },
+  "overrides": [
+    {
+      "includes": ["src/animals/**", "src/engine/**"],
+      "linter": {
+        "rules": {
+          "suspicious": { "noAssignInExpressions": "off", "useIterableCallbackReturn": "off", "noUnusedExpressions": "off", "noApproximativeNumericConstant": "off" },
+          "style": { "noNonNullAssertion": "off" }
+        }
+      }
+    }
+  ]
+}

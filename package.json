@@ -1,0 +1,118 @@
+{
+  "name": "@johnmorrisdotca/ikimono-animals",
+  "version": "0.1.0",
+  "description": "Ikimono Animals 生き物: living 3D fish, sharks, whales, penguins, jellyfish, crabs and other animals for three.js, with their swimming, sourced facts and names in English and Japanese.",
+  "keywords": [
+    "animals",
+    "fish",
+    "aquarium",
+    "3d-models",
+    "threejs",
+    "webgl",
+    "ocean",
+    "sharks",
+    "jellyfish",
+    "typescript",
+    "生き物",
+    "魚",
+    "水族館"
+  ],
+  "homepage": "https://johnmorrisdotca.github.io/ikimono-animals/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/johnmorrisdotca/ikimono-animals.git"
+  },
+  "bugs": {
+    "url": "https://github.com/johnmorrisdotca/ikimono-animals/issues"
+  },
+  "author": "John Morris",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": [
+    "./dist/three.js",
+    "./dist/tank.js",
+    "./dist/animals/**",
+    "./src/three.ts",
+    "./src/tank.ts",
+    "./src/animals/**"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./three": {
+      "types": "./dist/three.d.ts",
+      "default": "./dist/three.js"
+    },
+    "./animals/*": {
+      "types": "./dist/animals/*.d.ts",
+      "default": "./dist/animals/*.js"
+    },
+    "./assets/*": "./dist/assets/*",
+    "./animals.json": "./dist/animals.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "LICENSES",
+    "NOTICE.md",
+    "CREDITS.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "catalogue": "node scripts/make-catalogue.ts && node scripts/make-credits.ts",
+    "build": "node scripts/build.ts",
+    "lint": "biome lint .",
+    "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:package": "node scripts/check-package.ts",
+    "test:demo": "vite build && playwright test",
+    "test:usage": "pnpm build && node scripts/check-usage.ts",
+    "test:freeze": "vite build && playwright test freeze",
+    "check:lines": "node scripts/check-max-lines.mjs",
+    "check:static": "pnpm lint && pnpm check:lines && pnpm typecheck && node scripts/make-catalogue.ts --check && node scripts/make-credits.ts --check && pnpm build && pnpm test:package",
+    "check": "pnpm check:static && pnpm test:coverage",
+    "verify": "pnpm check && pnpm test:demo",
+    "dev": "vite",
+    "site": "vite build",
+    "prepublishOnly": "pnpm check"
+  },
+  "peerDependencies": {
+    "three": ">=0.180.0"
+  },
+  "peerDependenciesMeta": {
+    "three": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@johnmorrisdotca/tane": "^1.5.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "2.6.10",
+    "@johnmorrisdotca/kazoku-ui": "^2.7.0",
+    "@playwright/test": "1.64.0",
+    "@types/node": "^24.19.5",
+    "@types/three": "0.188.0",
+    "@vitest/coverage-v8": "5.1.2",
+    "three": "0.188.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6",
+    "vitest": "5.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "packageManager": "pnpm@10.34.10"
+}
