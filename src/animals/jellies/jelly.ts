@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type Fish, MAKERS, type MoveContext, NOISE, PIXELS, Shoal, type Species, WATER_GLSL, type World, registerSpecies, water } from '../../engine/index.ts';
+import { type Fish, MAKERS, type MoveContext, NOISE, PIXELS, Shoal, type Species, type World, registerSpecies, water, waterGlsl } from '../../engine/index.ts';
 
 /**
  * Jellyfish. The bell is a formula that the graphics card bends with every pulse. Arms and tentacles hang
@@ -66,9 +66,9 @@ void main(){
   if(uKind > 4.5 && uKind < 5.5 && cameraPosition.y < uSurfaceY){ // the sail shows through the surface, squashed by refraction as a diver sees it
     if(w.y > uSurfaceY) w.y = uSurfaceY + (w.y-uSurfaceY)*.75; gl_Position = projectionMatrix*viewMatrix*vec4(w,1.); vec4 q = projectionMatrix*viewMatrix*vec4(w + normalize(cameraPosition-w)*min(3., length(cameraPosition-w)*.4), 1.); gl_Position.z = q.z/q.w*gl_Position.w; }
 }`;
-const FRAG = /* glsl */`
+const FRAG = () => /* glsl */`
 varying vec4 vJ; varying vec4 vK; varying vec3 vWP, vN, vTint, vOP; varying float vFade, vFlash, vPh;
-uniform float uKind, uBody, uLamp, uHigh; uniform vec3 uSkin, uMark, uLimb, uArm, uLampA, uLampB; ${WATER_GLSL} ${NOISE}
+uniform float uKind, uBody, uLamp, uHigh; uniform vec3 uSkin, uMark, uLimb, uArm, uLampA, uLampB; ${waterGlsl()} ${NOISE}
 vec3 hue(float h){ return clamp(abs(fract(h+vec3(0.,.667,.333))*6.-3.)-1., 0., 1.); }
 void main(){
   vec3 V = normalize(cameraPosition-vWP), N = normalize(vN); float nv = abs(dot(N,V)); if(dot(N,V) < 0.) N = -N;
@@ -159,7 +159,7 @@ export class Jellies extends Shoal {
   protected override async build() {
     const b = BUILDS[this.s.id]; this.tex = new THREE.DataTexture(new Float32Array(NODES * this.cap * 4), NODES, this.cap, THREE.RGBAFormat, THREE.FloatType); this.tex.needsUpdate = true;
     const col = (h: string) => ({ value: new THREE.Color(h) }), uniforms = { ...water, ...lamps, uPx: PIXELS, tRope: { value: this.tex }, uKind: { value: b.kind }, uHigh: { value: b.high }, uRound: { value: b.round }, uSqueeze: { value: b.squeeze }, uReach: { value: b.reach }, uBody: { value: b.body }, uSkin: col(b.skin), uMark: col(b.mark), uLimb: col(b.limb), uArm: col(b.arm) };
-    const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG, transparent: true, forceSinglePass: false, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
+    const m = new THREE.ShaderMaterial({ uniforms, vertexShader: VERT, fragmentShader: FRAG(), transparent: true, forceSinglePass: false, depthWrite: false, side: THREE.DoubleSide, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor });
     return { geo: shape(b), m };
   }
   override async load() {

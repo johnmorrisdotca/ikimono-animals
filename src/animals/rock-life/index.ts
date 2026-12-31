@@ -2,10 +2,12 @@ import { type Model, registerSpecies, type Species } from '../../engine/index.ts
 import { move, type Sits, spawn } from './place.ts';
 import { anemone, clam, cucumber, duster, scanStar, snail, star, turban, urchin } from './shapes.ts';
 
-const GROUP = 'On the rocks and sand', mine = new Map<string, Sits>();
+const GROUP = 'On the rocks and sand';
+/** The animals that sit on the rocks. They look for a better seat with `again` once the whole scene stands. */
+export const sitters = new Set<string>();
 type Extra = Partial<Pick<Species, 'diet' | 'temper' | 'most'>>;
 function add(id: string, name: string, latin: string, cm: number, temp: [number, number], sits: Sits, model: () => Promise<Model>, x: Extra = {}) {
-  mine.set(id, sits); registerSpecies({ id, name, latin, group: GROUP, cm, temp, water: 'salt', diet: 'meat', temper: 'calm', speed: sits.creep, zone: [0, 0], shape: 'side', mood: 'tuck', most: 14, ...x, model, spawn: (f, c) => spawn(f, c, sits), move: (f, c) => move(f, c, sits) });
+  sitters.add(id); registerSpecies({ id, name, latin, group: GROUP, cm, temp, water: 'salt', diet: 'meat', temper: 'calm', speed: sits.creep, zone: [0, 0], shape: 'side', mood: 'tuck', most: 14, ...x, model, spawn: (f, c) => spawn(f, c, sits), move: (f, c) => move(f, c, sits) });
 }
 const STAR: Sits = { up: 0, flat: true, glass: true, creep: .012 }, SNAIL: Sits = { up: 0, creep: .05, stride: 7 }, ROOTED: Sits = { up: .55, creep: 0, rock: true };
 

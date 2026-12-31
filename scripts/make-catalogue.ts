@@ -12,7 +12,7 @@ const groups = read<Record<string, string>>('groups'), credits = read<Record<str
 const facts = read<Record<string, { ja?: { value: string; source: string } } & Facts>>('facts'), own = read<Record<string, { value: string; source: string }>>('names');
 const list: Animal[] = [...SPECIES_LIST, ...[...PETS, ...FLYERS].map(p => ({ ...p, water: 'none' as const }))].map(s => {
   const { ja: kind, ...f } = facts[s.latin] ?? {}, ja = own[s.id] ?? kind; if (!groups[s.group]) throw new Error(`data/groups.json has no Japanese for "${s.group}"`);
-  return { id: s.id, name: { en: s.name, ...(ja && { ja: ja.value }) }, ...(ja && { nameSource: ja.source }), latin: s.latin, group: { en: s.group, ja: groups[s.group] }, water: s.water, ...('part' in s && { part: s.part }), facts: f, credits: credits[s.id] ?? [] };
+  return { id: s.id, name: { en: s.name, ...(ja && { ja: ja.value }) }, ...(ja && { nameSource: ja.source }), latin: s.latin, group: { en: s.group, ja: groups[s.group] }, water: s.id === 'gardensnail' ? 'none' as const : s.water, ...('part' in s && { part: s.part }), facts: f, credits: credits[s.id] ?? [] };
 });
 const text = `// Made by scripts/make-catalogue.ts. Change data/*.json or the animal, then run \`pnpm catalogue\`.\nimport type { Animal } from './index.ts';\n\nexport const CATALOGUE: readonly Animal[] = [\n${list.map(a => `  ${JSON.stringify(a)},`).join('\n')}\n];\n`;
 const file = new URL('../src/catalogue.data.ts', import.meta.url);

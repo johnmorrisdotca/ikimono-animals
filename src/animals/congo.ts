@@ -1,7 +1,9 @@
 import * as THREE from 'three';
 import { type Fish, type MoveContext, type World, registerSpecies } from '../engine/index.ts';
 
-const lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp, strong = new WeakSet<World>();
+const lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
+/** Places with a strong current, where the fish hold on behind the stones. */
+export const strong = new WeakSet<World>();
 /** In the Congo's current a fish keeps its nose upstream and slides from one eddy to the next; anywhere else it swims as usual. */
 function hold(low: number, high: number, probe = 0) {
   return (f: Fish, c: MoveContext) => {

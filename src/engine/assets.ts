@@ -6,6 +6,12 @@ export function setAssetBase(url: string) { base = url.endsWith('/') ? url : `${
 /** The full address of one of the package's files. */
 export const assetUrl = (path: string) => base + path;
 
+/** Ways to load a file, for a page that loads its own things too and wants one loader for all. Paths are such as `fish/queen.webp`. */
+export interface Files { texture: typeof texture; json: typeof json; meshBytes: typeof meshBytes; scanGeometry: typeof scanGeometry }
+let lent: Files | null = null;
+/** Lets the animals load their files with your functions. Call it before the first animal loads. */
+export function lendFiles(f: Files) { lent = f; }
+
 export interface ScanMesh { geometry: THREE.BufferGeometry; map: THREE.Texture; normalMap?: THREE.Texture; height: number }
 
 /** How much of the current scene has arrived, for the loading screen. */
@@ -20,7 +26,7 @@ async function arrive<T>(get: () => Promise<T>): Promise<T> {
 /** Loads each thing once, but forgets a failure, so it can be asked for again. */
 function once<T>(cache: Map<string, Promise<T>>, key: string, get: () => Promise<T>) { let p = cache.get(key); if (!p) { p = get(); cache.set(key, p); p.catch(() => cache.delete(key)); } return p; }
 const jsonCache = new Map<string, Promise<unknown>>();
-export const json = <T>(path: string) => once(jsonCache, path, () => arrive(() => fetch(assetUrl(path)).then(r => { if (!r.ok) throw new Error(`Could not load ${path}: ${r.status}`); return r.json(); }))) as Promise<T>;
+export const json = <T>(path: string): Promise<T> => lent ? lent.json<T>(path) : once(jsonCache, path, () => arrive(() => fetch(assetUrl(path)).then(r => { if (!r.ok) throw new Error(`Could not load ${path}: ${r.status}`); return r.json(); }))) as Promise<T>;
 
 const texLoader = new THREE.TextureLoader();
 const texCache = new Map<string, Promise<THREE.Texture>>();
@@ -30,6 +36,7 @@ export let maxAnisotropy = 8;
 export const setAnisotropy = (n: number) => { maxAnisotropy = n; };
 
 export function texture(path: string, o: { srgb?: boolean; repeat?: boolean; flipY?: boolean } = {}): Promise<THREE.Texture> {
+  if (lent) return lent.texture(path, o);
   const key = path + JSON.stringify(o);
   return once(texCache, key, () => arrive(() => texLoader.loadAsync(assetUrl(path))).then(t => {
       t.colorSpace = o.srgb === false ? THREE.NoColorSpace : THREE.SRGBColorSpace;
@@ -41,13 +48,14 @@ export function texture(path: string, o: { srgb?: boolean; repeat?: boolean; fli
 }
 
 /** Meshes travel as base64 inside JSON, so any plain web host can serve them. */
-export const meshBytes = (name: string): Promise<ArrayBuffer> => arrive(() => fetch(assetUrl(`scenery/${name}.mesh.json`)).then(async r => {
+export const meshBytes = (name: string): Promise<ArrayBuffer> => lent ? lent.meshBytes(name) : arrive(() => fetch(assetUrl(`scenery/${name}.mesh.json`)).then(async r => {
   if (!r.ok) throw new Error(`Could not load ${name}: ${r.status}`);
   const s = atob((await r.json() as { b: string }).b), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer;
 }));
 
 /** Compact scan format: header, index, int16 position, uint16 uv, int8 normal. */
 export function scanGeometry(name: string): Promise<THREE.BufferGeometry> {
+  if (lent) return lent.scanGeometry(name);
   return once(geoCache, name, () => meshBytes(name).then(b => {
       const [n, ni, bytes] = new Uint32Array(b, 0, 4);
       const pad = (x: number) => x + (4 - x % 4) % 4;

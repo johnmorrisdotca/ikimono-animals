@@ -1,6 +1,6 @@
 <h1 align="center">Ikimono Animals <sub>生き物</sub></h1>
 
-<p align="center"><strong>232 living animals in 3D for three.js: fish, sharks, whales, penguins, jellyfish, crabs, birds, insects and pets.</strong><br>
+<p align="center"><strong>244 living animals in 3D for three.js: fish, sharks, whales, penguins, jellyfish, crabs, birds, insects and pets.</strong><br>
 Each swims like its kind, answers a touch, and brings its name in English and Japanese, its sourced facts and the credit for its picture.</p>
 
 <p align="center" lang="ja"><strong>three.jsで動く201種類の生き物。魚、サメ、クジラ、ペンギン、クラゲ、カニ、鳥、虫、ペットなど。</strong><br>
@@ -110,6 +110,18 @@ Pictures and meshes are in the package's `dist/assets`. If your page serves them
 import { setAssetBase } from '@johnmorrisdotca/ikimono-animals/three';
 
 setAssetBase('/animals/');
+```
+
+## Your own water / 自分の水
+
+A scene that already has water can lend it, so haze, ripple light and night agree everywhere. / 水のあるシーンでは、その水のシェーダーを生き物にも使えます。
+
+```js
+import { lendFiles, lendWater, water } from '@johnmorrisdotca/ikimono-animals/three';
+
+lendWater({ glsl: MY_WATER_GLSL, patch: myPatch }); // before the first animal is made
+water.uDensity.value = .03; // the numbers are shared
+lendFiles({ texture, json, meshBytes, scanGeometry }); // your own loaders, if you want one for everything
 ```
 
 ## Licence / ライセンス

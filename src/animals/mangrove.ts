@@ -5,8 +5,8 @@ import { type Gait, move as crawl, spawn as settle } from './crustaceans/crawl.t
 
 const Y = new THREE.Vector3(0, 1, 0), N = new THREE.Vector3(), Q = new THREE.Quaternion(), Q2 = new THREE.Quaternion(), clamp = THREE.MathUtils.clamp;
 /** The mud that a habitat offers its land-going animals: a height above the water that they like, and how far they roam. */
-interface Bank { x: [number, number]; z: [number, number] }
-const banks = new WeakMap<World, Bank>();
+export interface Bank { x: [number, number]; z: [number, number] }
+export const banks = new WeakMap<World, Bank>();
 const slope = (w: World, x: number, z: number, o: THREE.Vector3) => { const e = .3; return o.set(w.floor(x - e, z) - w.floor(x + e, z), 2 * e, w.floor(x, z - e) - w.floor(x, z + e)).normalize(); };
 
 // ---------- Mudskippers ----------
@@ -51,7 +51,7 @@ registerSpecies({
 // ---------- Archerfish ----------
 const G = 9, DROPS = 46;
 /** One thin jet of water, shot from the mouth of an archerfish at a leaf. Only one fish shoots at a time. */
-class Jet {
+export class Jet {
   readonly mesh: THREE.InstancedMesh; private t = 9; private life = 0; private readonly p = new THREE.Vector3(); private readonly v = new THREE.Vector3(); private readonly M = new THREE.Matrix4(); private readonly q = new THREE.Quaternion(); private readonly d = new THREE.Vector3(); private readonly o = new THREE.Vector3(); private readonly s = new THREE.Vector3(); readonly tips: THREE.Vector3[]; readonly mouth = new THREE.Vector3(); busy = 0;
   constructor(tips: THREE.Vector3[]) { this.tips = tips; this.mesh = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, 1), patch(new THREE.MeshPhysicalMaterial({ color: '#f4fbff', roughness: .08, envMapIntensity: 1.6, transparent: true, opacity: .8, depthWrite: false }), { key: 'spit', emissive: 'totalEmissiveRadiance += vec3(.22,.24,.23);' }), DROPS); this.mesh.frustumCulled = false; this.mesh.visible = false; this.mesh.renderOrder = 6; }
   /** The speed that carries water from a to b under gravity in `T` seconds. */
@@ -60,7 +60,7 @@ class Jet {
     for (let i = 0; i < DROPS; i++) { let u = this.t - i / DROPS * .42; const j = Math.sin(i * 12.9) * .5, k = Math.sin(i * 78.2) * .5; let r = .020 + .016 * Math.abs(j), long = 3.6; if (u < 0) r = 0; if (u <= this.life) { this.o.copy(this.p).addScaledVector(this.v, u); this.o.y -= G * u * u / 2; this.d.copy(this.v); this.d.y -= G * u; this.o.x += j * u * .22; this.o.y += k * u * .18; } else { const e = u - this.life; u = this.life; this.o.copy(this.p).addScaledVector(this.v, u); this.o.y -= G * u * u / 2 + G * .55 * e * e - k * e * 2.2; this.o.x += j * e * 2.6; this.o.z += k * e * 1.6; this.d.set(j, -1, k); long = 1.6; r *= .85; if (this.o.y < water.uSurfaceY.value) r = 0; }
       this.q.setFromUnitVectors(Y, this.d.normalize()); this.mesh.setMatrixAt(i, this.M.compose(this.o, this.q, this.s.set(r, r * long, r))); } this.mesh.instanceMatrix.needsUpdate = true; }
 }
-const jets = new WeakMap<World, Jet>();
+export const jets = new WeakMap<World, Jet>();
 registerSpecies({
   id: 'archerfish', name: 'Banded archerfish', latin: 'Toxotes jaculatrix', group: 'Pond and river', cm: 20, water: 'brackish', temp: [23, 31], diet: 'meat', temper: 'calm', speed: .5, zone: [.3, .82], shape: 'side', wave: .35, school: .3, mood: 'dart', most: 12,
   /** Now and then one stops under a leaf, tilts up and shoots. */

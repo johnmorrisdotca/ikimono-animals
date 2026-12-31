@@ -2,7 +2,9 @@ import * as THREE from 'three';
 import { type Fish, type MoveContext, type World, registerSpecies, water } from '../engine/index.ts';
 
 // ---------- Sockeye salmon on their way upstream ----------
-const rivers = new WeakSet<World>(), G = 12, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
+/** Places where the salmon leap up a fall. */
+export const rivers = new WeakSet<World>();
+const G = 12, lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
 /** Holds its place against the current, works its way up in short spurts, drops back when tired, and now and then leaps. */
 function upstream(f: Fish, c: MoveContext) {
   const w = c.world, d = f.data, r = c.rnd, dt = c.dt, Y = water.uSurfaceY.value, L = f.len; if (!rivers.has(w)) return false;

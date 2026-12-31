@@ -30,7 +30,7 @@ export const water = {
 /** For plants: `airSway(xz)` is how the nearest streams of air push them, in their own units. */
 export const AIR_GLSL = /* glsl */`uniform vec4 uAir[6]; vec2 airSway(vec2 p){ vec2 s = vec2(0.); for (int i = 0; i < 6; i++) { vec2 d = p-uAir[i].xy; float k = uAir[i].w*exp(-dot(d,d)/(uAir[i].z*uAir[i].z)); if (k > .01) s += k*(d/uAir[i].z*.6 + .4*vec2(sin(uTime*3.1+p.x*2.+p.y), cos(uTime*2.6+p.y*2.))); } return s; }`;
 
-export const WATER_GLSL = /* glsl */`
+let shader = /* glsl */`
 uniform float uTime, uDensity, uSurfaceY, uGlassZ, uCausticStrength, uCausticScale, uCurrent, uGlow, uRain, uFine;
 uniform vec3 uShallow, uDeep, uSunDir, uSunCol, uAbsorb;
 uniform sampler2D uCaustics;
@@ -60,6 +60,9 @@ vec3 applyWater(vec3 col, vec3 wp, vec3 cam){
 }
 `;
 
+/** The shader code of the water, for materials of your own: `applyWater`, `waterColor`, `causticAt`. Ask for it when you make the material. */
+export const waterGlsl = () => shader;
+
 export interface PatchOptions {
   /** GLSL inserted in the vertex shader after `transformed` is ready. */
   vertexHead?: string; vertex?: string; normalVertex?: string;
@@ -67,8 +70,14 @@ export interface PatchOptions {
   uniforms?: Record<string, THREE.IUniform>; key: string;
 }
 
+type Patch = <T extends THREE.Material>(mat: T, o: PatchOptions) => T;
+let lent: Patch | null = null;
+/** For a scene that already has water of its own: the animals then use its shader code and its way to patch materials. The numbers stay in `water`, so add yours there. Call it before the first animal is made. */
+export function lendWater(o: { glsl: string; patch: Patch }) { shader = o.glsl; lent = o.patch; }
+
 /** Adds water, caustics and optional custom GLSL to any built-in lit material. */
 export function patch<T extends THREE.Material>(mat: T, o: PatchOptions): T {
+  if (lent) return lent(mat, o);
   const lit = (mat as unknown as THREE.MeshStandardMaterial).isMeshStandardMaterial;
   mat.onBeforeCompile = s => {
     Object.assign(s.uniforms, water, o.uniforms);
@@ -83,7 +92,7 @@ export function patch<T extends THREE.Material>(mat: T, o: PatchOptions): T {
         #endif
         vWP = (modelMatrix * wp4).xyz; }`);
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vWP;\n${WATER_GLSL}\n${o.fragmentHead ?? ''}`)
+      .replace('#include <common>', `#include <common>\nvarying vec3 vWP;\n${shader}\n${o.fragmentHead ?? ''}`)
       .replace('#include <map_fragment>', `#include <map_fragment>\n${o.color ?? ''}`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${o.normal ?? ''}`)
       .replace('#include <alphatest_fragment>', `${o.alpha ?? ''}\n#include <alphatest_fragment>`)

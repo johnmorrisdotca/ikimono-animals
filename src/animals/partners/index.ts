@@ -15,13 +15,13 @@ function go(f: Fish, to: V, dt: number, speed: number, yaw?: number, pitch = 0) 
 }
 const add = (id: string, name: string, latin: string, cm: number, model: () => Promise<import('../../engine').Model>, move: (f: Fish, c: MoveContext) => boolean, x: Partial<import('../../engine').Species>) => registerSpecies({ id, name, latin, cm, group: 'Partners', water: 'salt', temp: [18, 30], diet: 'meat', temper: 'calm', speed: 1.1, zone: [.1, .5], shape: 'side', wave: .5, most: 12, model, move, ...x });
 const stations = new WeakMap<World, V>();
-function station(c: { world: World; shoals: Shoal[] }) {
+export function station(c: { world: World; shoals: Shoal[] }) {
   const w = c.world; let s = stations.get(w); if (s) return s; const cx = (w.min.x + w.max.x) / 2, hw = (w.max.x - w.min.x) / 2; let best = -1e9; s = new THREE.Vector3(cx, w.floor(cx, 0) + 1, 0);
   const at = (x: number, z: number, more: number) => { const l = w.land?.(x, z, 0); if (!l) return; const room = w.max.y - l.p.y, score = more + (l.rock ? 1.2 : 0) + min(l.p.y - w.floor(x, z), 2.4) * .8 + min(0, room - 3.4) * 2 - Math.abs(x - cx) / hw * .9 + z * .05; if (score > best) { best = score; s!.copy(l.p); } };
   const shrimp = c.shoals.find(q => q.s.id === 'cleanershrimp'); shrimp?.fish.forEach(f => at(f.p.x, f.p.z, 1)); for (let i = 0; i < 60; i++) at(cx + hw * .7 * (frac(i) * 2 - 1), THREE.MathUtils.lerp(max(w.min.z, -4), w.max.z - 1.2, frac(i + 90)), 0); stations.set(w, s); return s;
 }
 const flat = (s: Shoal) => s.s.shape === 'plan' || /turtle|manta|ray/.test(s.s.id);
-function guest(me: Shoal, shoals: Shoal[]) { const d = me.fish[0]?.data; if (!d?.sp) return null; const s = shoals[d.sp - 1], f = s?.fish[d.who]; return f && f.dying === undefined ? { s, f } : null; }
+export function guest(me: Shoal, shoals: Shoal[]) { const d = me.fish[0]?.data; if (!d?.sp) return null; const s = shoals[d.sp - 1], f = s?.fish[d.who]; return f && f.dying === undefined ? { s, f } : null; }
 add('cleanerwrasse', 'Cleaner wrasse', 'Labroides dimidiatus', 10, M.cleanerwrasse, (f, c) => {
   const i = c.shoal.fish.indexOf(f), g = guest(c.shoal, c.shoals), p = station(c), d = f.data, t = c.time + f.len * 37 + i * 2.1, held = g && c.shoal.fish[0].data.on; if (f.react > 0) return false;
   if (held) { const wide = flat(g.s), k = Math.floor(t / 1.5), s = (i % 2 ? 1 : -1) * (frac(k * 3 + i) < .75 ? 1 : -1), x = -.28 + .70 * frac(k + i * 17), h = frac(k * 7 + i * 5); // a new place on the fish every second and a half
@@ -49,7 +49,7 @@ add('pilotfish', 'Pilot fish', 'Naucrates ductor', 32, M.pilotfish, (f, c) => {
 /* A nearly blind shrimp keeps the burrow open, the goby keeps watch at the door, and one feeler always touches its tail. */
 interface Burrow { p: V; yaw: number }
 const burrows = new WeakMap<World, Burrow[]>();
-function burrow(w: World, i: number) { let L = burrows.get(w); if (!L) burrows.set(w, L = []); for (let k = L.length; k <= i; k++) { const cx = (w.min.x + w.max.x) / 2, hw = (w.max.x - w.min.x) / 2; let p = new THREE.Vector3(cx, w.floor(cx, w.max.z - 1), w.max.z - 1); for (let j = 0; j < 40; j++) { const x = cx + hw * .8 * (frac(k * 50 + j + 17) * 2 - 1), z = w.max.z - .5 - 3.2 * frac(k * 50 + j + 900), l = w.land?.(x, z, 0); if (l?.rock || L.some(o => Math.hypot(o.p.x - x, o.p.z - z) < 2.5)) continue; p = new THREE.Vector3(x, w.floor(x, z), z); break; } L.push({ p, yaw: (frac(k + 40) - .5) * 1.1 + (frac(k + 3) < .5 ? 0 : PI) }); } return L[i]; }
+export function burrow(w: World, i: number) { let L = burrows.get(w); if (!L) burrows.set(w, L = []); for (let k = L.length; k <= i; k++) { const cx = (w.min.x + w.max.x) / 2, hw = (w.max.x - w.min.x) / 2; let p = new THREE.Vector3(cx, w.floor(cx, w.max.z - 1), w.max.z - 1); for (let j = 0; j < 40; j++) { const x = cx + hw * .8 * (frac(k * 50 + j + 17) * 2 - 1), z = w.max.z - .5 - 3.2 * frac(k * 50 + j + 900), l = w.land?.(x, z, 0); if (l?.rock || L.some(o => Math.hypot(o.p.x - x, o.p.z - z) < 2.5)) continue; p = new THREE.Vector3(x, w.floor(x, z), z); break; } L.push({ p, yaw: (frac(k + 40) - .5) * 1.1 + (frac(k + 3) < .5 ? 0 : PI) }); } return L[i]; }
 const alarm = (b: Burrow, c: MoveContext) => c.shoals.some(s => s.s.cm > 60 && s.fish.some(q => q.len < 60 && q.p.distanceTo(b.p) < 1.0 + q.len * .45));
 const bigger = (f: Fish, w: World) => { f.len *= max(1, min(1.8, .06 / w.unitsPerCm)); };
 add('shrimpgoby', 'Shrimp goby', 'Amblyeleotris guttata', 9, M.shrimpgoby, (f, c) => {

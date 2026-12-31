@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { type Fish, NOISE, PIXELS, Shoal, WATER_GLSL, type World, patch, water } from '../../engine/index.ts';
+import { type Fish, NOISE, PIXELS, Shoal, type World, patch, water, waterGlsl } from '../../engine/index.ts';
 
 /**
  * Soft, jointed animals. A species describes its skin once, attached to chains of bones, and then
@@ -149,7 +149,7 @@ export class Cloud {
     this.n = n; this.p = new Float32Array(n * 3).fill(-999); this.v = new Float32Array(n * 3); this.a = new Float32Array(n * 3).fill(99); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); g.setAttribute('aA', new THREE.BufferAttribute(this.a, 3));
     this.mesh = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { ...water, uPx: PIXELS, uC: { value: new THREE.Color(color) }, uLife: { value: life }, uD: { value: dense } }, transparent: true, depthWrite: false,
       vertexShader: `attribute vec3 aA; uniform float uPx,uLife; varying vec3 vWP; varying vec2 vA; void main(){ vWP=position; float k=aA.x/uLife; vec4 v=viewMatrix*vec4(position,1.); gl_Position=k>1.?vec4(9.,9.,9.,1.):projectionMatrix*v; gl_PointSize=min(uPx*aA.y*(.35+1.9*sqrt(k))/-v.z, 420.); vA=vec2(k,aA.z); }`,
-      fragmentShader: `varying vec3 vWP; varying vec2 vA; uniform vec3 uC; uniform float uD; ${WATER_GLSL} ${NOISE} void main(){ vec2 q=gl_PointCoord*2.-1.; float r=length(q); if(r>1.) discard; vec3 s=vec3(q*1.6+vA.y*31., vA.x*2.5+vA.y*9.); float f=n3(s)*.6+n3(s*2.3)*.3+n3(s*5.)*.15; float k=vA.x; float a=smoothstep(1.,.1,r)*smoothstep(.28+k*.38,.75+k*.25,f+.28*(1.-r))*uD*smoothstep(0.,.02,k)*pow(1.-k,1.4); vec3 c=uC*(uShallow*.8+uSunCol*.35)*(.7+.6*f); gl_FragColor=vec4(applyWater(c,vWP,cameraPosition),a); }` }));
+      fragmentShader: `varying vec3 vWP; varying vec2 vA; uniform vec3 uC; uniform float uD; ${waterGlsl()} ${NOISE} void main(){ vec2 q=gl_PointCoord*2.-1.; float r=length(q); if(r>1.) discard; vec3 s=vec3(q*1.6+vA.y*31., vA.x*2.5+vA.y*9.); float f=n3(s)*.6+n3(s*2.3)*.3+n3(s*5.)*.15; float k=vA.x; float a=smoothstep(1.,.1,r)*smoothstep(.28+k*.38,.75+k*.25,f+.28*(1.-r))*uD*smoothstep(0.,.02,k)*pow(1.-k,1.4); vec3 c=uC*(uShallow*.8+uSunCol*.35)*(.7+.6*f); gl_FragColor=vec4(applyWater(c,vWP,cameraPosition),a); }` }));
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 4;
   }
   puff(at: THREE.Vector3, dir: THREE.Vector3, size: number, count: number, spread = .6) { for (let i = 0; i < count; i++) { const k = this.next; this.next = (k + 1) % this.n; const R = () => (Math.random() - .5) * 2, q = Math.random(); this.p.set([at.x + R() * size * .2, at.y + R() * size * .2, at.z + R() * size * .2], k * 3); this.v.set([dir.x * q + R() * size * spread, dir.y * q + R() * size * spread, dir.z * q + R() * size * spread], k * 3); this.a.set([Math.random() * .12, size * (.5 + Math.random() * .8), Math.random()], k * 3); } }

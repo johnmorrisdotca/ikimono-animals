@@ -14,6 +14,8 @@ interface PlanData { ar: number; g: number; z: number[] }
 // Animals from packs bring their own outline in fish/<id>.json.
 const side = async (id: string): Promise<SideData> => (await json<Record<string, SideData>>('fish/fish.json'))[id] ?? json(`fish/${id}.json`);
 const plan = async (id: string): Promise<PlanData> => (await json<Record<string, PlanData>>('fish/plan.json'))[id] ?? json(`fish/${id}.json`);
+/** Starts fetching an animal's files early, while the scenery is still being built. */
+export function warm(id: string) { const s = SPECIES[id]; if (!s || s.shape === 'body' || s.model || MAKERS[id]) return; for (const p of [texture(`fish/${id}.webp`), s.shape === 'side' ? side(id) : plan(id)] as Promise<unknown>[]) p.catch(() => { /* asked again when the animal is made */ }); }
 
 /** aFin: 0 on the body, 1 on thin fins. aPec: which side a flapping pectoral fin is on, 0 elsewhere. */
 function finish(P: number[], U: number[], F: number[], C: number[], I: number[]) {

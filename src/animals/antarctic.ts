@@ -14,8 +14,8 @@ BODIES.weddell = { ...S, mottle: .08, eye: [.040, .013, .0245, .0062], sections:
     let c = blend(PALE, DARK, ss(-.62, .18, l.v + (f - .5) * .7)); c = blend(c, PALE, ss(.60, .72, n * .6 + m * .4) * ss(.62, -.15, l.v) * .85); c = blend(c, DARK, ss(.62, .74, 1 - n * .55 - m * .45) * ss(.1, -.6, l.v) * .7);
     c = blend(c, PALE, ss(.030, .004, l.s) * .35); const mouth = -.010 + .012 * ss(.004, .045, l.s); return l.s < .048 ? blend(c, [.02, .02, .022], (1 - ss(.0006, .0022, Math.abs(l.p.y - mouth))) * .85) : c; } };
 
-interface Hole { x: number; z: number; r: number; busy: Fish | null }
-const holes = new WeakMap<World, Hole>();
+export interface Hole { x: number; z: number; r: number; busy: Fish | null }
+export const holes = new WeakMap<World, Hole>();
 /** Every few minutes a Weddell seal must breathe: it swims to the hole in the ice, hangs upright in it, then drops away again. */
 function breathe(f: Fish, c: MoveContext) {
   const h = holes.get(c.world), d = f.data, Y = water.uSurfaceY.value, dt = c.dt; if (!h) return false; if (d.air === undefined) d.air = 3 + c.shoal.fish.indexOf(f) * 16 + c.rnd() * 5; d.air -= dt;
@@ -31,6 +31,8 @@ function breathe(f: Fish, c: MoveContext) {
 registerSpecies({ id: 'weddell', name: 'Weddell seal', latin: 'Leptonychotes weddellii', group: 'Seals and otters', cm: 290, water: 'salt', temp: [-2, 4], diet: 'meat', temper: 'calm', speed: .22, zone: [.12, .82], shape: 'body', wave: .5, mood: 'roll', most: 8, move: breathe });
 
 // ---------- Life on the bottom ----------
-const FLAT: Sits = { up: 0, flat: true, creep: .006 }, SPINY: Sits = { up: .2, creep: .004, stride: 30 }, bottom = (id: string, sits: Sits) => { mine.add(id); return { spawn: (f: Fish, c: MoveContext) => settle(f, c, sits), move: (f: Fish, c: MoveContext) => creep(f, c, sits) }; }, mine = new Set<string>();
+/** Sea stars and urchins that sit on the ground here, as in rock-life. */
+export const sitters = new Set<string>();
+const FLAT: Sits = { up: 0, flat: true, creep: .006 }, SPINY: Sits = { up: .2, creep: .004, stride: 30 }, bottom = (id: string, sits: Sits) => { sitters.add(id); return { spawn: (f: Fish, c: MoveContext) => settle(f, c, sits), move: (f: Fish, c: MoveContext) => creep(f, c, sits) }; };
 registerSpecies({ id: 'antarcticstar', name: 'Antarctic sea star', latin: 'Odontaster validus', group: 'On the rocks and sand', cm: 14, water: 'salt', temp: [-2, 4], diet: 'both', temper: 'calm', speed: .006, zone: [0, 0], shape: 'side', mood: 'tuck', most: 40, model: () => star('antarcticstar', { arms: 5, wide: .50, taper: .62, high: .085, dome: .03, flex: .8, look: 'bat' }), ...bottom('antarcticstar', FLAT) });
 registerSpecies({ id: 'antarcticurchin', name: 'Antarctic sea urchin', latin: 'Sterechinus neumayeri', group: 'On the rocks and sand', cm: 9, water: 'salt', temp: [-2, 4], diet: 'both', temper: 'calm', speed: .004, zone: [0, 0], shape: 'side', mood: 'tuck', most: 30, model: () => urchin('antarcticurchin', { spines: 260, len: .22, test: .30, thick: .012, body: '#3a1a26', base: '#5a2434', tip: '#b87a86' }), ...bottom('antarcticurchin', SPINY) });

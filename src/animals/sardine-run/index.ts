@@ -14,7 +14,7 @@ BODIES.gannet = { mode: 2, rough: .7, mottle: .04, eye: [.135, .010, .024, .0055
   fins: [{ part: 1, pair: true, edge: [[.17, .030, .045], [.20, .055, .15], [.16, .070, .25], [.02, .062, .33], [-.16, .045, .37], [-.34, .030, .385]], chord: [.17, .18, .17, .135, .08, .008], thick: .07 }, { part: 2, pair: true, edge: [[-.30, -.040, .020], [-.36, -.050, .030], [-.41, -.052, .038]], chord: [.05, .06, .03], thick: .15 }],
   paint: l => { if (l.part === 2) return INK; if (l.part === 1) { const e = l.p.x; return blend(WHITE, INK, Math.max(ss(l.t, .52, .60), ss(.02 - e, .06, .10) * ss(l.t, .10, .2))); }
     let c = blend(GOLD, WHITE, ss(l.s, .19, .29)); c = blend(c, INK, Math.max(1 - ss(l.s, .108, .122), ss(l.s, .86, .89))); const throat = Math.abs(l.p.z) < .006 && l.v < 0 && l.s < .24 ? .9 : 0; return blend(c, INK, throat); } };
-const plumes = new WeakMap<object, Plume>();
+export const plumes = new WeakMap<object, Plume>();
 /** away: seconds until the next dive. state 0 waiting in the air, 1 diving, 2 chasing, 3 rising, 4 resting at the surface. */
 registerSpecies({ id: 'gannet', name: 'Cape gannet', latin: 'Morus capensis', group: 'Birds', cm: 90, water: 'salt', temp: [10, 26], diet: 'meat', temper: 'predator', speed: 1, zone: [.6, 1], shape: 'body', most: 12,
   spawn(f, c) { f.data.away = 1 + c.rnd() * 9; f.data.state = 0; f.p.y = 60; },

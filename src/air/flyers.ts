@@ -34,7 +34,7 @@ export class Flyers {
   /** Moves them on by this many seconds. `eye` is the height of the camera: seen from under water, water striders hang just below the surface. */
   update(seconds: number, eye?: number) {
     if (eye !== undefined) this.eye.y = eye; this.rest = Math.min(this.rest + seconds, .25);
-    while (this.rest >= STEP) { this.rest -= STEP; this.fright = Math.max(0, this.fright - STEP * .5); this.kit.time.value += STEP * (1 + 1.5 * this.fright); for (const f of this.kit.ticks) f(this.kit.time.value); }
+    while (this.rest >= STEP) { this.rest -= STEP; this.fright = Math.max(0, this.fright - STEP * .5); this.kit.time.value += STEP * (1 + 1.5 * this.fright); for (const f of this.kit.ticks) f(this.kit.time.value, STEP); }
   }
   /** They hurry for a moment. */
   startle() { this.fright = 1; }

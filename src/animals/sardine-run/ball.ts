@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { json, type Fish, MAKERS, PIXELS, Shoal, WATER_GLSL, patch, texture, water } from '../../engine/index.ts';
+import { json, type Fish, MAKERS, PIXELS, Shoal, patch, texture, water, waterGlsl } from '../../engine/index.ts';
 
 /** How many sardines swim in the ball. */
 const N = 6800;
@@ -81,7 +81,7 @@ export class Plume {
     this.n = n; this.p = new Float32Array(n * 3); this.s = new Float32Array(n * 2); this.v = new Float32Array(n * 3); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(this.p, 3)); g.setAttribute('aS', new THREE.BufferAttribute(this.s, 2));
     this.mesh = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { ...water, uPx: PIXELS }, transparent: true, depthWrite: false,
       vertexShader: 'attribute vec2 aS; uniform float uPx; varying vec3 vWP; varying float vA, vF; void main(){ vWP = position; vA = aS.x; vec4 q = viewMatrix*vec4(position,1.); gl_Position = projectionMatrix*q; float s = uPx*aS.y/-q.z; vF = min(1., s/1.5); gl_PointSize = aS.x > 0. ? max(s, 1.5) : 0.; }',
-      fragmentShader: `varying vec3 vWP; varying float vA, vF; ${WATER_GLSL} void main(){ vec2 q = gl_PointCoord*2.-1.; float r = length(q); if(r > 1. || vA <= 0.) discard; float rim = smoothstep(.3,.95,r)*smoothstep(1.,.9,r); vec3 c = (uShallow*.8+.35)*uSunCol*(.85+.6*rim) + uSunCol*smoothstep(.35,0.,length(q-vec2(-.3,-.4)))*.8; c = applyWater(c, vWP, cameraPosition); gl_FragColor = vec4(c, (.42+.5*rim)*min(1., vA*1.4)*vF); }` }));
+      fragmentShader: `varying vec3 vWP; varying float vA, vF; ${waterGlsl()} void main(){ vec2 q = gl_PointCoord*2.-1.; float r = length(q); if(r > 1. || vA <= 0.) discard; float rim = smoothstep(.3,.95,r)*smoothstep(1.,.9,r); vec3 c = (uShallow*.8+.35)*uSunCol*(.85+.6*rim) + uSunCol*smoothstep(.35,0.,length(q-vec2(-.3,-.4)))*.8; c = applyWater(c, vWP, cameraPosition); gl_FragColor = vec4(c, (.42+.5*rim)*min(1., vA*1.4)*vF); }` }));
     this.mesh.frustumCulled = false; this.mesh.renderOrder = 5; this.mesh.name = 'bubbles';
   }
   add(x: number, y: number, z: number, size: number, r: () => number, push = .5) { const i = this.i = (this.i + 1) % this.n; this.p.set([x, y, z], i * 3); this.v.set([(r() - .5) * push, (r() - .6) * push, (r() - .5) * push], i * 3); this.s[i * 2] = 1; this.s[i * 2 + 1] = size * (.35 + r() * r() * 1.8); }

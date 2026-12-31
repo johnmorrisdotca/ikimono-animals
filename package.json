@@ -52,6 +52,10 @@
       "types": "./dist/animals/*.d.ts",
       "default": "./dist/animals/*.js"
     },
+    "./air/*": {
+      "types": "./dist/air/*.d.ts",
+      "default": "./dist/air/*.js"
+    },
     "./assets/*": "./dist/assets/*",
     "./animals.json": "./dist/animals.json",
     "./package.json": "./package.json"
