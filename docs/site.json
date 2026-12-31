@@ -1,0 +1,26 @@
+{
+  "title": "Ikimono Animals",
+  "kana": "生き物",
+  "job": "animals in 3D that move",
+  "home": "getting-started",
+  "name": {
+    "en": "生き物 (ikimono) is Japanese for a living thing.",
+    "ja": "「生き物」は、動物や虫など、生きているもののことです。"
+  },
+  "pitch": {
+    "en": "Animals in 3D, each with its own way of moving.",
+    "ja": "それぞれの動き方をする、3Dの生き物。"
+  },
+  "credits": {
+    "en": "Photographs and scans: their makers, CC0 and CC BY 4.0. Facts: FishBase, SeaLifeBase, WoRMS and Wikidata.",
+    "ja": "写真とスキャン：各作者（CC0、CC BY 4.0）。事実：FishBase、SeaLifeBase、WoRMS、Wikidata。",
+    "href": "https://github.com/johnmorrisdotca/ikimono-animals/blob/main/CREDITS.md"
+  },
+  "entries": {
+    ".": { "en": "The list of animals", "ja": "生き物の一覧" },
+    "./element": { "en": "The HTML element", "ja": "HTML 要素", "platform": "browser" },
+    "./react": { "en": "The React component", "ja": "React コンポーネント", "platform": "browser" },
+    "./three": { "en": "Animals for three.js", "ja": "three.js 用の生き物", "platform": "browser" },
+    "./engine": { "en": "Parts for your own animals", "ja": "生き物を自作するための部品", "platform": "browser" }
+  }
+}
