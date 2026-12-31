@@ -4,9 +4,9 @@
 
 **Animals in 3D that swim, fly and look at you. / 泳ぎ、飛び、こちらを見る、3Dの生き物です。**
 
-244 fish, sharks, whales, penguins, octopuses, crabs, birds, insects and pets, each with its own way of moving. One tag puts an animal in any page, and a few lines put many in a three.js scene. Every animal has its name in English and Japanese, facts with their sources and the credit for its picture. Tap one and it is startled.
+244 fish, sharks, whales, penguins, octopuses, crabs, birds, insects and pets, each with its own way of moving. One tag puts an animal in any page, and a few lines put many in a three.js scene. Every animal has its name in English and Japanese, facts with their sources and the credit for its picture.
 
-魚、サメ、クジラ、ペンギン、タコ、カニ、鳥、昆虫、ペットなど244種類の生き物が、それぞれの動き方で動きます。タグ一つでページに置けます。three.js のシーンに何匹も入れるのも、数行で済みます。英語と日本語の名前、出典つきのデータ、写真のクレジットも入っています。タップするとおどろきます。
+魚、サメ、クジラ、ペンギン、タコ、カニ、鳥、昆虫、ペットなど244種類の生き物が、それぞれの動き方で動きます。タグ一つでページに置けます。three.js のシーンに何匹も入れるのも、数行で済みます。英語と日本語の名前、出典つきのデータ、写真のクレジットも入っています。
 
 [![CI](https://github.com/johnmorrisdotca/ikimono-animals/actions/workflows/ci.yml/badge.svg)](https://github.com/johnmorrisdotca/ikimono-animals/actions/workflows/ci.yml)
 [![licence](https://img.shields.io/badge/licence-MIT-2f5d4a)](LICENSE)
@@ -194,9 +194,9 @@ import "@johnmorrisdotca/ikimono-animals/element";
 <ikimono-animal animal="greatwhite" style="width: 480px; height: 320px"></ikimono-animal>
 ```
 
-In Vue, tell the compiler that `ikimono-` tags are custom elements. In Angular, add `CUSTOM_ELEMENTS_SCHEMA`. Every one of these runs in a browser from [examples/](examples).
+In Vue, tell the compiler that `ikimono-` tags are custom elements. In Angular, add `CUSTOM_ELEMENTS_SCHEMA`. All of these run from [examples/](examples).
 
-Vue では、`ikimono-` で始まるタグがカスタム要素であることをコンパイラーに伝えます。Angular では `CUSTOM_ELEMENTS_SCHEMA` を加えます。どの例も [examples/](examples) にあり、ブラウザーで動くことを確かめています。
+Vue では、`ikimono-` で始まるタグがカスタム要素であることをコンパイラーに伝えます。Angular では `CUSTOM_ELEMENTS_SCHEMA` を加えます。どの例も [examples/](examples) にあります。
 
 ### In three.js / three.js で使う
 
@@ -389,7 +389,7 @@ Ikimono Animals は、同じサイトのために作られた小さなパッケ�
 | <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/chizu.webp" width="40" align="middle" alt=""> **[Chizu](https://github.com/johnmorrisdotca/chizu)** 地図 | Maps of the world and its regions<br>世界と各地域の地図 | ![version](https://johnmorrisdotca.github.io/kazoku-ui/numbers/chizu-v.svg) | ![downloads](https://johnmorrisdotca.github.io/kazoku-ui/numbers/chizu-d.svg) |
 | <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/dougu-sports.webp" width="40" align="middle" alt=""> **[Dougu Sports](https://github.com/johnmorrisdotca/dougu-sports)** 道具 | Sports emblems and gear as SVG<br>SVG のスポーツのエンブレムと用具 | ![version](https://johnmorrisdotca.github.io/kazoku-ui/numbers/dougu-sports-v.svg) | ![downloads](https://johnmorrisdotca.github.io/kazoku-ui/numbers/dougu-sports-d.svg) |
 | <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/fuda-cards.webp" width="40" align="middle" alt=""> **[Fuda Cards](https://github.com/johnmorrisdotca/fuda-cards)** 札 | Frames for collectible cards<br>コレクション用のカード枠 | ![version](https://johnmorrisdotca.github.io/kazoku-ui/numbers/fuda-cards-v.svg) | ![downloads](https://johnmorrisdotca.github.io/kazoku-ui/numbers/fuda-cards-d.svg) |
-| <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/fune-ships.webp" width="40" align="middle" alt=""> **[Fune Ships](https://github.com/johnmorrisdotca/fune-ships)** 船 | Real ships in 3D. Not on npm yet.<br>3Dの本物の船。npm ではまだ公開していません。 |  |  |
+| <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/fune-ships.webp" width="40" align="middle" alt=""> **[Fune Ships](https://github.com/johnmorrisdotca/fune-ships)** 船 | Real ships in 3D<br>3Dの本物の船 | ![version](https://johnmorrisdotca.github.io/kazoku-ui/numbers/fune-ships-v.svg) | ![downloads](https://johnmorrisdotca.github.io/kazoku-ui/numbers/fune-ships-d.svg) |
 | <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/hako-devices.webp" width="40" align="middle" alt=""> **[Hako Devices](https://github.com/johnmorrisdotca/hako-devices)** 箱 | Computer, phone and console drawings<br>コンピューター、携帯電話、ゲーム機の図 | ![version](https://johnmorrisdotca.github.io/kazoku-ui/numbers/hako-devices-v.svg) | ![downloads](https://johnmorrisdotca.github.io/kazoku-ui/numbers/hako-devices-d.svg) |
 | <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/hata.webp" width="40" align="middle" alt=""> **[Hata](https://github.com/johnmorrisdotca/hata)** 旗 | Flags as SVG<br>SVG の旗 | ![version](https://johnmorrisdotca.github.io/kazoku-ui/numbers/hata-v.svg) | ![downloads](https://johnmorrisdotca.github.io/kazoku-ui/numbers/hata-d.svg) |
 | <img src="https://johnmorrisdotca.github.io/kazoku-ui/cards/hito-people.webp" width="40" align="middle" alt=""> **[Hito People](https://github.com/johnmorrisdotca/hito-people)** 人 | Moving 3D people, crowds, swimmers and divers. Not on npm yet.<br>動く3Dの人、群衆、泳ぐ人、ダイバー。npm ではまだ公開していません。 |  |  |
