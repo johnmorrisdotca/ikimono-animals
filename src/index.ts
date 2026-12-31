@@ -7,6 +7,7 @@ export interface Sourced<T> { value: T; source: string }
 export type Measure = 'total' | 'standard' | 'fork' | 'carapace length' | 'carapace width' | 'width' | 'body' | 'shell' | 'mantle';
 export interface Facts {
   /** The longest one on record, in centimetres. */ longest?: Sourced<number> & { measure?: Measure };
+  /** From wing tip to wing tip, in centimetres. */ wingspan?: Sourced<number>;
   /** Depths it lives at, in metres. */ depth?: Sourced<[number, number]>;
   /** Water temperatures it lives in, in degrees C. */ temperature?: Sourced<[number, number]>;
   /** The greatest age on record, in years. */ oldest?: Sourced<number>;

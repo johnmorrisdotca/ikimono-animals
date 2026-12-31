@@ -1,9 +1,9 @@
 <h1 align="center">Ikimono Animals <sub>生き物</sub></h1>
 
-<p align="center"><strong>205 living animals in 3D for three.js: fish, sharks, whales, penguins, jellyfish, crabs and more.</strong><br>
+<p align="center"><strong>232 living animals in 3D for three.js: fish, sharks, whales, penguins, jellyfish, crabs, birds, insects and pets.</strong><br>
 Each swims like its kind, answers a touch, and brings its name in English and Japanese, its sourced facts and the credit for its picture.</p>
 
-<p align="center" lang="ja"><strong>three.jsで動く201種類の生き物。魚、サメ、クジラ、ペンギン、クラゲ、カニなど。</strong><br>
+<p align="center" lang="ja"><strong>three.jsで動く201種類の生き物。魚、サメ、クジラ、ペンギン、クラゲ、カニ、鳥、虫、ペットなど。</strong><br>
 それぞれの泳ぎ方で動き、触ると反応します。英語と日本語の名前、出典つきの事実、写真のクレジットも入っています。</p>
 
 <p align="center"><a href="https://johnmorrisdotca.github.io/ikimono-animals/"><strong>Open the demo →</strong></a> · <a href="https://johnmorrisdotca.github.io/ikimono-animals/?lang=ja"><strong>デモを開く →</strong></a></p>
@@ -68,6 +68,22 @@ scene.add(cat.group); // it faces +z
 // in every frame; the second value is the place it watches
 cat.update(seconds, fish.position);
 ```
+
+## Birds and insects / 鳥と虫
+
+21 birds, three butterflies, water striders, dragonflies and midges. The birds are simple shapes, made to be seen from a distance.
+
+鳥21種類、チョウ3種類、アメンボ、トンボ、ユスリカ。鳥は遠くから見るための簡単な形です。
+
+```js
+import { Flyers } from '@johnmorrisdotca/ikimono-animals/three';
+
+const gulls = new Flyers('gull', { n: 6, how: 'soar', at: [0, 20, -40], range: [25, 4, 15], unitsPerCm: .02 });
+scene.add(gulls.group);
+gulls.update(seconds); // in every frame
+```
+
+A bird can `soar`, `pass`, `flit`, `stand`, `float` or `perch`. Insects have ways of their own. / 鳥の動きは `soar`（舞う）、`pass`（横切る）、`flit`（飛び回る）、`stand`（立つ）、`float`（浮かぶ）、`perch`（とまる）から選べます。虫はそれぞれの動きをします。
 
 ## Names and facts / 名前と事実
 

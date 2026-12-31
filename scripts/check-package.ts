@@ -18,13 +18,13 @@ try {
   for (const a of ANIMALS) need(inside.has(`dist/assets/fish/${a.id}.webp`), `There is no picture of ${a.id}`);
   mkdirSync(project); writeFileSync(join(project, 'package.json'), '{"name":"scratch","private":true,"type":"module"}'); run('npm', ['install', '--no-audit', '--no-fund', '--silent', join(scratch, packed.filename), `three@${pkg.devDependencies.three}`], project);
   writeFileSync(join(project, 'use.js'), `import { animal, ANIMALS } from ${JSON.stringify(pkg.name)};
-import { PETS, Pet, SPECIES, Tank, assetUrl } from ${JSON.stringify(`${pkg.name}/three`)};
+import { FLYERS, Flyers, PETS, Pet, SPECIES, Tank, assetUrl } from ${JSON.stringify(`${pkg.name}/three`)};
 import list from ${JSON.stringify(`${pkg.name}/animals.json`)} with { type: 'json' };
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 const want = ${ANIMALS.length};
-if (ANIMALS.length !== want || list.length !== want || Object.keys(SPECIES).length + PETS.length !== want) throw new Error('the list of animals');
-if (animal('greatwhite').latin !== 'Carcharodon carcharias' || typeof Tank.open !== 'function' || typeof Pet.open !== 'function') throw new Error('the entries');
+if (ANIMALS.length !== want || list.length !== want || Object.keys(SPECIES).length + PETS.length + FLYERS.length !== want) throw new Error('the list of animals');
+if (animal('greatwhite').latin !== 'Carcharodon carcharias' || typeof Tank.open !== 'function' || typeof Pet.open !== 'function' || typeof Flyers !== 'function') throw new Error('the entries');
 if (!existsSync(fileURLToPath(assetUrl('fish/clownfish.webp')))) throw new Error('the pictures are not beside the code');
 `); run(process.execPath, ['use.js'], project);
   console.log(`ok   ${packed.filename}: ${packed.files.length} files, ${(packed.size / 1048576).toFixed(1)} MB, installs and works`);

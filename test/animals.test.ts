@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { beforeAll, describe, expect, test } from 'vitest';
 import { ANIMALS } from '../src/index.ts';
-import { PETS, Pet, SPECIES, Tank } from '../src/three.ts';
+import { FLYERS, Flyers, type How, PETS, Pet, SPECIES, setNight, Tank } from '../src/three.ts';
 import { useFiles } from './files.ts';
 
 beforeAll(useFiles);
@@ -10,7 +10,7 @@ const WIDE = new THREE.Vector3(14, 4, 14);
 const swim = async (id: string, seconds = 5, seed = 'a') => { const t = await Tank.open({ animals: { [id]: 3 }, seed }); for (let i = 0; i < seconds * 30; i++) t.update(1 / 30); return t; };
 const places = (t: Tank) => t.shoals.flatMap(s => s.fish.flatMap(f => f.p.toArray()));
 
-test('the list and the 3D animals are the same animals', () => { expect(ANIMALS.map(a => a.id).sort()).toEqual([...Object.keys(SPECIES), ...PETS.map(p => p.id)].sort()); });
+test('the list and the 3D animals are the same animals', () => { expect(ANIMALS.map(a => a.id).sort()).toEqual([...Object.keys(SPECIES), ...PETS.map(p => p.id), ...FLYERS.map(f => f.id)].sort()); });
 
 describe('every animal loads, moves and stays in its water', () => {
   test.each(Object.keys(SPECIES))('%s', async id => {
@@ -50,6 +50,16 @@ describe('every pet looks about, watches what it is given and is startled', () =
     p.startle(); for (let i = 0; i < 90; i++) p.update(1 / 30); p.group.traverse(o => { expect(o.position.toArray().every(Number.isFinite)).toBe(true); }); p.dispose(); expect(p.group.parent).toBeNull();
   });
   test('an unknown pet is refused by name', async () => { await expect(Pet.open('dragon')).rejects.toThrow('dragon'); });
+});
+
+describe('birds and insects', () => {
+  const at = (f: Flyers) => { const m = new THREE.Matrix4(), out: number[] = []; f.group.traverse(o => { const x = o as THREE.InstancedMesh; if (x.isInstancedMesh) for (let i = 0; i < x.count; i++) { x.getMatrixAt(i, m); out.push(...m.elements); } else out.push(...o.position.toArray()); }); return out; };
+  test.each(FLYERS.map(f => f.id))('%s moves, and the same seed moves the same way', id => {
+    const [a, b, c] = ['a', 'a', 'b'].map(seed => new Flyers(id, { seed, n: 4 })), from = at(a); for (const f of [a, b, c]) for (let i = 0; i < 90; i++) f.update(1 / 30, -5); expect(at(a).every(Number.isFinite)).toBe(true); expect(at(b)).toEqual(at(a)); if (id !== 'midges') { expect(at(a)).not.toEqual(from); expect(at(c)).not.toEqual(at(a)); } a.startle(); a.update(.1); a.dispose(); expect(a.group.parent).toBeNull();
+  });
+  test.each(['soar', 'pass', 'flit', 'stand', 'float', 'perch'] as How[])('a bird can %s', how => { const f = new Flyers('gull', { n: 5, how, vee: true, spots: how === 'perch' ? [[1, 2, 3, 0]] : undefined, ground: () => 2 }); for (let i = 0; i < 200; i++) f.update(1 / 10); const p = at(f); expect(p.every(Number.isFinite)).toBe(true); if (how === 'stand') expect(p[3 + 13]).toBeCloseTo(2); if (how === 'perch') expect(p.slice(15, 18)).toEqual([1, 2, 3]); });
+  test('butterflies stay away at night', () => { const f = new Flyers('morpho'); setNight(1); for (let i = 0; i < 300; i++) f.update(1 / 10); expect(f.group.children[0].visible).toBe(false); setNight(0); });
+  test('an unknown bird is refused by name', () => { expect(() => new Flyers('phoenix')).toThrow('phoenix'); });
 });
 
 test('only the animals named here are drawn at more than one and a half times the longest on record', () => {

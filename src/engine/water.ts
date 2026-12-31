@@ -22,6 +22,7 @@ export const water = {
   uCurrent: { value: 1 },
   uGlow: { value: 0 },                       // coral fluorescence, for night and blue light
   uRain: { value: 0 },                       // rain on the open water, 0 to 1
+  uNight: { value: 0 },                      // how far the night has come, 0 to 1: butterflies stay away
   uFine: { value: 0 },                       // a finer look: skin that hardly shines under water
   uPane: { value: 0 },                       // rain on the windows of a room, 0 to 1
 };

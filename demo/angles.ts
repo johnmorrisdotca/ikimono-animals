@@ -1,6 +1,6 @@
 // Shows animals from six sides at once, to find holes and gaps: angles.html, then sheet(['greatwhite']) in the console.
 import * as THREE from 'three';
-import { PETS, Pet, SPECIES, setAssetBase, Tank } from '../src/three.ts';
+import { FLYERS, Flyers, PETS, Pet, SPECIES, setAssetBase, Tank } from '../src/three.ts';
 
 setAssetBase(new URL('assets/', document.baseURI).href);
 const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }), q = new URLSearchParams(location.search), W = Number(q.get('w') ?? 250), H = Math.round(W * .68); r.toneMapping = THREE.ACESFilmicToneMapping; r.setScissorTest(true); document.body.append(r.domElement);
@@ -10,6 +10,10 @@ const ALL = [[0, .1, 1], [-.75, .75, .35], [-1, .12, .05], [-.05, 1, .02], [-.05
 /** One animal, held still. Its head points towards f.yaw, and a pet looks along +z. */
 async function one(id: string) {
   if (PETS.some(p => p.id === id)) { const pet = await Pet.open(id, { unitsPerCm: 1.8 / (PETS.find(p => p.id === id)?.cm ?? 1) }); pet.update(1 / 30); return { f: { p: new THREE.Vector3(), q: undefined, yaw: -Math.PI / 2 }, group: pet.group, dispose: () => pet.dispose() }; }
+  const bird = FLYERS.find(f => f.id === id); if (bird) { // one bird stands still, or flies with `?fly`
+    const fly = new Flyers(id, { n: id === 'midges' ? 60 : 1, unitsPerCm: (id === 'midges' ? .05 : q.has('fly') ? 1.6 : 2) / bird.cm, range: [6, 1, 5], ...(!q.has('fly') && bird.group === 'Birds' && { spots: [[0, 0, 0, 0]] as [number, number, number, number][], how: 'perch' as const }), ...(id === 'midges' && { range: [1, .7, 1] as [number, number, number] }) }); for (let i = 0; i < Number(q.get('t') ?? 40); i++) fly.update(1 / 30);
+    const p = new THREE.Vector3(), turn = new THREE.Quaternion(), m = new THREE.Matrix4(), first = fly.group.children[0] as THREE.InstancedMesh; if (first.isInstancedMesh) { first.getMatrixAt(0, m); m.decompose(p, turn, new THREE.Vector3()); } else { p.copy(first.position); turn.copy(first.quaternion); } if (fly.kind.group === 'Birds' && !q.has('fly')) p.y += .5; return { f: { p, q: turn, yaw: 0 }, group: fly.group, dispose: () => fly.dispose() };
+  }
   const tank = await Tank.open({ animals: { [id]: 1 }, size: [12, 8, 8], unitsPerCm: 3 / SPECIES[id].cm }); return { f: tank.shoals[0].fish[0], group: tank.group, dispose: () => tank.dispose() };
 }
 async function sheet(ids: string[]) {
@@ -30,4 +34,4 @@ async function picture(id: string, from: [number, number, number], size = 900) {
   grey.background = new THREE.Color('#6d7074'); plain.environment = new THREE.PMREMGenerator(r).fromScene(grey).texture; const key = new THREE.DirectionalLight('#fff', 3.2); key.position.copy(f.p).addScaledVector(up, 6).addScaledVector(side, 5); key.target.position.copy(f.p); plain.add(group, key, key.target, new THREE.HemisphereLight('#fff', '#887', .35));
   r.setSize(size, size); r.setViewport(0, 0, size, size); r.setScissor(0, 0, size, size); r.setClearColor('#000', 0); eye.up.copy(up); eye.position.copy(f.p).addScaledVector(side, 16); eye.lookAt(f.p); r.render(plain, eye); const out = r.domElement.toDataURL('image/png'); dispose(); return out;
 }
-Object.assign(window, { sheet, picture, ids: [...Object.keys(SPECIES), ...PETS.map(p => p.id)], ready: true });
+Object.assign(window, { sheet, picture, ids: [...Object.keys(SPECIES), ...[...PETS, ...FLYERS].map(p => p.id)], ready: true });

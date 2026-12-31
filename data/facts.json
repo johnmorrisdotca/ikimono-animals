@@ -540,6 +540,11 @@
    "value": "ウメイロモドキ",
    "source": "https://www.marinespecies.org/aphia.php?p=taxdetails&id=219996"
   },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2192025",
+   "read": "2026-12-31"
+  },
   "longest": {
    "value": 40,
    "measure": "total",
@@ -3597,6 +3602,338 @@
   "status": {
    "value": "least concern",
    "source": "https://www.wikidata.org/wiki/Q900868",
+   "read": "2026-12-31"
+  }
+ },
+ "Larus argentatus": {
+  "ja": {
+   "value": "セグロカモメ",
+   "source": "https://www.wikidata.org/wiki/Q28236"
+  },
+  "wingspan": {
+   "value": 134.0,
+   "source": "https://www.wikidata.org/wiki/Q28236"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q28236",
+   "read": "2026-12-31"
+  }
+ },
+ "Sterna hirundo": {
+  "ja": {
+   "value": "アジサシ",
+   "source": "https://www.wikidata.org/wiki/Q18875"
+  },
+  "wingspan": {
+   "value": 88.0,
+   "source": "https://www.wikidata.org/wiki/Q18875"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q18875",
+   "read": "2026-12-31"
+  }
+ },
+ "Fregata magnificens": {
+  "ja": {
+   "value": "アメリカグンカンドリ",
+   "source": "https://www.wikidata.org/wiki/Q647512"
+  },
+  "wingspan": {
+   "value": 230.5,
+   "source": "https://www.wikidata.org/wiki/Q647512"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q647512",
+   "read": "2026-12-31"
+  }
+ },
+ "Sula nebouxii": {
+  "ja": {
+   "value": "アオアシカツオドリ",
+   "source": "https://www.wikidata.org/wiki/Q457267"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q457267",
+   "read": "2026-12-31"
+  }
+ },
+ "Morus bassanus": {
+  "ja": {
+   "value": "シロカツオドリ",
+   "source": "https://www.wikidata.org/wiki/Q26675"
+  },
+  "wingspan": {
+   "value": 172.0,
+   "source": "https://www.wikidata.org/wiki/Q26675"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q26675",
+   "read": "2026-12-31"
+  }
+ },
+ "Diomedea exulans": {
+  "ja": {
+   "value": "ワタリアホウドリ",
+   "source": "https://www.wikidata.org/wiki/Q208682"
+  },
+  "wingspan": {
+   "value": 300.0,
+   "source": "https://www.wikidata.org/wiki/Q208682"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q208682",
+   "read": "2026-12-31"
+  }
+ },
+ "Stercorarius antarcticus": {
+  "ja": {
+   "value": "ミナミオオトウゾクカモメ",
+   "source": "https://www.wikidata.org/wiki/Q18987"
+  },
+  "wingspan": {
+   "value": 143.0,
+   "source": "https://www.wikidata.org/wiki/Q18987"
+  }
+ },
+ "Thalassoica antarctica": {
+  "ja": {
+   "value": "ナンキョクフルマカモメ",
+   "source": "https://www.wikidata.org/wiki/Q771949"
+  },
+  "wingspan": {
+   "value": 105.0,
+   "source": "https://www.wikidata.org/wiki/Q771949"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q771949",
+   "read": "2026-12-31"
+  }
+ },
+ "Pelecanus occidentalis": {
+  "ja": {
+   "value": "カッショクペリカン",
+   "source": "https://www.wikidata.org/wiki/Q208714"
+  },
+  "wingspan": {
+   "value": 215.5,
+   "source": "https://www.wikidata.org/wiki/Q208714"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q208714",
+   "read": "2026-12-31"
+  }
+ },
+ "Egretta garzetta": {
+  "ja": {
+   "value": "コサギ",
+   "source": "https://www.wikidata.org/wiki/Q131709"
+  },
+  "wingspan": {
+   "value": 92.0,
+   "source": "https://www.wikidata.org/wiki/Q131709"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q131709",
+   "read": "2026-12-31"
+  }
+ },
+ "Ardea cinerea": {
+  "ja": {
+   "value": "アオサギ",
+   "source": "https://www.wikidata.org/wiki/Q25273"
+  },
+  "wingspan": {
+   "value": 173.0,
+   "source": "https://www.wikidata.org/wiki/Q25273"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q25273",
+   "read": "2026-12-31"
+  }
+ },
+ "Eudocimus ruber": {
+  "ja": {
+   "value": "ショウジョウトキ",
+   "source": "https://www.wikidata.org/wiki/Q467996"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q467996",
+   "read": "2026-12-31"
+  }
+ },
+ "Grus japonensis": {
+  "ja": {
+   "value": "タンチョウ",
+   "source": "https://www.wikidata.org/wiki/Q232906"
+  },
+  "wingspan": {
+   "value": 235.0,
+   "source": "https://www.wikidata.org/wiki/Q232906"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q232906",
+   "read": "2026-12-31"
+  }
+ },
+ "Milvus migrans": {
+  "ja": {
+   "value": "トビ",
+   "source": "https://www.wikidata.org/wiki/Q80362"
+  },
+  "wingspan": {
+   "value": 152.0,
+   "source": "https://www.wikidata.org/wiki/Q80362"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q80362",
+   "read": "2026-12-31"
+  }
+ },
+ "Corvus corone": {
+  "ja": {
+   "value": "ハシボソガラス",
+   "source": "https://www.wikidata.org/wiki/Q26198"
+  },
+  "wingspan": {
+   "value": 91.0,
+   "source": "https://www.wikidata.org/wiki/Q26198"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q26198",
+   "read": "2026-12-31"
+  }
+ },
+ "Hirundo rustica": {
+  "ja": {
+   "value": "ツバメ",
+   "source": "https://www.wikidata.org/wiki/Q25429"
+  },
+  "wingspan": {
+   "value": 32.0,
+   "source": "https://www.wikidata.org/wiki/Q25429"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q25429",
+   "read": "2026-12-31"
+  }
+ },
+ "Phalacrocorax carbo": {
+  "ja": {
+   "value": "カワウ",
+   "source": "https://www.wikidata.org/wiki/Q25440"
+  },
+  "wingspan": {
+   "value": 140.0,
+   "source": "https://www.wikidata.org/wiki/Q25440"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q25440",
+   "read": "2026-12-31"
+  }
+ },
+ "Anas platyrhynchos": {
+  "ja": {
+   "value": "マガモ",
+   "source": "https://www.wikidata.org/wiki/Q25348"
+  },
+  "wingspan": {
+   "value": 88.0,
+   "source": "https://www.wikidata.org/wiki/Q25348"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q25348",
+   "read": "2026-12-31"
+  }
+ },
+ "Cygnus olor": {
+  "ja": {
+   "value": "コブハクチョウ",
+   "source": "https://www.wikidata.org/wiki/Q25402"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q25402",
+   "read": "2026-12-31"
+  }
+ },
+ "Anodorhynchus hyacinthinus": {
+  "ja": {
+   "value": "スミレコンゴウインコ",
+   "source": "https://www.wikidata.org/wiki/Q463154"
+  },
+  "status": {
+   "value": "vulnerable",
+   "source": "https://www.wikidata.org/wiki/Q463154",
+   "read": "2026-12-31"
+  }
+ },
+ "Danaus genutia": {
+  "ja": {
+   "value": "スジグロカバマダラ",
+   "source": "https://www.wikidata.org/wiki/Q718721"
+  },
+  "wingspan": {
+   "value": 8.5,
+   "source": "https://www.wikidata.org/wiki/Q718721"
+  }
+ },
+ "Phoebis sennae": {
+  "ja": {
+   "value": "ワタリオオキチョウ",
+   "source": "https://www.wikidata.org/wiki/Q2710909"
+  },
+  "wingspan": {
+   "value": 7.2,
+   "source": "https://www.wikidata.org/wiki/Q2710909"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q2710909",
+   "read": "2026-12-31"
+  }
+ },
+ "Aquarius paludum": {
+  "ja": {
+   "value": "アメンボ",
+   "source": "https://www.wikidata.org/wiki/Q10416510"
+  }
+ },
+ "Crocothemis servilia": {
+  "ja": {
+   "value": "ショウジョウトンボ",
+   "source": "https://www.wikidata.org/wiki/Q643655"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q643655",
+   "read": "2026-12-31"
+  }
+ },
+ "Anarhynchus alexandrinus": {
+  "ja": {
+   "value": "シロチドリ",
+   "source": "https://www.wikidata.org/wiki/Q18855"
+  },
+  "status": {
+   "value": "least concern",
+   "source": "https://www.wikidata.org/wiki/Q18855",
    "read": "2026-12-31"
   }
  }
