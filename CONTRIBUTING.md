@@ -8,7 +8,7 @@ Thank you for helping. Bug reports, ideas and pull requests are welcome in the [
 - **Facts name their page.** A length, depth, temperature or Red List status goes in `data/facts.json` with the address it was read on, and a length with what it measures. A Japanese name needs a page too. Leave out what you cannot source.
 - **An id is permanent.** Scenes and pages name animals by id.
 - **The same seed gives the same swimming.** No clock and no `Math.random` in an animal; a test holds it.
-- **The core needs nothing.** The root entry imports neither three.js nor the DOM. The animals are in `/three`.
+- **The core needs nothing.** The root entry imports neither three.js nor the DOM. The animals are in `/three`, and `<ikimono-animal>` loads them only when it is on screen.
 - **Movement runs in steps of a sixtieth of a second,** so it looks the same on a slow and a fast screen.
 - **People read English and Japanese.** Groups, statuses and every word of the demo have both.
 - **Ports.** This package uses 8500 to 8524: the demo on 8500, the tests on 8501. Stop a server by its process id, never by name.
@@ -20,17 +20,20 @@ Thank you for helping. Bug reports, ideas and pull requests are welcome in the [
 2. Give it a body. A photo cut-out is `assets/fish/<id>.webp`, facing right with a clear background, and `shape: 'side'` or `'plan'` (seen from above). A sculpted one has `shape: 'body'` or its own `model()`.
 3. Import a new file in `src/animals/index.ts`.
 4. Add its credit, facts and Japanese name in `data/`, then run `pnpm catalogue`.
-5. Look at it alive: `pnpm dev`, then `http://127.0.0.1:8500/?animal=<id>`.
+5. Look at it alive: `pnpm site && pnpm preview`, then `http://127.0.0.1:8500/<id>/`. `pnpm angles` shows it from six sides.
 
 `pnpm check` then loads it, swims it for five seconds and checks its picture, credit, facts and size.
 
 ## Commands
 
 ```sh
-pnpm dev            # the demo on http://127.0.0.1:8500/
-pnpm check          # lint, strict types, build, the packed package, tests with coverage
+pnpm site           # build the demo and the docs into site/
+pnpm preview        # show them on http://127.0.0.1:8500/
+pnpm angles         # an animal from six sides, on http://127.0.0.1:8504/
+pnpm check          # lint, strict types, every example, the packed package, tests with coverage, the docs and the README
 pnpm test:demo      # the demo in a real browser: use, accessibility, and that it never freezes a machine
 pnpm verify         # both
+pnpm pictures       # take the README's pictures again
 pnpm catalogue      # write src/catalogue.data.ts and CREDITS.md again
 ```
 
@@ -38,4 +41,4 @@ pnpm catalogue      # write src/catalogue.data.ts and CREDITS.md again
 
 ## Commits and pull requests
 
-[Conventional Commits](https://www.conventionalcommits.org/), subjects up to 50 characters. One change per pull request, with a line in `CHANGELOG.md` under **Unreleased**.
+[Conventional Commits](https://www.conventionalcommits.org/), subjects up to 50 characters. One change per pull request, with a line in `CHANGELOG.md` under **Unreleased**, in English and Japanese.
