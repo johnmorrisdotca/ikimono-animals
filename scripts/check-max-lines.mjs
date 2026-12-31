@@ -38,9 +38,7 @@ for (const file of files) {
 for (const file of Object.keys(KNOWN_OVER)) if (!files.includes(file)) listedAndFixed.push(file);
 
 if (listedAndFixed.length) {
-  console.error(
-    `Take off KNOWN_OVER in scripts/check-max-lines.mjs (no longer over the limit): ${listedAndFixed.join(", ")}`,
-  );
+  console.error(`Take off KNOWN_OVER in scripts/check-max-lines.mjs (no longer over the limit): ${listedAndFixed.join(", ")}`);
   process.exit(1);
 }
 if (problems.length) {
