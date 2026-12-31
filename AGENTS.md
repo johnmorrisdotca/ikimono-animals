@@ -46,7 +46,7 @@ Template: kazoku-ui templates/AGENTS.md. When adopting it, copy it to the repo r
 | Repo | `johnmorrisdotca/ikimono-animals` |
 | Board | not set up yet |
 | Title prefix and `--area` | `ikimono-animals` |
-| Ports | 8500 to 8524: 8500 the demo, 8501 the tests, 8502 and up anything else (provisional: to be entered in the family's table) |
+| Ports | 9650 to 9674: 9650 the demo, 9651 the tests, 9652 and up anything else |
 | Checks before a push | `pnpm check`, `pnpm test:demo` (`pnpm verify` runs both) |
 | Release | `release.yml` → `reusable-release.yml` (first publish needs John's approval) |
 

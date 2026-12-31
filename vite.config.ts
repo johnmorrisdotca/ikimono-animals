@@ -25,5 +25,5 @@ export default defineConfig({
   root: "tools",
   publicDir: false,
   plugins: [pictures],
-  server: { host: "127.0.0.1", port: Number(process.env.PORT ?? 8504), strictPort: true, open: false },
+  server: { host: "127.0.0.1", port: Number(process.env.PORT ?? 9654), strictPort: true, open: false },
 });

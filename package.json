@@ -115,7 +115,7 @@
     "catalogue": "node scripts/make-catalogue.ts && node scripts/make-credits.ts",
     "build": "node scripts/build.ts",
     "site": "pnpm build && node scripts/site.ts",
-    "preview": "node scripts/serve.mjs 8500",
+    "preview": "node scripts/serve.mjs 9650",
     "angles": "vite",
     "lint": "biome lint .",
     "typecheck": "pnpm build && tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json",

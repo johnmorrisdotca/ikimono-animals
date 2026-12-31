@@ -1,10 +1,10 @@
-// A static server for ./site: node scripts/serve.mjs <port>. Only this project's ports, 8500 to 8524.
+// A static server for ./site: node scripts/serve.mjs <port>. Only this project's ports, 9650 to 9674.
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize, resolve } from "node:path";
 
 const port = Number(process.argv[2]);
-if (!(port >= 8500 && port <= 8524)) throw new Error("name a port from 8500 to 8524");
+if (!(port >= 9650 && port <= 9674)) throw new Error("name a port from 9650 to 9674");
 const root = resolve(import.meta.dirname, "..", "site");
 const TYPES = {
   ".html": "text/html; charset=utf-8",

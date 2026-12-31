@@ -11,7 +11,7 @@ Thank you for helping. Bug reports, ideas and pull requests are welcome in the [
 - **The core needs nothing.** The root entry imports neither three.js nor the DOM. The animals are in `/three`, and `<ikimono-animal>` loads them only when it is on screen.
 - **Movement runs in steps of a sixtieth of a second,** so it looks the same on a slow and a fast screen.
 - **People read English and Japanese.** Groups, statuses and every word of the demo have both.
-- **Ports.** This package uses 8500 to 8524: the demo on 8500, the tests on 8501. Stop a server by its process id, never by name.
+- **Ports.** This package uses 9650 to 9674: the demo on 9650, the tests on 9651. Stop a server by its process id, never by name.
 - **Needs Node 22.18 or later** to work on it. The TypeScript uses only syntax that can be erased, `import type` for types and `.ts` on relative imports.
 
 ## Add an animal
@@ -20,7 +20,7 @@ Thank you for helping. Bug reports, ideas and pull requests are welcome in the [
 2. Give it a body. A photo cut-out is `assets/fish/<id>.webp`, facing right with a clear background, and `shape: 'side'` or `'plan'` (seen from above). A sculpted one has `shape: 'body'` or its own `model()`.
 3. Import a new file in `src/animals/index.ts`.
 4. Add its credit, facts and Japanese name in `data/`, then run `pnpm catalogue`.
-5. Look at it alive: `pnpm site && pnpm preview`, then `http://127.0.0.1:8500/<id>/`. `pnpm angles` shows it from six sides.
+5. Look at it alive: `pnpm site && pnpm preview`, then `http://127.0.0.1:9650/<id>/`. `pnpm angles` shows it from six sides.
 
 `pnpm check` then loads it, swims it for five seconds and checks its picture, credit, facts and size.
 
@@ -28,8 +28,8 @@ Thank you for helping. Bug reports, ideas and pull requests are welcome in the [
 
 ```sh
 pnpm site           # build the demo and the docs into site/
-pnpm preview        # show them on http://127.0.0.1:8500/
-pnpm angles         # an animal from six sides, on http://127.0.0.1:8504/
+pnpm preview        # show them on http://127.0.0.1:9650/
+pnpm angles         # an animal from six sides, on http://127.0.0.1:9654/
 pnpm check          # lint, strict types, every example, the packed package, tests with coverage, the docs and the README
 pnpm test:demo      # the demo in a real browser: use, accessibility, and that it never freezes a machine
 pnpm verify         # both
