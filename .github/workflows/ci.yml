@@ -2,6 +2,7 @@ name: CI
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -13,6 +14,11 @@ jobs:
   check:
     name: check (${{ matrix.node }})
     runs-on: ubuntu-latest
+    # The Playwright image at the lockfile's @playwright/test version, which has the browser that test:usage runs the examples in.
+    container:
+      image: mcr.microsoft.com/playwright:v1.64.0-noble
+      options: --ipc=host
+    timeout-minutes: 30
     strategy:
       matrix:
         node: [22, 24]
@@ -30,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.64.0-noble
-      options: --shm-size=1g
+      options: --ipc=host
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
@@ -40,4 +46,3 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm test:demo
-      - run: pnpm test:usage
