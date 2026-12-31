@@ -6,7 +6,25 @@ const FAR = 1e9;
 const clamp = THREE.MathUtils.clamp;
 const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 
-/** How far every place in the water is from the nearest solid thing. Below zero is inside. It is made once, from the triangles of whatever stands in the water. */
+/**
+ * How far every place in the water is from the nearest solid thing. Below zero is inside. It is made once, from the triangles of whatever
+ * stands in the water.
+ *
+ * @param min - The lowest corner of the space.
+ * @param max - The highest corner.
+ * @param floor - The height of the ground at a place.
+ * @param cells - How many cells the map has.
+ * @example
+ * ```ts
+ * import { Field } from "@johnmorrisdotca/ikimono-animals/engine";
+ * import { SphereGeometry, Matrix4, Vector3 } from "three";
+ *
+ * const field = new Field(new Vector3(-2, -2, -2), new Vector3(2, 2, 2));
+ * for (const _ of field.add(new SphereGeometry(1, 24, 16), [new Matrix4()]));
+ * for (const _ of field.finish());
+ * console.log(field.at(1.8, 0, 0) > 0.5);
+ * ```
+ */
 export class Field {
   readonly n: [number, number, number];
   readonly cell: number;

@@ -145,7 +145,7 @@ registerSpecies({
   id: "weddell",
   name: "Weddell seal",
   latin: "Leptonychotes weddellii",
-  group: "Seals and otters",
+  group: "Seals, otters and manatees",
   cm: 290,
   water: "salt",
   temp: [-2, 4],

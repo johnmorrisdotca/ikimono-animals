@@ -3,8 +3,17 @@ import * as THREE from "three";
 const plain = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
 plain.needsUpdate = true;
 /**
- * One set of uniforms describes the water. Every animal is patched with it, so haze, colour loss and ripple light
- * agree across a scene. It starts as perfectly clear water; a scene with water of its own sets the values.
+ * The numbers that describe the water, as shader uniforms. Every animal is patched with them, so haze, colour loss and ripple light agree
+ * across a scene. It starts as perfectly clear water; a scene with water of its own sets the values.
+ *
+ * @example
+ * ```ts
+ * import { water } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * water.uDensity.value = 0.03; // haze
+ * water.uDeep.value.set("#0b3f55");
+ * console.log(water.uDensity.value);
+ * ```
  */
 export const water = {
   uTime: { value: 0 },
@@ -31,7 +40,16 @@ export const water = {
   uPane: { value: 0 }, // rain on the windows of a room, 0 to 1
 };
 
-/** For plants: `airSway(xz)` is how the nearest streams of air push them, in their own units. */
+/**
+ * GLSL for plants: `airSway(xz)` is how the nearest streams of air push them, in their own units.
+ *
+ * @example
+ * ```ts
+ * import { AIR_GLSL } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * console.log(AIR_GLSL.includes("vec2 airSway(vec2 p)"));
+ * ```
+ */
 export const AIR_GLSL = /* glsl */ `uniform vec4 uAir[6]; vec2 airSway(vec2 p){ vec2 s = vec2(0.); for (int i = 0; i < 6; i++) { vec2 d = p-uAir[i].xy; float k = uAir[i].w*exp(-dot(d,d)/(uAir[i].z*uAir[i].z)); if (k > .01) s += k*(d/uAir[i].z*.6 + .4*vec2(sin(uTime*3.1+p.x*2.+p.y), cos(uTime*2.6+p.y*2.))); } return s; }`;
 
 let shader = /* glsl */ `
@@ -64,9 +82,31 @@ vec3 applyWater(vec3 col, vec3 wp, vec3 cam){
 }
 `;
 
-/** The shader code of the water, for materials of your own: `applyWater`, `waterColor`, `causticAt`. Ask for it when you make the material. */
+/**
+ * The shader code of the water, for materials of your own: `applyWater`, `waterColor` and `causticAt`. Ask for it when you make the
+ * material.
+ *
+ * @returns The GLSL.
+ * @example
+ * ```ts
+ * import { waterGlsl } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * console.log(waterGlsl().includes("vec3 applyWater"));
+ * ```
+ */
 export const waterGlsl = () => shader;
 
+/**
+ * The pieces of GLSL that a material gets beside the water, and the key that tells its shader from others.
+ *
+ * @example
+ * ```ts
+ * import { type PatchOptions } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const glow: PatchOptions = { key: "glow", emissive: "totalEmissiveRadiance += vec3(.1, .4, .5);" };
+ * console.log(glow.key);
+ * ```
+ */
 export interface PatchOptions {
   /** GLSL inserted in the vertex shader after `transformed` is ready. */
   vertexHead?: string;
@@ -83,13 +123,41 @@ export interface PatchOptions {
 
 type Patch = <T extends THREE.Material>(mat: T, o: PatchOptions) => T;
 let lent: Patch | null = null;
-/** For a scene that already has water of its own: the animals then use its shader code and its way to patch materials. The numbers stay in `water`, so add yours there. Call it before the first animal is made. */
+/**
+ * For a scene that already has water of its own: the animals then use its shader code and its way to patch materials. The numbers stay in
+ * `water`, so add yours there. Call it before the first animal is made.
+ *
+ * @param o - The GLSL of your water, and the function that patches a material with it.
+ * @example
+ * ```ts no-run
+ * import { lendWater, type PatchOptions } from "@johnmorrisdotca/ikimono-animals/three";
+ * import type { Material } from "three";
+ *
+ * declare const glsl: string;
+ * declare function patch<T extends Material>(material: T, options: PatchOptions): T;
+ * lendWater({ glsl, patch });
+ * ```
+ */
 export function lendWater(o: { glsl: string; patch: Patch }) {
   shader = o.glsl;
   lent = o.patch;
 }
 
-/** Adds water, caustics and optional custom GLSL to any built-in lit material. */
+/**
+ * Adds the water, its ripple light and GLSL of your own to any built-in lit material.
+ *
+ * @param mat - The material. It is changed in place.
+ * @param o - Your GLSL, and a key that no other shader has.
+ * @returns The same material.
+ * @example
+ * ```ts
+ * import { patch } from "@johnmorrisdotca/ikimono-animals/engine";
+ * import { MeshStandardMaterial } from "three";
+ *
+ * const skin = patch(new MeshStandardMaterial(), { key: "my-skin", color: "diffuseColor.rgb *= .8;" });
+ * console.log(skin.customProgramCacheKey());
+ * ```
+ */
 export function patch<T extends THREE.Material>(mat: T, o: PatchOptions): T {
   if (lent) return lent(mat, o);
   const lit = (mat as unknown as THREE.MeshStandardMaterial).isMeshStandardMaterial;

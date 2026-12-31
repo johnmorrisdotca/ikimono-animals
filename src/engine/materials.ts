@@ -51,6 +51,19 @@ void bendBody(inout vec3 p, inout vec3 n){ float ph = aSwim.x, tuck = max(aSwim.
 const BEND_N = "bentP = position; bendBody(bentP, objectNormal);";
 const SWIM_BODY = "vTint = aTint; vOP = position; vPart = aFin.x; transformed = bentP;";
 const SWIM_BODY_D = "vTint = aTint; vOP = position; vPart = aFin.x; { vec3 n0 = vec3(0., 1., 0.); bendBody(transformed, n0); }";
+/**
+ * How supple a sculpted body is.
+ *
+ * @param id - One of `BODIES`.
+ * @returns The strength of the swimming wave, how far the body curls into a turn, how far the neck turns, and where along the body the
+ * neck ends.
+ * @example
+ * ```ts
+ * import { suppleness } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * console.log(suppleness("orca"));
+ * ```
+ */
 export const suppleness = (id: string) => {
   const b = BODIES[id];
   const x = b?.flex ?? {};

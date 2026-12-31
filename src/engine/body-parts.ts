@@ -27,6 +27,17 @@ export interface Look {
   t: number;
   under: number;
 }
+/**
+ * A body made from cross-sections and fins, and the function that paints it.
+ *
+ * @example
+ * ```ts
+ * import { BODIES, type Body } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * const orca: Body = BODIES.orca;
+ * console.log(orca.sections.length, orca.fins.length);
+ * ```
+ */
 export interface Body {
   sections: Section[];
   fins: Fin[];
@@ -44,6 +55,18 @@ export interface Body {
     until?: number;
   };
 }
+/**
+ * Turns a CSS colour into the three numbers that a body is painted with.
+ *
+ * @param h - Such as `#0b0e12`.
+ * @returns Red, green and blue from 0 to 1, in linear light.
+ * @example
+ * ```ts
+ * import { hex } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * console.log(hex("#ffffff"));
+ * ```
+ */
 export const hex = (h: string): RGB => {
   const c = new THREE.Color(h);
   return [c.r, c.g, c.b];
@@ -85,6 +108,20 @@ export const noise = (p: THREE.Vector3, f: number) => {
     w,
   );
 };
+/**
+ * The tail of a whale or dolphin, as a fin for a `Body`.
+ *
+ * @param w - Half its width, in body lengths.
+ * @param c - How long it is at the middle, in body lengths.
+ * @param x - Where it joins the body, from -0.5 at the tail to 0.5 at the nose.
+ * @returns The fin.
+ * @example
+ * ```ts
+ * import { fluke } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * console.log(fluke(0.12, 0.08).edge.length);
+ * ```
+ */
 export const fluke = (w: number, c: number, x = -0.455): Fin => ({
   part: 2,
   pair: true,

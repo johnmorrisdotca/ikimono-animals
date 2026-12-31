@@ -11,7 +11,17 @@ export { suppleness } from "./materials.ts";
 export type { World, Food, Fish, Mood } from "./fish.ts";
 export { Group } from "./group.ts";
 
-/** Starts fetching an animal's files early, while the scenery is still being built. */
+/**
+ * Starts fetching an animal's files early, while the scenery is still being built.
+ *
+ * @param id - Such as `queen`.
+ * @example
+ * ```ts no-run
+ * import { warm } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * warm("queen");
+ * ```
+ */
 export function warm(id: string) {
   const s = SPECIES[id];
   if (!s || s.shape === "body" || s.model || MAKERS[id]) return;
@@ -20,7 +30,23 @@ export function warm(id: string) {
       /* asked again when the animal is made */
     });
 }
-/** The animals of one kind in one tank, swimming. */
+/**
+ * The animals of one kind in one tank, swimming. They share one draw call.
+ *
+ * @param id - One of `SPECIES`.
+ * @param count - How many.
+ * @param world - The water they live in.
+ * @param seed - The same number gives the same swimming.
+ * @param cap - The most there can ever be, for a tank whose number changes.
+ * @example
+ * ```ts no-run
+ * import { Shoal, type World } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * declare const world: World;
+ * const tangs = await new Shoal("bluetang", 5, world, 1).load();
+ * tangs.update(1 / 60, [tangs]);
+ * ```
+ */
 export class Shoal extends Group {
   update(dt: number, others: Shoal[]) {
     const w = this.world;
@@ -268,6 +294,37 @@ export class Shoal extends Group {
     }
   }
 }
-/** Animals that need more than model() and move() bring their own class: MAKERS.octopus = Octopus. */
+/**
+ * Animals that need more than `model()` and `move()` bring their own class here, by id.
+ *
+ * @example
+ * ```ts
+ * import { MAKERS, Shoal } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * MAKERS.slowtang = class extends Shoal {
+ *   update(seconds: number, others: Shoal[]) {
+ *     super.update(seconds / 2, others);
+ *   }
+ * };
+ * console.log("slowtang" in MAKERS);
+ * ```
+ */
 export const MAKERS: Record<string, typeof Shoal> = {};
+/**
+ * Makes the animals of one kind, with the class in `MAKERS` if there is one.
+ *
+ * @param id - One of `SPECIES`.
+ * @param n - How many.
+ * @param world - The water they live in.
+ * @param seed - The same number gives the same swimming.
+ * @returns The animals. Call `load()` on them before they are drawn.
+ * @example
+ * ```ts no-run
+ * import { makeShoal, type World } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * declare const world: World;
+ * const octopus = await makeShoal("octopus", 1, world, 1).load();
+ * console.log(octopus.fish.length);
+ * ```
+ */
 export const makeShoal = (id: string, n: number, world: World, seed: number) => new (MAKERS[id] ?? Shoal)(id, n, world, seed);

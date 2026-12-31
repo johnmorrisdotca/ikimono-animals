@@ -46,7 +46,7 @@ registerSpecies({
   id: "nerpa",
   name: "Baikal seal",
   latin: "Pusa sibirica",
-  group: "Seals and otters",
+  group: "Seals, otters and manatees",
   cm: 135,
   water: "fresh",
   temp: [0, 16],

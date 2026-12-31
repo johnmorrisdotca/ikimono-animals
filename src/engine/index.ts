@@ -1,4 +1,8 @@
-// What the animals are built with.
+/**
+ * What the animals are built with, for making one of your own: shapes, movement, water and file loading.
+ *
+ * @packageDocumentation
+ */
 export {
   arrivals,
   assetUrl,
@@ -15,7 +19,7 @@ export {
 } from "./assets.ts";
 export { BODIES, type Body, bodyGeometry, fluke, hex, thinBody } from "./bodies.ts";
 export { NOISE, PIXELS } from "./noise.ts";
-export { type Fish, MAKERS, type Mood, Shoal, type World, suppleness, warm } from "./shoal.ts";
+export { type Fish, type Food, MAKERS, makeShoal, type Mood, Shoal, type World, suppleness, warm } from "./shoal.ts";
 export { awakeOf } from "./awake.ts";
 export { Field } from "./steer.ts";
 export {

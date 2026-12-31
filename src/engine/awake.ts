@@ -10,6 +10,19 @@ const AFLOAT = new Set("turtle turtle2 turtle_slider iguana alligator yacare big
 const LIST: Record<string, "day" | "night"> = {};
 for (const id of DAY.split(" ")) LIST[id] = "day";
 for (const id of NIGHT.split(" ")) LIST[id] = "night";
+/**
+ * When an animal is up and about.
+ *
+ * @param s - The animal.
+ * @returns `day`, `night`, or `any` for one that goes on as always.
+ * @example
+ * ```ts
+ * import { awakeOf } from "@johnmorrisdotca/ikimono-animals/engine";
+ * import { SPECIES } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * console.log(awakeOf(SPECIES.lionfish));
+ * ```
+ */
 export const awakeOf = (s: Species) => s.awake ?? LIST[s.id] ?? "any";
 /** Whether it lies low while it rests. */
 export const settles = (s: Species) => !AFLOAT.has(s.id);

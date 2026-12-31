@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { expect, test } from "vitest";
-import { json, lendFiles, lendWater, meshBytes, patch, scanGeometry, texture, warm, water, waterGlsl } from "../src/three.ts";
+import "../src/three.ts";
+import { json, lendFiles, lendWater, meshBytes, patch, scanGeometry, texture, warm, water, waterGlsl } from "../src/engine/index.ts";
 
 // This file changes what all animals use, so it stands alone.
 test("a scene can lend the animals its own water and loaders", async () => {

@@ -4,7 +4,16 @@ import { WHALES } from "./bodies-whales.ts";
 import { type Body, hex, type Look, mix, type RGB, ss } from "./body-parts.ts";
 export { type Body, hex, fluke } from "./body-parts.ts";
 
-/** The bodies made from sections and fins, by animal. */
+/**
+ * The bodies made from sections and fins, by the animal's id.
+ *
+ * @example
+ * ```ts
+ * import { BODIES } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * console.log("orca" in BODIES);
+ * ```
+ */
 export const BODIES: Record<string, Body> = { ...WHALES, ...OTHERS };
 /** Smooth width along a fin, without steps between the given points. */
 function chordAt(c: number[], i: number, t: number) {
@@ -14,7 +23,20 @@ function chordAt(c: number[], i: number, t: number) {
   const e = c[Math.min(c.length - 1, i + 2)];
   return Math.max(0.002, 0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t));
 }
-/** `stand` bends the neck so a penguin can stand upright on the ice. */
+/**
+ * Builds the shape of a body, one unit long with its head towards +x.
+ *
+ * @param id - One of `BODIES`.
+ * @param stand - Bends the neck, so that a penguin can stand upright on the ice.
+ * @returns A new geometry, with its colours painted on.
+ * @example
+ * ```ts
+ * import { bodyGeometry } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * const orca = bodyGeometry("orca");
+ * console.log(orca.getAttribute("position").count > 1000);
+ * ```
+ */
 export function bodyGeometry(id: string, stand = false): THREE.BufferGeometry {
   const B = BODIES[id];
   const P: number[] = [];
@@ -237,7 +259,22 @@ export function bodyGeometry(id: string, stand = false): THREE.BufferGeometry {
   }
   return g;
 }
-/** Fewer triangles for a sculpted animal that is small on the screen: every second slice (all of them on the head, where the markings are fine) and every second point around it. */
+/**
+ * Leaves out triangles, for a body that is small on the screen: every second slice (all of them on the head, where the markings are fine)
+ * and every second point around it.
+ *
+ * @param g - What `bodyGeometry` made.
+ * @param id - The same id.
+ * @returns A geometry that shares the points and has fewer triangles.
+ * @example
+ * ```ts
+ * import { bodyGeometry, thinBody } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * const full = bodyGeometry("orca");
+ * const thin = thinBody(full, "orca");
+ * console.log(thin.index!.count < full.index!.count);
+ * ```
+ */
 export function thinBody(g: THREE.BufferGeometry, id: string): THREE.BufferGeometry {
   const old = g.index!.array;
   const fins = BODIES[id].fins.reduce((n, f) => n + (f.pair ? 2 : 1), 0);

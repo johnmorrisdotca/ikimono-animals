@@ -8,8 +8,37 @@ import type { AirKit } from "./kit.ts";
 import { FLYERS, type FlyerKind } from "./list.ts";
 
 type V3 = [number, number, number];
-/** soar: wide, slow circles. pass: across the view in a loose line, and back after a while. flit: quick turns close to the ground or water. stand: on the ground, a few steps now and then. float: on the water. perch: sits still where it is put. */
+/**
+ * What birds do.
+ *
+ * - `soar`: wide, slow circles.
+ * - `pass`: across the view in a loose line, and back after a while.
+ * - `flit`: quick turns close to the ground or water.
+ * - `stand`: on the ground, a few steps now and then.
+ * - `float`: on the water.
+ * - `perch`: sits still where it is put.
+ *
+ * @example
+ * ```ts
+ * import { Flyers, type How } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const how: How = "pass";
+ * const swans = new Flyers("swan", { n: 5, how, vee: true });
+ * console.log(swans.kind.name);
+ * ```
+ */
 export type How = "soar" | "pass" | "flit" | "stand" | "float" | "perch";
+/**
+ * What `Flyers` takes.
+ *
+ * @example
+ * ```ts
+ * import { type FlyerOptions } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const gulls: FlyerOptions = { n: 6, how: "soar", at: [0, 20, -40], range: [25, 4, 15], unitsPerCm: 0.02 };
+ * console.log(gulls.n);
+ * ```
+ */
 export interface FlyerOptions {
   /** How many. */
   n?: number;
@@ -34,7 +63,21 @@ export interface FlyerOptions {
 }
 const STEP = 1 / 60;
 
-/** Birds or insects for any three.js scene: add `group` to it and call `update` in every frame. Water striders stand at the height `water.uSurfaceY`. */
+/**
+ * Birds or insects for any three.js scene. Add `group` to it and call `update` in every frame. Water striders stand at the height
+ * `water.uSurfaceY`.
+ *
+ * @param id - One of `FLYERS`, such as `gull`.
+ * @param o - How many, where, and what they do.
+ * @example
+ * ```ts
+ * import { Flyers } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const gulls = new Flyers("gull", { n: 6, how: "soar" });
+ * gulls.update(1 / 60);
+ * console.log(gulls.kind.latin);
+ * ```
+ */
 export class Flyers {
   readonly group = new THREE.Group();
   readonly kind: FlyerKind;
@@ -97,7 +140,18 @@ export class Flyers {
     this.group.removeFromParent();
   }
 }
-/** Sets how far the night has come, 0 to 1. Butterflies stay away at night. */
+/**
+ * Sets how far the night has come. Butterflies stay away at night.
+ *
+ * @param night - 0 for day, 1 for night.
+ * @example
+ * ```ts
+ * import { setNight, water } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * setNight(1);
+ * console.log(water.uNight.value);
+ * ```
+ */
 export const setNight = (night: number) => {
   water.uNight.value = night;
 };

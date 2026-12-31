@@ -13,6 +13,17 @@ export interface Moving {
   move(time: number, look: Look): void;
   startle(time: number): void;
 }
+/**
+ * What `Pet.open` takes.
+ *
+ * @example
+ * ```ts
+ * import { type PetOptions } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const giant: PetOptions = { unitsPerCm: 3, paws: true };
+ * console.log(giant.unitsPerCm);
+ * ```
+ */
 export interface PetOptions {
   /** How long a centimetre is in your scene's units. Left out, the head is one unit wide. Make it large for a giant. */
   unitsPerCm?: number;
@@ -29,7 +40,26 @@ const MADE: Record<string, { width: number; make(rnd: () => number, paws?: boole
 };
 const STEP = 1 / 60;
 
-/** A pet that looks at things: add `group` to your scene, facing +z, and call `update` in every frame. */
+/**
+ * A pet that looks at things. Make one with `await Pet.open(id)`, add its `group` to your scene and call `update` in every frame. It faces
+ * +z.
+ *
+ * @param kind - The entry of `PETS`.
+ * @param it - The head and what moves it.
+ * @param o - The options given to `Pet.open`.
+ * @example
+ * ```ts no-run
+ * import { Pet } from "@johnmorrisdotca/ikimono-animals/three";
+ * import * as THREE from "three";
+ *
+ * const scene = new THREE.Scene();
+ * const cat = await Pet.open("cat", { unitsPerCm: 1 });
+ * scene.add(cat.group);
+ *
+ * // in every frame; the second value is the place it watches
+ * cat.update(1 / 60, new THREE.Vector3(5, 0, 20));
+ * ```
+ */
 export class Pet {
   readonly group = new THREE.Group();
   readonly kind: PetKind;

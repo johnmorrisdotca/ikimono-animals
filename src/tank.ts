@@ -8,6 +8,17 @@ import { SPECIES } from "./engine/species.ts";
 import { Field } from "./engine/steer.ts";
 import { water } from "./engine/water.ts";
 
+/**
+ * What `Tank.open` takes.
+ *
+ * @example
+ * ```ts
+ * import { type TankOptions } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const reef: TankOptions = { animals: { clownfish: 6, bluetang: 3 }, size: [12, 6, 8], seed: "reef" };
+ * console.log(Object.keys(reef.animals));
+ * ```
+ */
 export interface TankOptions {
   /** Which animals and how many, such as `{ clownfish: 6, manta: 1 }`. */
   animals: Record<string, number>;
@@ -27,7 +38,25 @@ export interface TankOptions {
 const STEP = 1 / 60;
 const DOWN = new THREE.Vector3(0, 1, 0);
 
-/** Living animals for any three.js scene: add `group` to it and call `update` in every frame. */
+/**
+ * Living animals for any three.js scene. Make one with `await Tank.open(options)`, add its `group` to your scene and call `update` in
+ * every frame.
+ *
+ * @param o - The options given to `Tank.open`.
+ * @param known - The ids of the animals in it.
+ * @example
+ * ```ts no-run
+ * import { Tank } from "@johnmorrisdotca/ikimono-animals/three";
+ * import * as THREE from "three";
+ *
+ * const scene = new THREE.Scene();
+ * const tank = await Tank.open({ animals: { clownfish: 6, manta: 1 } });
+ * scene.add(tank.group);
+ *
+ * // in every frame, with the seconds since the last one
+ * tank.update(1 / 60);
+ * ```
+ */
 export class Tank {
   readonly group = new THREE.Group();
   readonly world: World;

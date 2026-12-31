@@ -108,7 +108,7 @@ registerSpecies({
   name: "Giant otter",
   latin: "Pteronura brasiliensis",
   shape: "body",
-  group: "Seals and otters",
+  group: "Seals, otters and manatees",
   cm: 165,
   water: "fresh",
   temp: [20, 32],

@@ -1,4 +1,14 @@
-/** Animals of the air. `cm` is the size they are drawn at: beak to tail for a bird, wing tip to wing tip for a butterfly. */
+/**
+ * An animal of the air. `cm` is the size it is drawn at: beak to tail for a bird, wing tip to wing tip for a butterfly.
+ *
+ * @example
+ * ```ts
+ * import { FLYERS, type FlyerKind } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const gull: FlyerKind = FLYERS[0];
+ * console.log(gull.name, gull.cm);
+ * ```
+ */
 export interface FlyerKind {
   id: string;
   name: string;
@@ -6,6 +16,16 @@ export interface FlyerKind {
   group: "Birds" | "Insects";
   cm: number;
 }
+/**
+ * The birds and insects that `Flyers` can make.
+ *
+ * @example
+ * ```ts
+ * import { FLYERS } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * console.log(FLYERS.filter((one) => one.group === "Insects").map((one) => one.id));
+ * ```
+ */
 export const FLYERS: readonly FlyerKind[] = [
   { id: "gull", name: "Herring gull", latin: "Larus argentatus", group: "Birds", cm: 60 },
   { id: "tern", name: "Common tern", latin: "Sterna hirundo", group: "Birds", cm: 36 },

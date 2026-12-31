@@ -1,10 +1,41 @@
 import type * as THREE from "three";
 import type { Fish, Mood, Shoal, World } from "./shoal.ts";
 
-/** Everything the app knows about an animal: how it looks, how it moves and what it needs to live. */
+/**
+ * The water an animal lives in.
+ *
+ * @example
+ * ```ts
+ * import { type WaterType } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * const water: WaterType = "brackish";
+ * console.log(water);
+ * ```
+ */
 export type WaterType = "salt" | "fresh" | "brackish";
-/** side: cut from a side photograph; plan: from above; body: sculpted in bodies.ts */
+/**
+ * Where a shape comes from: `side` is cut from a photograph taken from the side, `plan` from one taken from above, and `body` is sculpted.
+ *
+ * @example
+ * ```ts
+ * import { type Shape, SPECIES_LIST } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * const shape: Shape = "plan";
+ * console.log(SPECIES_LIST.find((one) => one.shape === shape)?.name);
+ * ```
+ */
 export type Shape = "side" | "plan" | "body";
+/**
+ * Everything an animal needs to swim: how it looks, how it moves and what it needs to live.
+ *
+ * @example
+ * ```ts
+ * import { SPECIES, type Species } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * const shark: Species = SPECIES.greatwhite;
+ * console.log(shark.cm, shark.temper);
+ * ```
+ */
 export interface Species {
   id: string;
   name: string;
@@ -47,11 +78,37 @@ export interface Species {
   /** Sits above the water, so the kind of water does not matter to it. */
   dry?: boolean;
 }
+/**
+ * A shape of your own: about one unit long, its head towards +x and its back towards +y.
+ *
+ * @example
+ * ```ts
+ * import { type Model } from "@johnmorrisdotca/ikimono-animals/engine";
+ * import { ConeGeometry, MeshStandardMaterial } from "three";
+ *
+ * const cone: Model = { geometry: new ConeGeometry(0.2, 1).rotateZ(-Math.PI / 2), material: new MeshStandardMaterial() };
+ * console.log(cone.geometry.type);
+ * ```
+ */
 export interface Model {
   geometry: THREE.BufferGeometry;
   material: THREE.Material;
   depth?: THREE.Material;
 }
+/**
+ * What an animal's own `move` is told: the time, its water and the animals around it.
+ *
+ * @example
+ * ```ts
+ * import { type Fish, type MoveContext } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * // A way to move: straight up and down.
+ * export function bob(one: Fish, { time }: MoveContext): boolean {
+ *   one.p.y = 2 + Math.sin(time + one.phase);
+ *   return true;
+ * }
+ * ```
+ */
 export interface MoveContext {
   dt: number;
   time: number;
@@ -75,6 +132,16 @@ const S = (
   x: Partial<Species> = {},
 ): Species => ({ id, name, latin, group, cm, water, temp, diet, temper, speed, zone, shape: "side", ...x });
 
+/**
+ * Every animal that swims, in the order they were added.
+ *
+ * @example
+ * ```ts
+ * import { SPECIES_LIST } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * console.log(SPECIES_LIST[0].name);
+ * ```
+ */
 export const SPECIES_LIST: Species[] = [
   S("clownfish", "Clownfish", "Amphiprion percula", "Reef fish", 9, "salt", [24, 28], "both", "calm", 0.7, [0.08, 0.4], { wave: 0.75 }),
   S("bluetang", "Blue tang", "Paracanthurus hepatus", "Reef fish", 24, "salt", [24, 28], "plankton", "calm", 0.8, [0.25, 0.8], {
@@ -358,8 +425,29 @@ export const SPECIES_LIST: Species[] = [
     { shape: "body" },
   ),
 ];
+/**
+ * Every animal that swims or lives in the water, by its id.
+ *
+ * @example
+ * ```ts
+ * import { SPECIES } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * console.log(SPECIES.clownfish.name, SPECIES.clownfish.temp);
+ * ```
+ */
 export const SPECIES: Record<string, Species> = Object.fromEntries(SPECIES_LIST.map((s) => [s.id, s]));
-/** Add an animal from outside the package. */
+/**
+ * Adds an animal of your own. `Tank.open` then knows its id.
+ *
+ * @param s - The animal. Give it a `model()` for a shape of your own.
+ * @example
+ * ```ts
+ * import { registerSpecies, SPECIES } from "@johnmorrisdotca/ikimono-animals/three";
+ *
+ * registerSpecies({ ...SPECIES.manta, id: "tinymanta", name: "Tiny manta", cm: 40 });
+ * console.log(SPECIES.tinymanta.cm);
+ * ```
+ */
 export function registerSpecies(s: Species) {
   SPECIES[s.id] = s;
   if (!SPECIES_LIST.includes(s)) SPECIES_LIST.push(s);

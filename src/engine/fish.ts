@@ -3,6 +3,25 @@ import * as THREE from "three";
 import type { Species } from "./species.ts";
 import type { Field } from "./steer.ts";
 
+/**
+ * The water that animals live in: its bounds, what stands in it, the food and the ground.
+ *
+ * @example
+ * ```ts
+ * import { type World } from "@johnmorrisdotca/ikimono-animals/engine";
+ * import { Vector3 } from "three";
+ *
+ * const world: World = {
+ *   min: new Vector3(-6, 0, -4),
+ *   max: new Vector3(6, 6, 4),
+ *   solids: [],
+ *   food: [],
+ *   unitsPerCm: 0.05,
+ *   floor: () => 0,
+ * };
+ * console.log(world.max.y);
+ * ```
+ */
 export interface World {
   /** Swimming space. */
   min: THREE.Vector3;
@@ -26,6 +45,18 @@ export interface World {
   /** The top of the rock or sand at a point, with its normal. `lean` tilts the search towards the glass, to find rock faces. */
   land?: (x: number, z: number, lean?: number) => { p: THREE.Vector3; n: THREE.Vector3; rock: boolean };
 }
+/**
+ * A bite of food in the water.
+ *
+ * @example
+ * ```ts
+ * import { type Food } from "@johnmorrisdotca/ikimono-animals/engine";
+ * import { Vector3 } from "three";
+ *
+ * const flake: Food = { p: new Vector3(0, 5, 0), eaten: false, age: 0 };
+ * console.log(flake.eaten);
+ * ```
+ */
 export interface Food {
   p: THREE.Vector3;
   eaten: boolean;
@@ -33,6 +64,19 @@ export interface Food {
 }
 /** The most of a tank's width that an animal covers in a second when nothing hurries it. */
 export const CALM = 0.07;
+/**
+ * One animal: where it is, where it is going and what it is about to do. The name is short for any animal that swims.
+ *
+ * @example
+ * ```ts
+ * import { type Fish } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * // Lets an animal hang where it is, as at a cleaning station.
+ * export const rest = (one: Fish): void => {
+ *   one.still = 1;
+ * };
+ * ```
+ */
 export interface Fish {
   /** seconds since it died; it rolls over and drifts away */
   dying?: number;
@@ -69,7 +113,17 @@ export interface Fish {
   /** 0 to 1: hangs still in the water, as at a cleaning station. Fades by itself, so set it every step */
   still?: number;
 }
-/** How an animal answers a poke. */
+/**
+ * How an animal answers a poke.
+ *
+ * @example
+ * ```ts
+ * import { type Mood } from "@johnmorrisdotca/ikimono-animals/engine";
+ *
+ * const mood: Mood = "puff";
+ * console.log(mood);
+ * ```
+ */
 export type Mood = "" | "dart" | "tuck" | "roll" | "look" | "shiver" | "charge" | "flare" | "puff";
 export const MOOD_TIME: Record<Mood, number> = {
   "": 0,
