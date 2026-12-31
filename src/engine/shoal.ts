@@ -161,7 +161,7 @@ export interface World {
 export interface Food { p: THREE.Vector3; eaten: boolean; age: number }
 /** The most of a tank's width that an animal covers in a second when nothing hurries it. */
 const CALM = .07;
-export interface Fish { /** seconds since it died; it rolls over and drifts away */ dying?: number; /** free for a species' own move function */ data: Record<string, number>; /** the whole turn, if yaw and pitch are not enough, such as a crab on a sloping rock */ q?: THREE.Quaternion; p: THREE.Vector3; v: THREE.Vector3; target: THREE.Vector3; yaw: number; pitch: number; bend: number; phase: number; len: number; next: number; burst: number; cruise: number; hungry: number; scare: number; /** counts down after a poke */ react: number; mood: Mood; /** seconds until the next leap, or until a rest ends */ air: number; flying: boolean; float: number; roll?: number; /** 0 to 1: hangs still in the water, as at a cleaning station. Fades by itself, so set it every step */ still?: number }
+export interface Fish { /** seconds since it died; it rolls over and drifts away */ dying?: number; /** free for a species' own move function */ data: Record<string, number>; /** the whole turn, if yaw and pitch are not enough, such as a crab on a sloping rock */ q?: THREE.Quaternion; p: THREE.Vector3; v: THREE.Vector3; target: THREE.Vector3; yaw: number; pitch: number; bend: number; /** how fast it turns, and how far it leans into the turn */ turn?: number; lean?: number; phase: number; len: number; next: number; burst: number; cruise: number; hungry: number; scare: number; /** counts down after a poke */ react: number; mood: Mood; /** seconds until the next leap, or until a rest ends */ air: number; flying: boolean; float: number; roll?: number; /** 0 to 1: hangs still in the water, as at a cleaning station. Fades by itself, so set it every step */ still?: number }
 /** How an animal answers a poke. */
 export type Mood = '' | 'dart' | 'tuck' | 'roll' | 'look' | 'shiver' | 'charge' | 'flare' | 'puff';
 const MOOD_TIME: Record<Mood, number> = { '': 0, dart: 1.4, tuck: 3.2, roll: 2.2, look: 4.5, shiver: 2.4, charge: 2.6, flare: 3, puff: 7 };
@@ -266,7 +266,8 @@ export class Shoal {
       const e = f.len * .5 + .2; const [lo, hi] = lane(w, f.len); const push = (v: number, a: number, b: number) => v < a + e ? (a + e - v) / e : v > b - e ? (b - e - v) / e : 0;
       acc.x += push(f.p.x, lo, hi) * sp * 1.6; acc.z += push(f.p.z, w.min.z, w.max.z) * sp * 1.6; acc.y += push(f.p.y, Math.max(w.min.y, w.floor(f.p.x, f.p.z)), s.leap && f.air < 0 || f.float ? 1e3 : w.max.y) * sp * 1.6;
       // Turn like a body in water: limited rate, slight banking, bend into the turn.
-      const want = Math.atan2(-acc.z, acc.x), dy = wrap(want - f.yaw), big = Math.min(1, 1.1 / f.len), rate = THREE.MathUtils.clamp(dy * 1.7, -1, 1) * (.35 + 1.9 * big) * (f.scare > 0 ? 2.5 : 1 - calm);
+      const want = Math.atan2(-acc.z, acc.x), dy = wrap(want - f.yaw), big = Math.min(1, 1.1 / f.len), side = Math.abs(dy) > 2.6 && Math.abs(f.turn ?? 0) > .05 ? Math.sign(f.turn!) * Math.abs(dy) : dy, // a turn right round keeps to the side it began on
+        rate = f.turn = (f.turn ?? 0) + (THREE.MathUtils.clamp(side * 1.7, -1, 1) * (.35 + 1.9 * big) * (f.scare > 0 ? 2.5 : 1 - calm) - (f.turn ?? 0)) * Math.min(1, dt * (f.scare > 0 ? 14 : 7)); // nothing with a body starts or stops turning at once
       f.yaw = wrap(f.yaw + rate * dt); f.bend += ((THREE.MathUtils.clamp(rate, -1.6, 1.6) * -.34) - f.bend) * Math.min(1, dt * 4);
       const hz = Math.hypot(acc.x, acc.z), wp = THREE.MathUtils.clamp(Math.atan2(acc.y, hz + sp * .35), -.5, .5); f.pitch += (wp - f.pitch) * Math.min(1, dt * 1.6);
       const have = f.v.length(), slow = 1 - .35 * Math.min(1, Math.abs(dy)); const nv = have + (Math.min(acc.length(), sp * 1.1) * slow - have) * Math.min(1, dt * 1.8);
@@ -276,7 +277,7 @@ export class Shoal {
       const beat = (f.v.length() / f.len) * 5.2 + 1.6 * Math.min(1.6, 1 / Math.sqrt(f.len)); f.phase += beat * dt;
       if (s.group === 'Penguins' && f.v.length() > f.cruise * .8 && r() < dt * 14) this.onTrail?.(tmp.copy(f.p).addScaledVector(f.v, -f.len * .3 / f.v.length()), f.len);
       if (s.floats) f.roll = (f.roll ?? 0) + ((f.float && f.p.y > water.uSurfaceY.value - f.len * .5 ? Math.PI : 0) - (f.roll ?? 0)) * Math.min(1, dt * 1.4);
-      this.place(i, f, rate, 0);
+      f.lean = (f.lean ?? 0) + (rate - (f.lean ?? 0)) * Math.min(1, dt * 4); this.place(i, f, f.lean, 0);
     }
     if (this.mesh) { this.mesh.instanceMatrix.needsUpdate = true; this.swim.needsUpdate = true; if (this.flex) this.flex.needsUpdate = true; }
   }
