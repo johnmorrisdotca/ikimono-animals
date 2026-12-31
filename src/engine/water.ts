@@ -22,6 +22,7 @@ export const water = {
   uCurrent: { value: 1 },
   uGlow: { value: 0 },                       // coral fluorescence, for night and blue light
   uRain: { value: 0 },                       // rain on the open water, 0 to 1
+  uFine: { value: 0 },                       // a finer look: skin that hardly shines under water
   uPane: { value: 0 },                       // rain on the windows of a room, 0 to 1
 };
 
@@ -29,7 +30,7 @@ export const water = {
 export const AIR_GLSL = /* glsl */`uniform vec4 uAir[6]; vec2 airSway(vec2 p){ vec2 s = vec2(0.); for (int i = 0; i < 6; i++) { vec2 d = p-uAir[i].xy; float k = uAir[i].w*exp(-dot(d,d)/(uAir[i].z*uAir[i].z)); if (k > .01) s += k*(d/uAir[i].z*.6 + .4*vec2(sin(uTime*3.1+p.x*2.+p.y), cos(uTime*2.6+p.y*2.))); } return s; }`;
 
 export const WATER_GLSL = /* glsl */`
-uniform float uTime, uDensity, uSurfaceY, uGlassZ, uCausticStrength, uCausticScale, uCurrent, uGlow, uRain;
+uniform float uTime, uDensity, uSurfaceY, uGlassZ, uCausticStrength, uCausticScale, uCurrent, uGlow, uRain, uFine;
 uniform vec3 uShallow, uDeep, uSunDir, uSunCol, uAbsorb;
 uniform sampler2D uCaustics;
 vec3 waterColor(vec3 d){
@@ -89,11 +90,16 @@ export function patch<T extends THREE.Material>(mat: T, o: PatchOptions): T {
     if (lit) {
       s.fragmentShader = s.fragmentShader
         .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
-          { float cz = causticAt(vWP, 0.0); reflectedLight.directDiffuse *= cz; reflectedLight.directSpecular *= cz; }`)
+          { float cz = causticAt(vWP, 0.0); reflectedLight.directDiffuse *= cz; reflectedLight.directSpecular *= cz;
+            if(uFine > .5 && vWP.y < uSurfaceY && vWP.z < uGlassZ){ float gz = smoothstep(.02, .40, dot(normal, normalize(vViewPosition))); reflectedLight.directSpecular *= .55*gz; reflectedLight.indirectSpecular *= .5*(.25 + .75*gz);
+            #ifdef USE_CLEARCOAT
+              clearcoatSpecularDirect *= .5*gz; clearcoatSpecularIndirect *= .4*gz;
+            #endif
+            } }`)
         .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n gl_FragColor.rgb = applyWater(gl_FragColor.rgb, vWP, cameraPosition);`)
         .replace('#include <fog_fragment>', '');
     }
   };
-  mat.customProgramCacheKey = () => o.key;
+  mat.customProgramCacheKey = () => o.key; if (/uTime|uCurrent/.test(o.vertex ?? '')) mat.userData.soft = true; // it sways, so animals may brush through it
   return mat;
 }

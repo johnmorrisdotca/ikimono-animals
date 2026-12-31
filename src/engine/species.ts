@@ -14,10 +14,11 @@ export interface Species {
   /** Preferred height in the water, 0 floor to 1 surface. */ zone: [number, number];
   school?: number; /** Swaying of the body: 0 stiff, 1 eel-like. */ wave?: number; pec?: string; group: string;
   /** Breathes air and leaps clear of the water now and then. */ leap?: number; /** Rests on its back at the surface. */ floats?: boolean;
+  /** When it is up and about: `day` animals settle low at night, `night` animals lie low by day. Left out, it goes on as always. See awake.ts. */ awake?: 'day' | 'night' | 'any';
   /** Your own shape: about 1 unit long, head towards +x, up +y. Without it the shape comes from the photograph or from bodies.ts. */ model?(): Promise<Model>;
   /** Your own way of moving. Set f.p, f.yaw, f.pitch and f.phase, then return true. Return false to swim as usual this time. */ move?(f: Fish, c: MoveContext): boolean;
   /** Called once for each new animal, for example to put a crab on a rock. */ spawn?(f: Fish, c: MoveContext): void;
-  /** How it answers a poke. */ mood?: Mood; /** Colour of the underside, for animals seen from above. */ belly?: string; /** Most animals a person may add. */ most?: number;
+  /** How it answers a poke. */ mood?: Mood; /** Colour of the underside, for animals seen from above. */ belly?: string; /** Most animals a person may add. */ most?: number; /** Sits above the water, so the kind of water does not matter to it. */ dry?: boolean;
 }
 export interface Model { geometry: THREE.BufferGeometry; material: THREE.Material; depth?: THREE.Material }
 export interface MoveContext { dt: number; time: number; world: World; rnd: () => number; shoal: Shoal; shoals: Shoal[] }

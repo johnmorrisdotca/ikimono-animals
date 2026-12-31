@@ -5,6 +5,7 @@ import { again, enter } from './animals/rock-life/place.ts';
 import type { Kit } from './engine/habitat.ts';
 import { makeShoal, type Shoal, type World } from './engine/shoal.ts';
 import { SPECIES } from './engine/species.ts';
+import { Field } from './engine/steer.ts';
 import { water } from './engine/water.ts';
 
 export interface TankOptions {
@@ -12,6 +13,7 @@ export interface TankOptions {
   /** Width, height and depth of the swimming space, in your scene's units. It stands on y = 0, centred on x and z. */ size?: [number, number, number];
   /** How long a centimetre is in your scene's units. Left out, the largest animal gets about a quarter of the width. */ unitsPerCm?: number;
   /** The same seed gives the same swimming. */ seed?: string;
+  /** Rocks, wrecks and other solid things. Animals swim around them, and those of the rocks sit on them. Place it as it stands beside `group`. */ around?: THREE.Object3D;
   /** Height of the ground at a place. Left out, it is flat. */ floor?(x: number, z: number): number;
   /** Where the water ends, for animals that breathe air or leap. Left out, just above the swimming space. */ surface?: number;
 }
@@ -32,9 +34,15 @@ export class Tank {
     const t = new Tank(o, asked.map(([id]) => id)), { world } = t;
     t.shoals.push(...await Promise.all(asked.map(([id, n]) => makeShoal(id, n, world, seedFrom((o.seed ?? 'ikimono') + id)).load()))); t.group.add(...t.shoals.map(s => s.mesh));
     // animals of the rocks and the sand look for a seat once everything is in place
-    const kit: Kit = { group: t.group, rocks: [], world }, mid = world.max.y * .5; enter(kit, { kind: 'ocean', look: { over: true, surfaceY: water.uSurfaceY.value }, box: { z: [world.min.z, world.max.z] }, camera: { at: [0, mid, world.max.x * 2], look: [0, mid, 0], fov: 50 } }, 1e4);
-    for (const s of t.shoals) for (const f of s.fish) again(f);
+    const rocks = o.around ? t.map(o.around, o.floor) : [], kit: Kit = { group: t.group, rocks, world }, mid = world.max.y * .5; enter(kit, { kind: 'ocean', look: { over: true, surfaceY: water.uSurfaceY.value }, box: { z: [world.min.z, world.max.z] }, camera: { at: [0, mid, world.max.x * 2], look: [0, mid, 0], fov: 50 } }, 1e4);
+    for (const s of t.shoals) { s.unstick(); for (const f of s.fish) again(f); }
     for (let i = 0; i < 240; i++) t.step(); return t;
+  }
+  /** Measures how far every place is from something solid. */
+  private map(around: THREE.Object3D, floor?: (x: number, z: number) => number) {
+    const { min, max } = this.world, edge = max.clone().sub(min).multiplyScalar(.03), f = new Field(min.clone().sub(edge), max.clone().add(edge), floor), rocks: THREE.Mesh[] = [], m = new THREE.Matrix4(); around.updateMatrixWorld(true);
+    around.traverse(x => { const r = x as THREE.InstancedMesh; if (!r.isMesh) return; rocks.push(r); const places: THREE.Matrix4[] = []; if (r.isInstancedMesh) for (let i = 0; i < r.count; i++) { r.getMatrixAt(i, m); places.push(new THREE.Matrix4().multiplyMatrices(r.matrixWorld, m)); } else places.push(r.matrixWorld); for (const _ of f.add(r.geometry, places)); });
+    for (const _ of f.finish()); this.world.field = f; return rocks;
   }
   private step() { this.time += STEP; water.uTime.value = this.time; for (const s of this.shoals) s.update(STEP, this.shoals); this.world.food = this.world.food.filter(f => !f.eaten); }
   /** Moves everything on by this many seconds. */

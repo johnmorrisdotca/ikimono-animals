@@ -1,10 +1,12 @@
 import { mulberry32 } from '@johnmorrisdotca/tane';
 import * as THREE from 'three';
 import { json, texture } from './assets.ts';
+import { awakeOf, settles } from './awake.ts';
 import { BODIES, bodyGeometry, thinBody } from './bodies.ts';
 import { lane } from './lane.ts';
 import { NOISE } from './noise.ts';
 import { type MoveContext, SPECIES, type Species } from './species.ts';
+import { ease, type Field, fits, free, steer } from './steer.ts';
 import { patch, water } from './water.ts';
 
 interface SideData { ar: number; top: number[]; bot: number[]; w: number[] }
@@ -151,17 +153,18 @@ function materials(s: Species, map: THREE.Texture, belly: string | null) {
 
 export interface World {
   /** Swimming space. */ min: THREE.Vector3; max: THREE.Vector3;
-  /** Rounded obstacles to steer around. */ solids: THREE.Sphere[];
+  /** Rounded obstacles to steer around. */ solids: THREE.Sphere[]; /** How far every place is from solid things, once the scene is mapped. */ field?: Field;
   /** World units per centimetre of animal. */ unitsPerCm: number;
   /** Rock meshes, for animals that live on them. */ rocks?: THREE.Mesh[];
   food: Food[]; floor: (x: number, z: number) => number;
+  /** How far the night has come, 0 to 1. Left out where a scene has its own time of day. */ rest?: number;
   /** Set by the framing: how much of a widescreen view this screen shows, half its width, and the whole space before narrowing. */ narrow?: number; half?: number; full?: [number, number];
   /** The top of the rock or sand at a point, with its normal. `lean` tilts the search towards the glass, to find rock faces. */ land?: (x: number, z: number, lean?: number) => { p: THREE.Vector3; n: THREE.Vector3; rock: boolean };
 }
 export interface Food { p: THREE.Vector3; eaten: boolean; age: number }
 /** The most of a tank's width that an animal covers in a second when nothing hurries it. */
 const CALM = .07;
-export interface Fish { /** seconds since it died; it rolls over and drifts away */ dying?: number; /** free for a species' own move function */ data: Record<string, number>; /** the whole turn, if yaw and pitch are not enough, such as a crab on a sloping rock */ q?: THREE.Quaternion; p: THREE.Vector3; v: THREE.Vector3; target: THREE.Vector3; yaw: number; pitch: number; bend: number; /** how fast it turns, and how far it leans into the turn */ turn?: number; lean?: number; phase: number; len: number; next: number; burst: number; cruise: number; hungry: number; scare: number; /** counts down after a poke */ react: number; mood: Mood; /** seconds until the next leap, or until a rest ends */ air: number; flying: boolean; float: number; roll?: number; /** 0 to 1: hangs still in the water, as at a cleaning station. Fades by itself, so set it every step */ still?: number }
+export interface Fish { /** seconds since it died; it rolls over and drifts away */ dying?: number; /** free for a species' own move function */ data: Record<string, number>; /** the whole turn, if yaw and pitch are not enough, such as a crab on a sloping rock */ q?: THREE.Quaternion; p: THREE.Vector3; v: THREE.Vector3; target: THREE.Vector3; yaw: number; pitch: number; bend: number; /** how fast it turns, and how far it leans into the turn */ turn?: number; lean?: number; phase: number; len: number; next: number; /** makes some sleep deeper than others */ phase0?: number; burst: number; cruise: number; hungry: number; scare: number; /** counts down after a poke */ react: number; mood: Mood; /** seconds until the next leap, or until a rest ends */ air: number; flying: boolean; float: number; roll?: number; /** 0 to 1: hangs still in the water, as at a cleaning station. Fades by itself, so set it every step */ still?: number }
 /** How an animal answers a poke. */
 export type Mood = '' | 'dart' | 'tuck' | 'roll' | 'look' | 'shiver' | 'charge' | 'flare' | 'puff';
 const MOOD_TIME: Record<Mood, number> = { '': 0, dart: 1.4, tuck: 3.2, roll: 2.2, look: 4.5, shiver: 2.4, charge: 2.6, flare: 3, puff: 7 };
@@ -176,17 +179,24 @@ export class Shoal {
   protected r: () => number; readonly s: Species; protected world: World; private leader = new THREE.Vector3(); private leaderT = 0; private beat = 0; readonly cap: number;
   /** Sculpted animals only: how their spine is bent. */ private flex?: THREE.InstancedBufferAttribute; private supple = { wave: 1, turn: 0, neck: 0, until: .2 }; private step = 0;
   constructor(id: string, count: number, world: World, seed: number, cap = Math.max(count, 24)) {
-    this.s = SPECIES[id]; this.world = world; this.cap = cap; this.r = mulberry32(seed); this.newLeader(); this.set(count);
+    this.s = SPECIES[id]; this.wakes = awakeOf(this.s); this.low = settles(this.s); this.world = world; this.cap = cap; this.r = mulberry32(seed); this.newLeader(); this.set(count);
   }
+  /** 0 wide awake to 1 at rest: day animals settle low at night, and night hunters lie low by day. */
+  get sleepy() { const n = this.world.rest, a = this.wakes; return n === undefined || a === 'any' ? 0 : a === 'day' ? n : (1 - n) * .7; }
+  private wakes: 'day' | 'night' | 'any' = 'any'; private low = true;
   private newLeader() { this.spot(this.leader, 6); this.leaderT = 8 + this.r() * 12; }
   protected spot(o: THREE.Vector3, len: number) {
     const w = this.world, r = this.r, h = w.max.y - w.min.y, z = this.s.zone, L = lane(w, len);
     for (let i = 0; i < 12; i++) {
       o.set(L[0] + (L[1] - L[0]) * r(), 0, w.min.z + (w.max.z - w.min.z) * r());
-      const f = w.floor(o.x, o.z); o.y = Math.max(f + len * .3, w.min.y + h * (z[0] + (z[1] - z[0]) * r()));
-      if (!w.solids.some(s => s.center.distanceTo(o) < s.radius + len * .35)) break;
+      const f = w.floor(o.x, o.z); o.y = Math.max(f + len * .3, w.min.y + h * (z[0] + (z[1] - z[0]) * r() * (1 - (this.low ? .65 * this.sleepy : 0))));
+      if (w.field ? fits(w.field, o, len) && !this.near(o, len * .35) : !this.near(o, len * .35)) break;
     } return o;
   }
+  /** Whether a rounded obstacle that is not on the map is this close. */
+  private near(p: THREE.Vector3, gap: number) { const w = this.world; for (const s of w.solids) if (!w.field?.known.has(s) && s.center.distanceTo(p) < s.radius + gap) return true; return false; }
+  /** Moves animals that woke up inside something, once the scene is mapped. */
+  unstick() { const w = this.world.field; if (w && !this.s.move) for (const f of this.fish) if (!fits(w, f.p, f.len)) { this.spot(f.p, f.len); f.next = 0; } }
   /** Brings animals back into view after the screen has turned or folded. */
   gather() { for (const f of this.fish) { const [a, b] = lane(this.world, f.len), e = f.len * .5; if (f.p.x < a - e || f.p.x > b + e) { f.p.x = Math.min(b + e, Math.max(a - e, f.p.x)); f.next = 0; } } }
   set(n: number) {
@@ -218,10 +228,10 @@ export class Shoal {
     this.update(0, []); return this;
   }
   /** Whether the water ahead is open, so nothing breaches through ice or rock. */
-  private clear(solids: THREE.Sphere[], f: Fish, Y: number) { for (let k = 0; k <= 4; k++) { const x = f.p.x + Math.cos(f.yaw) * f.len * k * 1.1, z = f.p.z - Math.sin(f.yaw) * f.len * k * .5; for (const o of solids) if (o.center.y + o.radius > Y - f.len * .5 && Math.hypot(o.center.x - x, o.center.z - z) < o.radius * 1.1 + f.len * .6) return false; } return true; }
+  private clear(solids: THREE.Sphere[], f: Fish, Y: number) { const w = this.world.field; if (w?.any) for (let k = 0; k <= 8; k++) { const x = f.p.x + Math.cos(f.yaw) * f.len * k * .55, z = f.p.z - Math.sin(f.yaw) * f.len * k * .25; for (const y of [Math.min(f.p.y, Y - f.len * .3), Y, Y + f.len * .8]) if (w.at(x, y, z) < f.len * .42) return false; } for (let k = 0; k <= 4; k++) { const x = f.p.x + Math.cos(f.yaw) * f.len * k * 1.1, z = f.p.z - Math.sin(f.yaw) * f.len * k * .5; for (const o of solids) if (o.center.y + o.radius > Y - f.len * .5 && Math.hypot(o.center.x - x, o.center.z - z) < o.radius * 1.1 + f.len * .6) return false; } return true; }
   protected context(dt: number, shoals: Shoal[]): MoveContext { return { dt, time: water.uTime.value, world: this.world, rnd: this.r, shoal: this, shoals }; }
   update(dt: number, others: Shoal[]) {
-    const w = this.world, s = this.s, sch = s.school ?? 0, r = this.r, cur = water.uCurrent.value; this.step = dt;
+    const w = this.world, s = this.s, sch = s.school ?? 0, r = this.r, cur = water.uCurrent.value, doze = this.sleepy; this.step = dt;
     this.leaderT -= dt; if (this.leaderT < 0) this.newLeader();
     const F = this.fish, skip = Math.max(1, Math.ceil(F.length / 160)); this.beat++; // a huge school checks a different part of itself each step
     const own = s.move && this.context(dt, others);
@@ -236,6 +246,7 @@ export class Shoal {
         // Long, mostly sideways journeys look natural through the glass.
         if (f.len > 2) f.target.z = Math.min(f.target.z, w.max.z - f.len * .7);
         if (!sch && r() < .75) f.target.z = THREE.MathUtils.clamp(f.p.z + (r() - .5) * (w.max.z - w.min.z) * .5, w.min.z, w.max.z);
+        if (w.field) free(w.field, f.target, f.len);
         f.next = 5 + r() * 14; if (s.id !== 'whaleshark' && r() < .22) f.next = 1.5 + r() * 2;
       }
       if (s.leap || s.floats) {
@@ -248,7 +259,7 @@ export class Shoal {
         }
         if (s.floats) { if (f.air < 0) { f.air = f.float ? 7 + r() * 8 : 25 + r() * 40; f.float = f.float ? 0 : 1; f.next = 0; } if (f.float) { f.target.set(f.p.x + Math.cos(f.yaw) * f.len, Y - f.len * .02, f.p.z); f.next = 1; f.burst = 2; } }
       }
-      let sp = f.cruise; if (f.float && f.p.y > water.uSurfaceY.value - f.len * .4) sp *= .12; if (f.burst < 0) f.burst = 25 + r() * 60; if (f.burst < .8 && f.len < 6) sp *= 1.7; // a short dash now and then, about once a minute
+      let sp = f.cruise; if (f.float && f.p.y > water.uSurfaceY.value - f.len * .4) sp *= .12; if (f.burst < 0) f.burst = 25 + r() * 60; if (f.burst < .8 && f.len < 6 && doze < .5) sp *= 1.7; sp *= 1 - .6 * doze * (.75 + .25 * Math.sin(f.phase0 ??= f.phase * 7)); // a short dash now and then, about once a minute
       const calm = f.scare > 0 ? 0 : f.still ?? 0; if (f.still) { f.still = Math.max(0, f.still - dt * .7); sp *= 1 - .97 * calm; }
       if (f.scare > 0) sp *= 3.2; if (f.mood === 'tuck') sp *= .25; else if (f.mood === 'flare' || f.mood === 'puff') sp *= .1; else if (f.mood === 'look') sp *= 1.7; else if (f.mood === 'charge') sp *= 2.8; else if (f.mood === 'shiver') sp *= 1.6;
       acc.copy(f.target).sub(f.p); 
@@ -262,16 +273,18 @@ export class Shoal {
       const sepR = f.len * (sch ? .75 : 1.1);
       for (let q = F.length > 160 ? (i + this.beat) % skip : 0; q < F.length; q += skip) if (q !== i) { tmp.copy(f.p).sub(F[q].p); const d = tmp.lengthSq(); if (d < sepR * sepR && d > 1e-6) acc.addScaledVector(tmp, sp * 1.1 / Math.sqrt(d) * (1 - Math.sqrt(d) / sepR)); }
       for (const O of others) if (O !== this && O.s.cm > s.cm * .6 && O.fish.length < 12) for (const g of O.fish) { tmp.copy(f.p).sub(g.p); const R = g.len * .42 + f.len * .6, d = tmp.length(); if (d < R) acc.addScaledVector(tmp, sp * 2.2 * (1 - d / R) / (d + .01)); }
-      for (const o of w.solids) { tmp.copy(f.p).sub(o.center); const R = o.radius + f.len * .45, d = tmp.length(); if (d < R) acc.addScaledVector(tmp, sp * 3 * (1 - d / R) / (d + .01) + sp * .3 / (d + .01)); }
+      for (const o of w.solids) { if (w.field?.known.has(o)) continue; tmp.copy(f.p).sub(o.center); const R = o.radius + f.len * .45, d = tmp.length(); if (d < R) acc.addScaledVector(tmp, sp * 3 * (1 - d / R) / (d + .01) + sp * .3 / (d + .01)); }
       const e = f.len * .5 + .2; const [lo, hi] = lane(w, f.len); const push = (v: number, a: number, b: number) => v < a + e ? (a + e - v) / e : v > b - e ? (b - e - v) / e : 0;
       acc.x += push(f.p.x, lo, hi) * sp * 1.6; acc.z += push(f.p.z, w.min.z, w.max.z) * sp * 1.6; acc.y += push(f.p.y, Math.max(w.min.y, w.floor(f.p.x, f.p.z)), s.leap && f.air < 0 || f.float ? 1e3 : w.max.y) * sp * 1.6;
       // Turn like a body in water: limited rate, slight banking, bend into the turn.
-      const want = Math.atan2(-acc.z, acc.x), dy = wrap(want - f.yaw), big = Math.min(1, 1.1 / f.len), side = Math.abs(dy) > 2.6 && Math.abs(f.turn ?? 0) > .05 ? Math.sign(f.turn!) * Math.abs(dy) : dy, // a turn right round keeps to the side it began on
+      const big = Math.min(1, 1.1 / f.len); if (w.field) sp *= steer(w.field, f, acc, sp, .35 + 1.9 * big, (i + this.beat) % 8 === 0, Math.max(w.min.y, w.floor(f.p.x, f.p.z)), w.max.y);
+      const want = Math.atan2(-acc.z, acc.x), dy = wrap(want - f.yaw), side = Math.abs(dy) > 2.6 && Math.abs(f.turn ?? 0) > .05 ? Math.sign(f.turn!) * Math.abs(dy) : dy, // a turn right round keeps to the side it began on
         rate = f.turn = (f.turn ?? 0) + (THREE.MathUtils.clamp(side * 1.7, -1, 1) * (.35 + 1.9 * big) * (f.scare > 0 ? 2.5 : 1 - calm) - (f.turn ?? 0)) * Math.min(1, dt * (f.scare > 0 ? 14 : 7)); // nothing with a body starts or stops turning at once
       f.yaw = wrap(f.yaw + rate * dt); f.bend += ((THREE.MathUtils.clamp(rate, -1.6, 1.6) * -.34) - f.bend) * Math.min(1, dt * 4);
       const hz = Math.hypot(acc.x, acc.z), wp = THREE.MathUtils.clamp(Math.atan2(acc.y, hz + sp * .35), -.5, .5); f.pitch += (wp - f.pitch) * Math.min(1, dt * 1.6);
       const have = f.v.length(), slow = 1 - .35 * Math.min(1, Math.abs(dy)); const nv = have + (Math.min(acc.length(), sp * 1.1) * slow - have) * Math.min(1, dt * 1.8);
       f.v.set(Math.cos(f.yaw) * Math.cos(f.pitch), Math.sin(f.pitch), -Math.sin(f.yaw) * Math.cos(f.pitch)).multiplyScalar(Math.max(nv, f.cruise * .35 * (1 - .97 * calm)));
+      if (w.field) ease(w.field, f, sp, dt);
       f.p.addScaledVector(f.v, dt); f.p.x += Math.sin(water.uTime.value * .35 + f.phase) * dt * .03 * cur;
       f.p.y = THREE.MathUtils.clamp(f.p.y, w.floor(f.p.x, f.p.z) + f.len * .12, s.leap || s.floats ? water.uSurfaceY.value + f.len * .02 : Math.min(w.max.y, water.uSurfaceY.value - f.len * (.1 + .5 * Math.abs(Math.sin(f.pitch))))); 
       const beat = (f.v.length() / f.len) * 5.2 + 1.6 * Math.min(1.6, 1 / Math.sqrt(f.len)); f.phase += beat * dt;
