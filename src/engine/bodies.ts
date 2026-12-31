@@ -1,92 +1,266 @@
-import * as THREE from 'three';
+import * as THREE from "three";
+import { OTHERS } from "./bodies-others.ts";
+import { WHALES } from "./bodies-whales.ts";
+import { type Body, hex, type Look, mix, type RGB, ss } from "./body-parts.ts";
+export { type Body, hex, fluke } from "./body-parts.ts";
 
-/**
- * Whales, seals, penguins and otters. These are sculpted here rather than cut from photographs:
- * a smooth skin through measured cross-sections, foil-shaped fins, and markings painted per point.
- * Length is 1, nose at +x, up is +y.
- */
-type RGB = [number, number, number]; type Section = [s: number, top: number, bottom: number, half: number];
-interface Fin { part: number; /** leading edge from root to tip, for the left side */ edge: [number, number, number][]; chord: number[]; thick: number; pair?: boolean; /** chord direction */ dir?: [number, number, number] }
-interface Look { p: THREE.Vector3; s: number; /** -1 belly .. 1 back */ v: number; part: number; t: number; under: number }
-export interface Body { sections: Section[]; fins: Fin[]; eye: [number, number, number, number]; paint(l: Look): RGB; mode: 0 | 1 | 2; rough: number; mottle: number; beak?: { len: number; r: number; color: string; drop?: number };
-  /** How supple it is: strength of the swimming wave, how far the body curls into a turn, how far the neck turns, and where along the body the neck ends. */ flex?: { wave?: number; turn?: number; neck?: number; until?: number } }
-export const hex = (h: string): RGB => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
-const mix = (a: RGB, b: RGB, k: number): RGB => { k = Math.max(0, Math.min(1, k)); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k]; };
-const ss = (a: number, b: number, x: number) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-const oval = (l: Look, x: number, y: number, rx: number, ry: number, tilt = 0, soft = .25) => { const dx = l.s - x, dy = l.p.y - y, c = Math.cos(tilt), q = Math.sin(tilt); return 1 - ss(1 - soft, 1 + soft, Math.hypot((dx * c + dy * q) / rx, (-dx * q + dy * c) / ry)); };
-const h3 = (x: number, y: number, z: number) => { const v = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return v - Math.floor(v); };
-const noise = (p: THREE.Vector3, f: number) => { const x = p.x * f, y = p.y * f, z = p.z * f, i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = ss(0, 1, x - i), v = ss(0, 1, y - j), w = ss(0, 1, z - k); const L = (a: number, b: number, t: number) => a + (b - a) * t; const g = (a: number, b: number, c: number) => h3(i + a, j + b, k + c); return L(L(L(g(0, 0, 0), g(1, 0, 0), u), L(g(0, 1, 0), g(1, 1, 0), u), v), L(L(g(0, 0, 1), g(1, 0, 1), u), L(g(0, 1, 1), g(1, 1, 1), u), v), w); };
-
-export const fluke = (w: number, c: number, x = -.455): Fin => ({ part: 2, pair: true, edge: [[x + .02, 0, 0], [x - .005, 0, w * .35], [x - .04, 0, w * .75], [x - .075, 0, w]], chord: [c, c * .85, c * .42, .004], thick: .11 });
-const INK = hex('#0b0e12'), WHITE = hex('#e9eeee');
-
-export const BODIES: Record<string, Body> = {
-  orca: { flex: { turn: .7, neck: .12 }, mode: 0, rough: .28, mottle: .05, eye: [.105, .004, .066, .0045], sections: [[0, .012, -.006, .006], [.012, .030, -.022, .026], [.045, .048, -.042, .046], [.1, .066, -.064, .066], [.18, .083, -.084, .084], [.28, .094, -.098, .097], [.38, .096, -.100, .098], [.5, .088, -.088, .086], [.62, .072, -.066, .064], [.74, .052, -.044, .040], [.84, .033, -.028, .021], [.92, .020, -.017, .012], [.97, .010, -.010, .010], [1, .002, -.002, .003]],
-    fins: [{ part: 1, pair: true, edge: [[.25, -.045, .070], [.235, -.075, .105], [.205, -.105, .145], [.165, -.125, .172], [.13, -.130, .180]], chord: [.085, .105, .105, .075, .012], thick: .13 }, { part: 3, edge: [[.09, .085, 0], [.045, .125, 0], [.005, .175, 0], [-.025, .222, 0], [-.045, .240, 0]], chord: [.135, .098, .066, .036, .006], thick: .12 }, fluke(.155, .085)],
-    paint: l => { if (l.part === 2) return mix(INK, WHITE, l.under * ss(1, .75, l.t)); if (l.part) return INK; const edge = -.50 + .22 * ss(.30, .10, l.s) - .28 * ss(.24, .40, l.s) + .10 * ss(.42, .5, l.s); let c = mix(WHITE, INK, ss(edge - .05, edge + .05, l.v)); c = mix(c, INK, ss(.66, .70, l.s)); c = mix(c, WHITE, Math.max(oval(l, .60, -.028, .085, .020, .30), oval(l, .67, -.004, .055, .013, .42))); c = mix(c, WHITE, oval(l, .155, .030, .040, .0135, -.10)); return mix(c, hex('#6d7782'), (l.v > .55 ? 1 : 0) * oval(l, .555, .075, .06, .03, .25, .4) * .8); } },
-  dolphin: { flex: { wave: 1.1, turn: 1, neck: .3 }, mode: 0, rough: .3, mottle: .08, eye: [.135, .006, .050, .0045], sections: [[0, -.012, -.018, .006], [.012, -.004, -.026, .013], [.05, .001, -.030, .018], [.075, .008, -.034, .024], [.092, .030, -.040, .036], [.13, .049, -.052, .053], [.2, .067, -.070, .070], [.3, .079, -.084, .082], [.4, .081, -.086, .083], [.52, .072, -.074, .070], [.64, .057, -.056, .050], [.76, .040, -.037, .029], [.86, .025, -.023, .014], [.93, .016, -.014, .010], [.98, .008, -.008, .008], [1, .002, -.002, .003]],
-    fins: [{ part: 1, pair: true, edge: [[.265, -.045, .056], [.225, -.080, .085], [.175, -.110, .108], [.125, -.128, .120]], chord: [.075, .068, .045, .005], thick: .13 }, { part: 3, edge: [[.075, .070, 0], [.02, .110, 0], [-.03, .145, 0], [-.068, .162, 0]], chord: [.13, .090, .055, .005], thick: .12 }, fluke(.13, .07)],
-    paint: l => { const top = hex('#4a5866'), side = hex('#8593a0'), low = hex('#d9dcdb'); if (l.part) return mix(top, side, l.under * .5); let c = mix(low, side, ss(-.78, -.30, l.v + .12 * Math.sin(l.s * 9))); c = mix(c, top, ss(.0, .62, l.v + .2 * oval(l, .4, .06, .3, .05))); c = mix(c, hex('#36414c'), oval(l, .10, .004, .045, .004, 0, .6) * .5); return l.s < .1 ? mix(c, hex('#3e4a56'), (1 - ss(0, .004, Math.abs(l.p.y + .0165 - l.s * .03))) * .8) : c; } },
-  humpback: { flex: { wave: .9, turn: .6, neck: .08 }, mode: 0, rough: .5, mottle: .22, eye: [.225, -.020, .070, .0032], sections: [[0, .004, -.014, .010], [.015, .012, -.036, .030], [.06, .020, -.062, .050], [.12, .030, -.084, .066], [.2, .046, -.106, .080], [.3, .064, -.118, .092], [.4, .076, -.112, .094], [.5, .077, -.092, .084], [.6, .068, -.068, .066], [.7, .053, -.048, .046], [.8, .038, -.032, .028], [.88, .026, -.021, .015], [.94, .016, -.014, .011], [.98, .008, -.008, .010], [1, .002, -.002, .003]],
-    fins: [{ part: 1, pair: true, edge: [[.215, -.062, .078], [.195, -.095, .150], [.155, -.120, .225], [.105, -.135, .295], [.05, -.140, .345]], chord: [.066, .072, .066, .050, .010], thick: .16 }, { part: 3, edge: [[-.115, .062, 0], [-.145, .080, 0], [-.185, .094, 0]], chord: [.085, .056, .006], thick: .2 }, fluke(.165, .085)],
-    paint: l => { const dark = hex('#222b33'), pale = hex('#cdd3d2'); const n = noise(l.p, 22); if (l.part === 1) return mix(dark, pale, l.under * .95 + (1 - l.under) * ss(.45, .7, n + (l.t > .6 ? .15 : -.1)) * .7); if (l.part === 2) return mix(dark, pale, l.under * ss(.3, .6, n + .1)); if (l.part) return dark; let c = mix(pale, dark, ss(-.92, -.55, l.v + (n - .5) * .9)); if (l.s > .02 && l.s < .52 && l.v < -.08) { const a = Math.atan2(l.p.z, -(l.p.y + .02)) * 13; c = mix(c, [.015, .02, .026], ss(.55, .95, Math.abs(Math.cos(a))) * ss(-.08, -.3, l.v) * ss(.54, .44, l.s) * .75); } const mouth = -.012 - .13 * Math.max(0, l.s - .05) * ss(.03, .24, l.s); return l.s < .235 ? mix(c, [.01, .012, .016], (1 - ss(.0008, .0035, Math.abs(l.p.y - mouth))) * .9) : c; } },
-  beluga: { flex: { turn: 1, neck: .9, until: .18 }, mode: 0, rough: .35, mottle: .06, eye: [.095, -.004, .046, .0038], sections: [[0, -.012, -.022, .010], [.012, .000, -.032, .024], [.03, .030, -.038, .038], [.055, .050, -.044, .046], [.09, .056, -.050, .050], [.125, .052, -.056, .054], [.2, .070, -.076, .076], [.32, .088, -.094, .095], [.44, .088, -.092, .094], [.56, .074, -.074, .075], [.68, .054, -.054, .052], [.8, .034, -.034, .028], [.9, .020, -.019, .014], [.97, .009, -.009, .010], [1, .002, -.002, .003]],
-    fins: [{ part: 1, pair: true, edge: [[.255, -.055, .062], [.235, -.085, .095], [.205, -.108, .124], [.175, -.118, .136]], chord: [.075, .088, .070, .012], thick: .14 }, { part: 3, edge: [[-.02, .082, 0], [-.07, .092, 0], [-.12, .088, 0]], chord: [.12, .08, .01], thick: .2 }, fluke(.13, .085)],
-    paint: l => mix(hex('#e6e9e4'), hex('#b9c3c4'), l.part ? l.t * .8 : ss(.3, -1, l.v) * .35 + (l.s < .06 ? (1 - ss(.001, .004, Math.abs(l.p.y + .020))) * .8 : 0)) },
-  sealion: { flex: { wave: 1, turn: 1.8, neck: 1.3, until: .27 }, mode: 2, rough: .38, mottle: .12, eye: [.055, .012, .024, .0055], sections: [[0, .004, -.012, .007], [.012, .014, -.018, .016], [.04, .022, -.023, .023], [.075, .034, -.028, .030], [.12, .036, -.036, .034], [.18, .044, -.052, .048], [.27, .064, -.082, .075], [.36, .078, -.092, .088], [.46, .078, -.084, .085], [.58, .064, -.064, .070], [.7, .046, -.044, .050], [.8, .030, -.027, .032], [.87, .018, -.016, .022], [.92, .008, -.008, .016], [.94, .002, -.002, .006]],
-    fins: [{ part: 1, pair: true, edge: [[.20, -.055, .060], [.170, -.075, .115], [.115, -.088, .170], [.045, -.092, .215], [-.01, -.092, .235]], chord: [.115, .098, .078, .052, .010], thick: .14 }, { part: 2, pair: true, edge: [[-.36, -.002, .012], [-.41, -.002, .030], [-.46, -.002, .048], [-.49, -.002, .056]], chord: [.06, .055, .045, .006], thick: .14 }],
-    paint: l => { const d = hex('#3a2517'), b = hex('#8a6238'); if (l.part) return mix(hex('#1c120c'), d, 1 - l.t); return mix(mix(b, d, ss(-.7, .4, l.v)), hex('#1a120d'), l.s < .02 ? .8 : 0); } },
-  seal: { flex: { wave: 1.15, turn: 1.4, neck: .9, until: .21 }, mode: 1, rough: .4, mottle: .1, eye: [.045, .014, .027, .0065], sections: [[0, .002, -.016, .008], [.012, .012, -.024, .020], [.04, .030, -.032, .034], [.08, .042, -.040, .043], [.13, .046, -.050, .050], [.2, .066, -.074, .072], [.3, .088, -.096, .098], [.42, .094, -.100, .106], [.54, .082, -.086, .094], [.66, .060, -.062, .070], [.78, .038, -.038, .044], [.87, .022, -.020, .026], [.92, .010, -.010, .018], [.95, .002, -.002, .006]],
-    fins: [{ part: 1, pair: true, edge: [[.23, -.060, .062], [.205, -.085, .085], [.170, -.105, .100], [.145, -.112, .105]], chord: [.055, .056, .045, .008], thick: .16 }, { part: 2, pair: true, dir: [-1, 0, .1], edge: [[-.37, .012, .010], [-.40, .034, .018], [-.44, .056, .026], [-.47, .066, .030]], chord: [.06, .07, .065, .02], thick: .1 }],
-    paint: l => { const a = hex('#8d9390'), b = hex('#cfd0c6'); let c = mix(b, a, ss(-.6, .5, l.v)); const n = noise(l.p, 70), m = noise(l.p, 34); c = mix(c, hex('#2b2d2d'), ss(.55, .80, n * .6 + m * .4 + .06 * l.v) * .7); return l.part ? mix(c, hex('#3a3a38'), .5) : c; } },
-  manatee: { flex: { turn: .9, neck: .3, until: .2 }, mode: 0, rough: .75, mottle: .3, eye: [.105, .020, .045, .0032], sections: [[0, -.020, -.052, .024], [.012, -.004, -.064, .038], [.04, .016, -.068, .046], [.08, .034, -.066, .050], [.13, .048, -.070, .060], [.2, .072, -.094, .090], [.3, .098, -.120, .124], [.42, .108, -.126, .134], [.54, .098, -.108, .120], [.65, .074, -.078, .090], [.74, .050, -.050, .064], [.8, .034, -.034, .050], [.84, .024, -.024, .050], [.88, .016, -.016, .078], [.93, .011, -.011, .094], [.975, .006, -.006, .078], [1, .001, -.001, .02]],
-    fins: [{ part: 1, pair: true, edge: [[.28, -.080, .080], [.265, -.115, .105], [.240, -.150, .120], [.220, -.172, .124]], chord: [.055, .068, .062, .015], thick: .18 }],
-    paint: l => { const c = mix(hex('#8a8274'), hex('#6a665c'), ss(-.4, .6, l.v)), n = noise(l.p, 16); return mix(c, hex('#6f7a4c'), ss(.5, .75, n) * ss(-.1, .5, l.v) * .5); } },
-  otter: { flex: { wave: 1.35, turn: 1.6, neck: 1, until: .18 }, mode: 0, rough: .8, mottle: .3, eye: [.035, .012, .023, .0045], sections: [[0, .004, -.010, .008], [.01, .016, -.018, .020], [.035, .034, -.028, .036], [.07, .042, -.034, .042], [.11, .040, -.038, .042], [.16, .046, -.050, .050], [.25, .058, -.066, .066], [.38, .066, -.072, .074], [.5, .064, -.068, .072], [.6, .050, -.050, .058], [.68, .030, -.028, .036], [.74, .020, -.018, .026], [.84, .015, -.014, .022], [.94, .010, -.010, .016], [1, .002, -.002, .005]],
-    fins: [{ part: 1, pair: true, edge: [[.25, -.045, .040], [.262, -.070, .050], [.268, -.092, .050], [.265, -.105, .048]], chord: [.040, .036, .034, .015], thick: .4 }, { part: 2, pair: true, edge: [[-.11, -.030, .045], [-.16, -.045, .080], [-.21, -.055, .105], [-.26, -.060, .115]], chord: [.055, .075, .080, .03], thick: .12 }],
-    paint: l => { const b = hex('#4a3020'), h = hex('#b59a78'); const n = noise(l.p, 60); return mix(mix(h, b, ss(.07, .19, l.s)), hex('#2a1a10'), n * .5 + (l.s < .008 ? 1 : 0)); } },
-  emperor_p: { flex: { turn: .85, neck: 1.1, until: .25 }, mode: 2, rough: .5, mottle: .04, eye: [.105, .012, .030, .0036], beak: { len: .075, r: .0105, color: '#2a2020', drop: -.008 }, sections: [[.06, .002, -.012, .006], [.072, .016, -.020, .018], [.1, .032, -.026, .031], [.14, .037, -.034, .037], [.19, .046, -.050, .050], [.27, .074, -.086, .082], [.38, .096, -.112, .106], [.5, .100, -.118, .112], [.62, .090, -.106, .102], [.73, .066, -.078, .078], [.82, .040, -.044, .046], [.9, .020, -.018, .028], [.96, .008, -.006, .018], [1, .002, -.001, .005]],
-    fins: [{ part: 1, pair: true, edge: [[.225, .002, .070], [.190, -.004, .125], [.120, -.008, .185], [.045, -.010, .225], [.0, -.010, .238]], chord: [.060, .070, .062, .046, .010], thick: .12 }, { part: 2, pair: true, edge: [[-.36, -.040, .020], [-.40, -.040, .030], [-.44, -.038, .036]], chord: [.05, .055, .02], thick: .25 }],
-    paint: l => { const back = hex('#2f3a45'), k = hex('#0c0f13'), w = hex('#f1f0ea'); if (l.part === 1) return mix(k, w, l.under * .9); if (l.part === 2) return hex('#1c1a1a'); let c = mix(w, back, ss(-.05, .10, l.v)); c = mix(c, hex('#f4d76a'), ss(.34, .2, l.s) * ss(.05, -.4, l.v) * .75); c = mix(c, k, ss(.02, .06, l.v) * ss(.20, .12, l.v)); const head = ss(.178, .160, l.s); c = mix(c, k, head); return mix(c, hex('#f29a1c'), oval(l, .165, .004, .034, .012, .35)); } },
-  gentoo: { flex: { turn: .95, neck: 1.2, until: .25 }, mode: 2, rough: .5, mottle: .04, eye: [.105, .010, .030, .0040], beak: { len: .07, r: .012, color: '#e8541e', drop: -.004 }, sections: [[.06, .002, -.012, .006], [.072, .016, -.020, .018], [.1, .033, -.027, .033], [.14, .037, -.035, .038], [.19, .046, -.050, .050], [.27, .074, -.086, .082], [.38, .094, -.112, .104], [.5, .098, -.118, .110], [.62, .088, -.104, .100], [.73, .064, -.076, .076], [.82, .038, -.042, .044], [.9, .018, -.016, .026], [.96, .007, -.005, .018], [1, .002, -.001, .005]],
-    fins: [{ part: 1, pair: true, edge: [[.225, .002, .070], [.190, -.004, .125], [.120, -.008, .185], [.045, -.010, .225], [.0, -.010, .238]], chord: [.064, .074, .066, .048, .010], thick: .12 }, { part: 2, pair: true, edge: [[-.36, -.040, .020], [-.40, -.040, .030], [-.44, -.038, .036]], chord: [.05, .055, .02], thick: .25 }],
-    paint: l => { const k = hex('#10151b'), w = hex('#f3f3ee'); if (l.part === 1) return mix(k, w, Math.max(l.under * .9, 0)); if (l.part === 2) return hex('#f07a28'); let c = mix(w, k, ss(-.04, .06, l.v)); c = mix(c, k, ss(.188, .172, l.s)); return mix(c, w, Math.max(oval(l, .122, .027, .016, .0095, .2), l.v > .5 ? oval(l, .124, .034, .008, .012) : 0)); } },
-  humboldt: { flex: { turn: .95, neck: 1.2, until: .25 }, mode: 2, rough: .5, mottle: .05, eye: [.105, .010, .030, .0040], beak: { len: .07, r: .015, color: '#26201f', drop: -.008 }, sections: [[.055, .002, -.014, .008], [.07, .018, -.022, .020], [.1, .032, -.028, .032], [.14, .036, -.036, .038], [.19, .046, -.050, .050], [.27, .072, -.084, .080], [.38, .092, -.108, .102], [.5, .096, -.114, .108], [.62, .086, -.100, .098], [.73, .062, -.072, .074], [.82, .036, -.040, .042], [.9, .017, -.015, .025], [.96, .007, -.005, .018], [1, .002, -.001, .005]],
-    fins: [{ part: 1, pair: true, edge: [[.225, .002, .068], [.190, -.004, .122], [.120, -.008, .180], [.045, -.010, .220], [.0, -.010, .232]], chord: [.060, .070, .060, .044, .010], thick: .12 }, { part: 2, pair: true, edge: [[-.36, -.040, .020], [-.40, -.040, .030], [-.44, -.038, .036]], chord: [.05, .055, .02], thick: .25 }],
-    paint: l => { const k = hex('#1a1c20'), w = hex('#efeee8'); if (l.part === 1) return mix(k, w, l.under * .8); if (l.part === 2) return hex('#2a2422'); let c = mix(w, k, ss(-.03, .07, l.v)); const n = noise(l.p, 55); if (l.v < 0 && l.s > .3) c = mix(c, k, ss(.74, .80, n) * .8); c = mix(c, k, Math.max(ss(.235, .25, l.s) * ss(.29, .275, l.s), ss(.03, .0, Math.abs(l.v + .22) - .03) * ss(.25, .28, l.s) * ss(.78, .7, l.s))); c = mix(c, k, ss(.172, .160, l.s)); const ring = Math.abs(Math.hypot((l.s - .115) / .046, (l.p.y - .004) / .034) - 1); c = mix(c, w, l.s > .09 ? ss(.22, .10, ring) : 0); return mix(c, hex('#d98a86'), l.s < .088 ? .8 : 0); } },
-};
-
+/** The bodies made from sections and fins, by animal. */
+export const BODIES: Record<string, Body> = { ...WHALES, ...OTHERS };
 /** Smooth width along a fin, without steps between the given points. */
-function chordAt(c: number[], i: number, t: number) { const a = c[Math.max(0, i - 1)], b = c[i], d = c[i + 1], e = c[Math.min(c.length - 1, i + 2)]; return Math.max(.002, .5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t)); }
+function chordAt(c: number[], i: number, t: number) {
+  const a = c[Math.max(0, i - 1)];
+  const b = c[i];
+  const d = c[i + 1];
+  const e = c[Math.min(c.length - 1, i + 2)];
+  return Math.max(0.002, 0.5 * (2 * b + (d - a) * t + (2 * a - 5 * b + 4 * d - e) * t * t + (3 * b - a - 3 * d + e) * t * t * t));
+}
 /** `stand` bends the neck so a penguin can stand upright on the ice. */
 export function bodyGeometry(id: string, stand = false): THREE.BufferGeometry {
-  const B = BODIES[id], P: number[] = [], C: number[] = [], F: number[] = [], I: number[] = [], sec = B.sections, x0 = sec[0][0], x1 = sec[sec.length - 1][0];
-  const cur = [1, 2, 3].map(k => new THREE.CatmullRomCurve3(sec.map(q => new THREE.Vector3(q[0], q[k], 0)), false, 'centripetal')), pts = cur.map(c => c.getPoints(400));
-  const at = (k: number, s: number) => { const a = pts[k]; let lo = 0, hi = a.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; a[m].x < s ? lo = m : hi = m; } const t = (s - a[lo].x) / Math.max(1e-6, a[hi].x - a[lo].x); return a[lo].y + (a[hi].y - a[lo].y) * t; };
-  const put = (p: THREE.Vector3, col: RGB, f: [number, number, number, number]) => { P.push(p.x, p.y, p.z); C.push(...col); F.push(...f); };
-  const CAP = 5, N = 150 + CAP, M = 64, l: Look = { p: new THREE.Vector3(), s: 0, v: 0, part: 0, t: 0, under: 0 };
-  for (let i = 0; i <= N; i++) { const e = Math.max(0, CAP - i) / CAP, cs = Math.sqrt(1 - e * e), q = Math.max(0, i - CAP) / (N - CAP), s = x0 + (x1 - x0) * (q < .5 ? q * q * 1.2 + q * .4 : 1 - (1 - q) * 1.0), S = Math.min(x1, Math.max(x0, q < .5 ? s * 1 : s)); const top = at(0, S), bot = at(1, S), hw = at(2, S), cy = (top + bot) / 2, hh = (top - bot) / 2 * cs;
-    for (let j = 0; j <= M; j++) { const a = j / M * Math.PI * 2, sy = Math.sin(a), sz = Math.cos(a); l.p.set(.5 - S + e * Math.min(hw, (top - bot) / 2) * .7, cy + hh * sy, hw * cs * sz); l.s = S; l.v = sy; l.part = 0; l.t = 0; put(l.p, B.paint(l), [0, 0, 0, 0]); } }
-  for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
-  for (const f of B.fins) for (const side of f.pair ? [1, -1] : [1]) { const E = new THREE.CatmullRomCurve3(f.edge.map(e => new THREE.Vector3(e[0], e[1], e[2] * side)), false, 'centripetal'), n = 40, m = 20, b0 = P.length / 3, dir = new THREE.Vector3(...(f.dir ?? [-1, 0, 0])).normalize(); if (f.dir) dir.z *= side; const root = E.getPoint(0);
-    for (let i = 0; i <= n; i++) { const t = i / n, le = E.getPoint(t), tan = E.getTangent(t), nor = new THREE.Vector3().crossVectors(tan, dir).normalize().multiplyScalar(side); const k = t * (f.chord.length - 1), q = Math.min(f.chord.length - 2, Math.floor(k)), c = chordAt(f.chord, q, k - q);
-      for (let j = 0; j <= m; j++) { const a = j / m * Math.PI * 2, u = .5 - .5 * Math.cos(a), th = (a < Math.PI ? 1 : -1) * f.thick * c * 2.2 * (.2969 * Math.sqrt(u) - .126 * u - .3516 * u * u + .2843 * u ** 3 - .1036 * u ** 4) * (1 - t * .35); l.p.copy(le).addScaledVector(dir, u * c).addScaledVector(nor, th); l.s = .5 - l.p.x; l.part = f.part; l.t = t; const up = (a < Math.PI ? nor.y : -nor.y); l.under = f.part === 3 ? 0 : ss(.05, -.05, up); l.v = 0; put(l.p, B.paint(l), [f.part, root.y, root.z, f.pair ? side : 0]); } }
-    for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = b0 + i * (m + 1) + j, b = a + m + 1; side > 0 ? I.push(a, a + 1, b, b, a + 1, b + 1) : I.push(a, b, a + 1, b, b + 1, a + 1); } }
-  const ball = (x: number, y: number, z: number, r: number, col: RGB, sx = 1, sy = 1) => { const g = new THREE.SphereGeometry(r, 14, 10), b0 = P.length / 3, p = g.getAttribute('position'); for (let i = 0; i < p.count; i++) put(new THREE.Vector3(x + p.getX(i) * sx, y + p.getY(i) * sy, z + p.getZ(i)), col, [4, 0, 0, 0]); g.index!.array.forEach(i => I.push(i + b0)); };
-  for (const z of [1, -1]) { const S = B.eye[0], top = at(0, S), bot = at(1, S), cy = (top + bot) / 2, dy = (B.eye[1] - cy) / ((top - bot) / 2), w = at(2, S) * Math.sqrt(Math.max(.05, 1 - dy * dy)); ball(.5 - S, B.eye[1], z * (w - B.eye[3] * .35), B.eye[3], [.004, .004, .005]); }
-  if (B.beak) { const { len, r, color, drop = 0 } = B.beak, y = (at(0, x0 + .008) + at(1, x0 + .008)) / 2, b0 = P.length / 3, bx = .5 - x0 - .012, col = hex(color); for (let i = 0; i <= 14; i++) for (let j = 0; j <= 14; j++) { const t = i / 14, a = j / 14 * 6.2832, q = r * (1 - t) ** .62; const seam = Math.abs(Math.sin(a)) < .18; put(new THREE.Vector3(bx + len * t, y + Math.sin(a) * q * 1.1 + drop * t * t, Math.cos(a) * q * .8), seam ? mix(col, id === 'emperor_p' ? hex('#e08a4a') : [0, 0, 0], .7) : col, [4, 0, 0, 0]); } for (let i = 0; i < 14; i++) for (let j = 0; j < 14; j++) { const a = b0 + i * 15 + j, b = a + 15; I.push(a, a + 1, b, b, a + 1, b + 1); } }
-  if (stand) for (let i = 0; i < P.length; i += 3) { // hinge the head at the neck, fold the flippers, then stand it up
-    let x = P[i], y = P[i + 1], z = P[i + 2]; const part = F[i / 3 * 4], sd = F[i / 3 * 4 + 3]; if (part === 1) { const ry = F[i / 3 * 4 + 1], rz = F[i / 3 * 4 + 2], a = -1.25 * sd, dy = y - ry, dz = z - rz; y = ry + dy * Math.cos(a) + dz * Math.sin(a); z = rz + dz * Math.cos(a) - dy * Math.sin(a) + sd * .035; }
-    if (part === 2) { const d = -.36 - x; x = -.418 + (y + .04) * 1.5; y = .010 - Math.max(0, d) * 1.35; z = sd * .048 + (z - sd * .028) * 2.6; } else if (part === 0 && x < -.2) { const d = -.2 - x; x = -.2 - d * .76; const fat = 1 + 10.5 * d * d / (d + .11); z *= fat; y = y * fat + d * d * .5; } const px = .30, len = .13, k = ss(px, px + len, x) * 1.35; if (x > px) { const dx = x - px, dy = y; const f = Math.min(1, dx / len), a = k; x = px + dx * Math.cos(a * f * .8) + dy * Math.sin(a) * 1; y = dy * Math.cos(a) - dx * Math.sin(a * .72); } P[i] = -y; P[i + 1] = x - .07; P[i + 2] = -z; }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setAttribute('aFin', new THREE.Float32BufferAttribute(F, 4)); g.setIndex(I); g.computeVertexNormals();
+  const B = BODIES[id];
+  const P: number[] = [];
+  const C: number[] = [];
+  const F: number[] = [];
+  const I: number[] = [];
+  const sec = B.sections;
+  const x0 = sec[0][0];
+  const x1 = sec[sec.length - 1][0];
+  const cur = [1, 2, 3].map(
+    (k) =>
+      new THREE.CatmullRomCurve3(
+        sec.map((q) => new THREE.Vector3(q[0], q[k], 0)),
+        false,
+        "centripetal",
+      ),
+  );
+  const pts = cur.map((c) => c.getPoints(400));
+  const at = (k: number, s: number) => {
+    const a = pts[k];
+    let lo = 0;
+    let hi = a.length - 1;
+    while (hi - lo > 1) {
+      const m = (lo + hi) >> 1;
+      a[m].x < s ? (lo = m) : (hi = m);
+    }
+    const t = (s - a[lo].x) / Math.max(1e-6, a[hi].x - a[lo].x);
+    return a[lo].y + (a[hi].y - a[lo].y) * t;
+  };
+  const put = (p: THREE.Vector3, col: RGB, f: [number, number, number, number]) => {
+    P.push(p.x, p.y, p.z);
+    C.push(...col);
+    F.push(...f);
+  };
+  const CAP = 5;
+  const N = 150 + CAP;
+  const M = 64;
+  const l: Look = { p: new THREE.Vector3(), s: 0, v: 0, part: 0, t: 0, under: 0 };
+  for (let i = 0; i <= N; i++) {
+    const e = Math.max(0, CAP - i) / CAP;
+    const cs = Math.sqrt(1 - e * e);
+    const q = Math.max(0, i - CAP) / (N - CAP);
+    const s = x0 + (x1 - x0) * (q < 0.5 ? q * q * 1.2 + q * 0.4 : 1 - (1 - q) * 1.0);
+    const S = Math.min(x1, Math.max(x0, q < 0.5 ? s * 1 : s));
+    const top = at(0, S);
+    const bot = at(1, S);
+    const hw = at(2, S);
+    const cy = (top + bot) / 2;
+    const hh = ((top - bot) / 2) * cs;
+    for (let j = 0; j <= M; j++) {
+      const a = (j / M) * Math.PI * 2;
+      const sy = Math.sin(a);
+      const sz = Math.cos(a);
+      l.p.set(0.5 - S + e * Math.min(hw, (top - bot) / 2) * 0.7, cy + hh * sy, hw * cs * sz);
+      l.s = S;
+      l.v = sy;
+      l.part = 0;
+      l.t = 0;
+      put(l.p, B.paint(l), [0, 0, 0, 0]);
+    }
+  }
+  for (let i = 0; i < N; i++)
+    for (let j = 0; j < M; j++) {
+      const a = i * (M + 1) + j;
+      const b = a + M + 1;
+      I.push(a, b, a + 1, b, b + 1, a + 1);
+    }
+  for (const f of B.fins)
+    for (const side of f.pair ? [1, -1] : [1]) {
+      const E = new THREE.CatmullRomCurve3(
+        f.edge.map((e) => new THREE.Vector3(e[0], e[1], e[2] * side)),
+        false,
+        "centripetal",
+      );
+      const n = 40;
+      const m = 20;
+      const b0 = P.length / 3;
+      const dir = new THREE.Vector3(...(f.dir ?? [-1, 0, 0])).normalize();
+      if (f.dir) dir.z *= side;
+      const root = E.getPoint(0);
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        const le = E.getPoint(t);
+        const tan = E.getTangent(t);
+        const nor = new THREE.Vector3().crossVectors(tan, dir).normalize().multiplyScalar(side);
+        const k = t * (f.chord.length - 1);
+        const q = Math.min(f.chord.length - 2, Math.floor(k));
+        const c = chordAt(f.chord, q, k - q);
+        for (let j = 0; j <= m; j++) {
+          const a = (j / m) * Math.PI * 2;
+          const u = 0.5 - 0.5 * Math.cos(a);
+          const th =
+            (a < Math.PI ? 1 : -1) *
+            f.thick *
+            c *
+            2.2 *
+            (0.2969 * Math.sqrt(u) - 0.126 * u - 0.3516 * u * u + 0.2843 * u ** 3 - 0.1036 * u ** 4) *
+            (1 - t * 0.35);
+          l.p
+            .copy(le)
+            .addScaledVector(dir, u * c)
+            .addScaledVector(nor, th);
+          l.s = 0.5 - l.p.x;
+          l.part = f.part;
+          l.t = t;
+          const up = a < Math.PI ? nor.y : -nor.y;
+          l.under = f.part === 3 ? 0 : ss(0.05, -0.05, up);
+          l.v = 0;
+          put(l.p, B.paint(l), [f.part, root.y, root.z, f.pair ? side : 0]);
+        }
+      }
+      for (let i = 0; i < n; i++)
+        for (let j = 0; j < m; j++) {
+          const a = b0 + i * (m + 1) + j;
+          const b = a + m + 1;
+          side > 0 ? I.push(a, a + 1, b, b, a + 1, b + 1) : I.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+    }
+  const ball = (x: number, y: number, z: number, r: number, col: RGB, sx = 1, sy = 1) => {
+    const g = new THREE.SphereGeometry(r, 14, 10);
+    const b0 = P.length / 3;
+    const p = g.getAttribute("position");
+    for (let i = 0; i < p.count; i++) put(new THREE.Vector3(x + p.getX(i) * sx, y + p.getY(i) * sy, z + p.getZ(i)), col, [4, 0, 0, 0]);
+    g.index!.array.forEach((i) => I.push(i + b0));
+  };
+  for (const z of [1, -1]) {
+    const S = B.eye[0];
+    const top = at(0, S);
+    const bot = at(1, S);
+    const cy = (top + bot) / 2;
+    const dy = (B.eye[1] - cy) / ((top - bot) / 2);
+    const w = at(2, S) * Math.sqrt(Math.max(0.05, 1 - dy * dy));
+    ball(0.5 - S, B.eye[1], z * (w - B.eye[3] * 0.35), B.eye[3], [0.004, 0.004, 0.005]);
+  }
+  if (B.beak) {
+    const { len, r, color, drop = 0 } = B.beak;
+    const y = (at(0, x0 + 0.008) + at(1, x0 + 0.008)) / 2;
+    const b0 = P.length / 3;
+    const bx = 0.5 - x0 - 0.012;
+    const col = hex(color);
+    for (let i = 0; i <= 14; i++)
+      for (let j = 0; j <= 14; j++) {
+        const t = i / 14;
+        const a = (j / 14) * 6.2832;
+        const q = r * (1 - t) ** 0.62;
+        const seam = Math.abs(Math.sin(a)) < 0.18;
+        put(
+          new THREE.Vector3(bx + len * t, y + Math.sin(a) * q * 1.1 + drop * t * t, Math.cos(a) * q * 0.8),
+          seam ? mix(col, id === "emperor_p" ? hex("#e08a4a") : [0, 0, 0], 0.7) : col,
+          [4, 0, 0, 0],
+        );
+      }
+    for (let i = 0; i < 14; i++)
+      for (let j = 0; j < 14; j++) {
+        const a = b0 + i * 15 + j;
+        const b = a + 15;
+        I.push(a, a + 1, b, b, a + 1, b + 1);
+      }
+  }
+  if (stand)
+    for (let i = 0; i < P.length; i += 3) {
+      // hinge the head at the neck, fold the flippers, then stand it up
+      let x = P[i];
+      let y = P[i + 1];
+      let z = P[i + 2];
+      const part = F[(i / 3) * 4];
+      const sd = F[(i / 3) * 4 + 3];
+      if (part === 1) {
+        const ry = F[(i / 3) * 4 + 1];
+        const rz = F[(i / 3) * 4 + 2];
+        const a = -1.25 * sd;
+        const dy = y - ry;
+        const dz = z - rz;
+        y = ry + dy * Math.cos(a) + dz * Math.sin(a);
+        z = rz + dz * Math.cos(a) - dy * Math.sin(a) + sd * 0.035;
+      }
+      if (part === 2) {
+        const d = -0.36 - x;
+        x = -0.418 + (y + 0.04) * 1.5;
+        y = 0.01 - Math.max(0, d) * 1.35;
+        z = sd * 0.048 + (z - sd * 0.028) * 2.6;
+      } else if (part === 0 && x < -0.2) {
+        const d = -0.2 - x;
+        x = -0.2 - d * 0.76;
+        const fat = 1 + (10.5 * d * d) / (d + 0.11);
+        z *= fat;
+        y = y * fat + d * d * 0.5;
+      }
+      const px = 0.3;
+      const len = 0.13;
+      const k = ss(px, px + len, x) * 1.35;
+      if (x > px) {
+        const dx = x - px;
+        const dy = y;
+        const f = Math.min(1, dx / len);
+        const a = k;
+        x = px + dx * Math.cos(a * f * 0.8) + dy * Math.sin(a) * 1;
+        y = dy * Math.cos(a) - dx * Math.sin(a * 0.72);
+      }
+      P[i] = -y;
+      P[i + 1] = x - 0.07;
+      P[i + 2] = -z;
+    }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+  g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
+  g.setAttribute("aFin", new THREE.Float32BufferAttribute(F, 4));
+  g.setIndex(I);
+  g.computeVertexNormals();
   // close the seam left by the texture-free wrap
-  const nm = g.getAttribute('normal') as THREE.BufferAttribute; for (let i = 0; i <= N; i++) { const a = i * (M + 1), b = a + M; for (const k of ['X', 'Y', 'Z'] as const) { const v = (nm[`get${k}`](a) + nm[`get${k}`](b)) / 2; nm[`set${k}`](a, v); nm[`set${k}`](b, v); } } return g;
+  const nm = g.getAttribute("normal") as THREE.BufferAttribute;
+  for (let i = 0; i <= N; i++) {
+    const a = i * (M + 1);
+    const b = a + M;
+    for (const k of ["X", "Y", "Z"] as const) {
+      const v = (nm[`get${k}`](a) + nm[`get${k}`](b)) / 2;
+      nm[`set${k}`](a, v);
+      nm[`set${k}`](b, v);
+    }
+  }
+  return g;
 }
-
 /** Fewer triangles for a sculpted animal that is small on the screen: every second slice (all of them on the head, where the markings are fine) and every second point around it. */
 export function thinBody(g: THREE.BufferGeometry, id: string): THREE.BufferGeometry {
-  const old = g.index!.array, fins = BODIES[id].fins.reduce((n, f) => n + (f.pair ? 2 : 1), 0), t = 155 * 64 * 6, end = t + fins * 4800; if (old.length < end || g.getAttribute('position').count < 156 * 65 + fins * 861) return g;
-  const I: number[] = [], grid = (o: number, rows: number, cols: number, dr: (i: number) => number, start: number) => { const flip = old[start + 1] === o + 1; for (let i = 0; i < rows;) { const q = Math.min(dr(i), rows - i); for (let j = 0; j < cols; j += 2) { const a = o + i * (cols + 1) + j, b = a + q * (cols + 1); if (flip) I.push(a, a + 2, b, b, a + 2, b + 2); else I.push(a, b, a + 2, b, b + 2, a + 2); } i += q; } };
-  grid(0, 155, 64, i => i < 48 ? 1 : 2, 0); for (let f = 0; f < fins; f++) grid(156 * 65 + f * 861, 40, 20, () => 2, t + f * 4800);
-  for (let i = end; i < old.length; i++) I.push(old[i]); g.setIndex(I); return g;
+  const old = g.index!.array;
+  const fins = BODIES[id].fins.reduce((n, f) => n + (f.pair ? 2 : 1), 0);
+  const t = 155 * 64 * 6;
+  const end = t + fins * 4800;
+  if (old.length < end || g.getAttribute("position").count < 156 * 65 + fins * 861) return g;
+  const I: number[] = [];
+  const grid = (o: number, rows: number, cols: number, dr: (i: number) => number, start: number) => {
+    const flip = old[start + 1] === o + 1;
+    for (let i = 0; i < rows; ) {
+      const q = Math.min(dr(i), rows - i);
+      for (let j = 0; j < cols; j += 2) {
+        const a = o + i * (cols + 1) + j;
+        const b = a + q * (cols + 1);
+        if (flip) I.push(a, a + 2, b, b, a + 2, b + 2);
+        else I.push(a, b, a + 2, b, b + 2, a + 2);
+      }
+      i += q;
+    }
+  };
+  grid(0, 155, 64, (i) => (i < 48 ? 1 : 2), 0);
+  for (let f = 0; f < fins; f++) grid(156 * 65 + f * 861, 40, 20, () => 2, t + f * 4800);
+  for (let i = end; i < old.length; i++) I.push(old[i]);
+  g.setIndex(I);
+  return g;
 }

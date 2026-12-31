@@ -1,6 +1,7 @@
-import * as THREE from 'three';
+import * as THREE from "three";
 
-const plain = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); plain.needsUpdate = true;
+const plain = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
+plain.needsUpdate = true;
 /**
  * One set of uniforms describes the water. Every animal is patched with it, so haze, colour loss and ripple light
  * agree across a scene. It starts as perfectly clear water; a scene with water of its own sets the values.
@@ -8,29 +9,32 @@ const plain = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
 export const water = {
   uTime: { value: 0 },
   uCaustics: { value: plain as THREE.Texture | null },
-  uShallow: { value: new THREE.Color(.7, .85, .95) },   // water colour looking up
-  uDeep: { value: new THREE.Color(.1, .25, .35) },      // water colour looking down or far away
+  uShallow: { value: new THREE.Color(0.7, 0.85, 0.95) }, // water colour looking up
+  uDeep: { value: new THREE.Color(0.1, 0.25, 0.35) }, // water colour looking down or far away
   uSunDir: { value: new THREE.Vector3(0.2, 1, 0.25).normalize() },
   uSunCol: { value: new THREE.Color(1, 1, 1) },
   uDensity: { value: 0 },
   uAbsorb: { value: new THREE.Vector3() },
   uSurfaceY: { value: 1e4 },
-  /** Streams of air: x, z, how far they stir the water, how strongly. Plants near them sway. */ uAir: { value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)) },
-  uGlassZ: { value: 1e4 },                   // the window of a big tank; everything nearer than this is dry
+  /** Streams of air: x, z, how far they stir the water, how strongly. Plants near them sway. */
+  uAir: {
+    value: Array.from({ length: 6 }, () => new THREE.Vector4(0, 0, 1, 0)),
+  },
+  uGlassZ: { value: 1e4 }, // the window of a big tank; everything nearer than this is dry
   uCausticStrength: { value: 0 },
   uCausticScale: { value: 0.11 },
   uCurrent: { value: 1 },
-  uGlow: { value: 0 },                       // coral fluorescence, for night and blue light
-  uRain: { value: 0 },                       // rain on the open water, 0 to 1
-  uNight: { value: 0 },                      // how far the night has come, 0 to 1: butterflies stay away
-  uFine: { value: 0 },                       // a finer look: skin that hardly shines under water
-  uPane: { value: 0 },                       // rain on the windows of a room, 0 to 1
+  uGlow: { value: 0 }, // coral fluorescence, for night and blue light
+  uRain: { value: 0 }, // rain on the open water, 0 to 1
+  uNight: { value: 0 }, // how far the night has come, 0 to 1: butterflies stay away
+  uFine: { value: 0 }, // a finer look: skin that hardly shines under water
+  uPane: { value: 0 }, // rain on the windows of a room, 0 to 1
 };
 
 /** For plants: `airSway(xz)` is how the nearest streams of air push them, in their own units. */
-export const AIR_GLSL = /* glsl */`uniform vec4 uAir[6]; vec2 airSway(vec2 p){ vec2 s = vec2(0.); for (int i = 0; i < 6; i++) { vec2 d = p-uAir[i].xy; float k = uAir[i].w*exp(-dot(d,d)/(uAir[i].z*uAir[i].z)); if (k > .01) s += k*(d/uAir[i].z*.6 + .4*vec2(sin(uTime*3.1+p.x*2.+p.y), cos(uTime*2.6+p.y*2.))); } return s; }`;
+export const AIR_GLSL = /* glsl */ `uniform vec4 uAir[6]; vec2 airSway(vec2 p){ vec2 s = vec2(0.); for (int i = 0; i < 6; i++) { vec2 d = p-uAir[i].xy; float k = uAir[i].w*exp(-dot(d,d)/(uAir[i].z*uAir[i].z)); if (k > .01) s += k*(d/uAir[i].z*.6 + .4*vec2(sin(uTime*3.1+p.x*2.+p.y), cos(uTime*2.6+p.y*2.))); } return s; }`;
 
-let shader = /* glsl */`
+let shader = /* glsl */ `
 uniform float uTime, uDensity, uSurfaceY, uGlassZ, uCausticStrength, uCausticScale, uCurrent, uGlow, uRain, uFine;
 uniform vec3 uShallow, uDeep, uSunDir, uSunCol, uAbsorb;
 uniform sampler2D uCaustics;
@@ -65,51 +69,71 @@ export const waterGlsl = () => shader;
 
 export interface PatchOptions {
   /** GLSL inserted in the vertex shader after `transformed` is ready. */
-  vertexHead?: string; vertex?: string; normalVertex?: string;
-  fragmentHead?: string; color?: string; normal?: string; emissive?: string; alpha?: string;
-  uniforms?: Record<string, THREE.IUniform>; key: string;
+  vertexHead?: string;
+  vertex?: string;
+  normalVertex?: string;
+  fragmentHead?: string;
+  color?: string;
+  normal?: string;
+  emissive?: string;
+  alpha?: string;
+  uniforms?: Record<string, THREE.IUniform>;
+  key: string;
 }
 
 type Patch = <T extends THREE.Material>(mat: T, o: PatchOptions) => T;
 let lent: Patch | null = null;
 /** For a scene that already has water of its own: the animals then use its shader code and its way to patch materials. The numbers stay in `water`, so add yours there. Call it before the first animal is made. */
-export function lendWater(o: { glsl: string; patch: Patch }) { shader = o.glsl; lent = o.patch; }
+export function lendWater(o: { glsl: string; patch: Patch }) {
+  shader = o.glsl;
+  lent = o.patch;
+}
 
 /** Adds water, caustics and optional custom GLSL to any built-in lit material. */
 export function patch<T extends THREE.Material>(mat: T, o: PatchOptions): T {
   if (lent) return lent(mat, o);
   const lit = (mat as unknown as THREE.MeshStandardMaterial).isMeshStandardMaterial;
-  mat.onBeforeCompile = s => {
+  mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, water, o.uniforms);
     s.vertexShader = s.vertexShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vWP; uniform float uTime, uCurrent;\n${o.vertexHead ?? ''}`)
-      .replace('#include <beginnormal_vertex>', `#include <beginnormal_vertex>\n${o.normalVertex ?? ''}`)
-      .replace('#include <begin_vertex>', `#include <begin_vertex>\n${o.vertex ?? ''}`)
-      .replace('#include <project_vertex>', `#include <project_vertex>
+      .replace("#include <common>", `#include <common>\nvarying vec3 vWP; uniform float uTime, uCurrent;\n${o.vertexHead ?? ""}`)
+      .replace("#include <beginnormal_vertex>", `#include <beginnormal_vertex>\n${o.normalVertex ?? ""}`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${o.vertex ?? ""}`)
+      .replace(
+        "#include <project_vertex>",
+        `#include <project_vertex>
         { vec4 wp4 = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           wp4 = instanceMatrix * wp4;
         #endif
-        vWP = (modelMatrix * wp4).xyz; }`);
+        vWP = (modelMatrix * wp4).xyz; }`,
+      );
     s.fragmentShader = s.fragmentShader
-      .replace('#include <common>', `#include <common>\nvarying vec3 vWP;\n${shader}\n${o.fragmentHead ?? ''}`)
-      .replace('#include <map_fragment>', `#include <map_fragment>\n${o.color ?? ''}`)
-      .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${o.normal ?? ''}`)
-      .replace('#include <alphatest_fragment>', `${o.alpha ?? ''}\n#include <alphatest_fragment>`)
-      .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>\n${o.emissive ?? ''}`);
+      .replace("#include <common>", `#include <common>\nvarying vec3 vWP;\n${shader}\n${o.fragmentHead ?? ""}`)
+      .replace("#include <map_fragment>", `#include <map_fragment>\n${o.color ?? ""}`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${o.normal ?? ""}`)
+      .replace("#include <alphatest_fragment>", `${o.alpha ?? ""}\n#include <alphatest_fragment>`)
+      .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>\n${o.emissive ?? ""}`);
     if (lit) {
       s.fragmentShader = s.fragmentShader
-        .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
+        .replace(
+          "#include <lights_fragment_end>",
+          `#include <lights_fragment_end>
           { float cz = causticAt(vWP, 0.0); reflectedLight.directDiffuse *= cz; reflectedLight.directSpecular *= cz;
             if(uFine > .5 && vWP.y < uSurfaceY && vWP.z < uGlassZ){ float gz = smoothstep(.02, .40, dot(normal, normalize(vViewPosition))); reflectedLight.directSpecular *= .55*gz; reflectedLight.indirectSpecular *= .5*(.25 + .75*gz);
             #ifdef USE_CLEARCOAT
               clearcoatSpecularDirect *= .5*gz; clearcoatSpecularIndirect *= .4*gz;
             #endif
-            } }`)
-        .replace('#include <opaque_fragment>', `#include <opaque_fragment>\n gl_FragColor.rgb = applyWater(gl_FragColor.rgb, vWP, cameraPosition);`)
-        .replace('#include <fog_fragment>', '');
+            } }`,
+        )
+        .replace(
+          "#include <opaque_fragment>",
+          `#include <opaque_fragment>\n gl_FragColor.rgb = applyWater(gl_FragColor.rgb, vWP, cameraPosition);`,
+        )
+        .replace("#include <fog_fragment>", "");
     }
   };
-  mat.customProgramCacheKey = () => o.key; if (/uTime|uCurrent/.test(o.vertex ?? '')) mat.userData.soft = true; // it sways, so animals may brush through it
+  mat.customProgramCacheKey = () => o.key;
+  if (/uTime|uCurrent/.test(o.vertex ?? "")) mat.userData.soft = true; // it sways, so animals may brush through it
   return mat;
 }

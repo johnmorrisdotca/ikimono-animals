@@ -4,7 +4,7 @@
   "files": { "includes": ["**", "!**/*.data.ts", "!data/*.json", "!assets"] },
   "overrides": [
     {
-      "includes": ["src/animals/**", "src/engine/**"],
+      "includes": ["src/**"],
       "linter": {
         "rules": {
           "suspicious": { "noAssignInExpressions": "off", "useIterableCallbackReturn": "off", "noUnusedExpressions": "off", "noApproximativeNumericConstant": "off" },

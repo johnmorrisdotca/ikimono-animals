@@ -1,9 +1,170 @@
-import { jelly } from './jelly.ts';
+import { jelly } from "./jelly.ts";
 
-jelly({ id: 'moonjelly', name: 'Moon jelly', latin: 'Aurelia aurita', cm: 26, temp: [6, 31], zone: [.2, .95] }, { kind: 0, high: .30, round: .92, squeeze: .75, reach: 1.1, body: .26, tentacles: { n: 150, len: .30, width: .0022, seg: 5 }, arms: { n: 4, len: .62, width: .040, seg: 26 }, skin: '#cfdcf2', mark: '#e79ad0', limb: '#dbe6fa', arm: '#eef0fb', beat: 2.3 });
-jelly({ id: 'seanettle', name: 'Pacific sea nettle', latin: 'Chrysaora fuscescens', cm: 30, temp: [8, 20], zone: [.35, .95], diet: 'meat', temper: 'predator', most: 24 }, { kind: 1, high: .62, round: .72, squeeze: .62, reach: 4.2, body: .75, tentacles: { n: 24, len: 3.6, width: .0065, seg: 44 }, arms: { n: 4, len: 3.2, width: .070, seg: 90 }, skin: '#f0a04a', mark: '#a8380c', limb: '#a03010', arm: '#ffd9a8', beat: 2.9 });
-jelly({ id: 'lionsmane', name: "Lion's mane jellyfish", latin: 'Cyanea capillata', cm: 52, temp: [-1, 19], zone: [.55, .95], diet: 'meat', temper: 'predator', most: 6 }, { kind: 2, high: .36, round: .85, squeeze: .7, reach: 3.2, body: .75, tentacles: { n: 200, len: 2.9, width: .0032, seg: 22, group: 8 }, arms: { n: 6, len: 1.3, width: .085, seg: 44 }, skin: '#f2a860', mark: '#8c2410', limb: '#e08a45', arm: '#c04a20', beat: 4.2 });
-jelly({ id: 'combjelly', name: 'Comb jelly', latin: 'Pleurobrachia bachei', cm: 9, temp: [4, 22], zone: [.15, .9], diet: 'meat', group: 'Jellyfish' }, { kind: 6, high: .5, round: 1, squeeze: 0, reach: 4, body: .16, tentacles: { n: 2, len: 3.6, width: .006, seg: 36 }, arms: { n: 0, len: 0, width: 0, seg: 1 }, skin: '#c4d8ee', mark: '#e8d8f0', limb: '#e8eefc', arm: '#ffffff', beat: 9, rings: [96, 26] });
-jelly({ id: 'crownjelly', name: 'Crown jelly', latin: 'Atolla wyvillei', cm: 12, temp: [1, 10], zone: [.35, .9], diet: 'meat' }, { kind: 3, high: .40, round: .8, squeeze: .6, reach: 3, body: 1.1, tentacles: { n: 22, len: 1.9, width: .007, seg: 24 }, arms: { n: 4, len: .4, width: .05, seg: 14 }, skin: '#d23a2a', mark: '#5c0610', limb: '#c84a3a', arm: '#8c1a18', beat: 3 });
-jelly({ id: 'goldenjelly', name: 'Golden jelly', latin: 'Mastigias papua etpisoni', cm: 13, temp: [26, 32], zone: [.2, .98], most: 300 }, { kind: 4, high: .50, round: .78, squeeze: .6, reach: 1.2, body: 1.5, tentacles: { n: 0, len: 0, width: 0, seg: 1 }, arms: { n: 8, len: .80, width: .150, seg: 9 }, skin: '#d08a34', mark: '#fff0c4', limb: '#d9a050', arm: '#c98a3c', beat: 1.25, rings: [28, 8] });
-jelly({ id: 'manowar', name: "Portuguese man o' war", latin: 'Physalia physalis', cm: 26, temp: [18, 30], zone: [1, 1], diet: 'meat', temper: 'predator', most: 12 }, { kind: 5, high: .3, round: 1, squeeze: 0, reach: 7.5, body: .62, tentacles: { n: 90, len: 6.8, width: .0052, seg: 70 }, arms: { n: 0, len: 0, width: 0, seg: 1 }, skin: '#8fb4f0', mark: '#e04fb0', limb: '#2f4fd0', arm: '#4a50c0', beat: 6, rings: [56, 40] });
+jelly(
+  { id: "moonjelly", name: "Moon jelly", latin: "Aurelia aurita", cm: 26, temp: [6, 31], zone: [0.2, 0.95] },
+  {
+    kind: 0,
+    high: 0.3,
+    round: 0.92,
+    squeeze: 0.75,
+    reach: 1.1,
+    body: 0.26,
+    tentacles: { n: 150, len: 0.3, width: 0.0022, seg: 5 },
+    arms: { n: 4, len: 0.62, width: 0.04, seg: 26 },
+    skin: "#cfdcf2",
+    mark: "#e79ad0",
+    limb: "#dbe6fa",
+    arm: "#eef0fb",
+    beat: 2.3,
+  },
+);
+jelly(
+  {
+    id: "seanettle",
+    name: "Pacific sea nettle",
+    latin: "Chrysaora fuscescens",
+    cm: 30,
+    temp: [8, 20],
+    zone: [0.35, 0.95],
+    diet: "meat",
+    temper: "predator",
+    most: 24,
+  },
+  {
+    kind: 1,
+    high: 0.62,
+    round: 0.72,
+    squeeze: 0.62,
+    reach: 4.2,
+    body: 0.75,
+    tentacles: { n: 24, len: 3.6, width: 0.0065, seg: 44 },
+    arms: { n: 4, len: 3.2, width: 0.07, seg: 90 },
+    skin: "#f0a04a",
+    mark: "#a8380c",
+    limb: "#a03010",
+    arm: "#ffd9a8",
+    beat: 2.9,
+  },
+);
+jelly(
+  {
+    id: "lionsmane",
+    name: "Lion's mane jellyfish",
+    latin: "Cyanea capillata",
+    cm: 52,
+    temp: [-1, 19],
+    zone: [0.55, 0.95],
+    diet: "meat",
+    temper: "predator",
+    most: 6,
+  },
+  {
+    kind: 2,
+    high: 0.36,
+    round: 0.85,
+    squeeze: 0.7,
+    reach: 3.2,
+    body: 0.75,
+    tentacles: { n: 200, len: 2.9, width: 0.0032, seg: 22, group: 8 },
+    arms: { n: 6, len: 1.3, width: 0.085, seg: 44 },
+    skin: "#f2a860",
+    mark: "#8c2410",
+    limb: "#e08a45",
+    arm: "#c04a20",
+    beat: 4.2,
+  },
+);
+jelly(
+  {
+    id: "combjelly",
+    name: "Comb jelly",
+    latin: "Pleurobrachia bachei",
+    cm: 9,
+    temp: [4, 22],
+    zone: [0.15, 0.9],
+    diet: "meat",
+    group: "Jellyfish",
+  },
+  {
+    kind: 6,
+    high: 0.5,
+    round: 1,
+    squeeze: 0,
+    reach: 4,
+    body: 0.16,
+    tentacles: { n: 2, len: 3.6, width: 0.006, seg: 36 },
+    arms: { n: 0, len: 0, width: 0, seg: 1 },
+    skin: "#c4d8ee",
+    mark: "#e8d8f0",
+    limb: "#e8eefc",
+    arm: "#ffffff",
+    beat: 9,
+    rings: [96, 26],
+  },
+);
+jelly(
+  { id: "crownjelly", name: "Crown jelly", latin: "Atolla wyvillei", cm: 12, temp: [1, 10], zone: [0.35, 0.9], diet: "meat" },
+  {
+    kind: 3,
+    high: 0.4,
+    round: 0.8,
+    squeeze: 0.6,
+    reach: 3,
+    body: 1.1,
+    tentacles: { n: 22, len: 1.9, width: 0.007, seg: 24 },
+    arms: { n: 4, len: 0.4, width: 0.05, seg: 14 },
+    skin: "#d23a2a",
+    mark: "#5c0610",
+    limb: "#c84a3a",
+    arm: "#8c1a18",
+    beat: 3,
+  },
+);
+jelly(
+  { id: "goldenjelly", name: "Golden jelly", latin: "Mastigias papua etpisoni", cm: 13, temp: [26, 32], zone: [0.2, 0.98], most: 300 },
+  {
+    kind: 4,
+    high: 0.5,
+    round: 0.78,
+    squeeze: 0.6,
+    reach: 1.2,
+    body: 1.5,
+    tentacles: { n: 0, len: 0, width: 0, seg: 1 },
+    arms: { n: 8, len: 0.8, width: 0.15, seg: 9 },
+    skin: "#d08a34",
+    mark: "#fff0c4",
+    limb: "#d9a050",
+    arm: "#c98a3c",
+    beat: 1.25,
+    rings: [28, 8],
+  },
+);
+jelly(
+  {
+    id: "manowar",
+    name: "Portuguese man o' war",
+    latin: "Physalia physalis",
+    cm: 26,
+    temp: [18, 30],
+    zone: [1, 1],
+    diet: "meat",
+    temper: "predator",
+    most: 12,
+  },
+  {
+    kind: 5,
+    high: 0.3,
+    round: 1,
+    squeeze: 0,
+    reach: 7.5,
+    body: 0.62,
+    tentacles: { n: 90, len: 6.8, width: 0.0052, seg: 70 },
+    arms: { n: 0, len: 0, width: 0, seg: 1 },
+    skin: "#8fb4f0",
+    mark: "#e04fb0",
+    limb: "#2f4fd0",
+    arm: "#4a50c0",
+    beat: 6,
+    rings: [56, 40],
+  },
+);

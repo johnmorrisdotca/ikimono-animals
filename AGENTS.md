@@ -57,4 +57,4 @@ Living 3D animals for three.js. `CONTRIBUTING.md` holds the rules of the code an
 - **Used by the aquarium.** `suizokukan-aquarium` keeps the scenes; every animal, its swimming, its pictures, its credits and its facts are here. An animal's id is permanent, because scenes name it.
 - **A blank is fine, a wrong fact is worse.** Every figure and every Japanese name has the page it was read on, or stays out.
 - **Generated files:** `src/catalogue.data.ts` and `CREDITS.md`, by `pnpm catalogue`, from `src/animals/` and `data/`.
-- **Dense lines in `src/animals` and `src/engine`** came with the animals from the aquarium. Leave the layout alone, so that a fix there can still be carried over line by line.
+- **Layout.** One statement on a line, 140 columns, and at most 500 lines in a file of `src/`. A file that grows past that is split by what it draws.

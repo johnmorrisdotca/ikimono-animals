@@ -1,69 +1,257 @@
-import * as THREE from 'three';
-import { NOISE, patch } from '../engine/index.ts';
+import * as THREE from "three";
+import { NOISE, patch } from "../engine/index.ts";
+import type { Bird, C3 } from "./birds.ts";
+export { type Bird, BIRDS } from "./birds.ts";
 
-/** Birds, sculpted from a few measures. One unit long from beak to tail, facing +x, with the wings along z. */
-type C3 = string;
-export interface Bird {
-  cm: number; /** wing tip to wing tip, in body lengths */ span: number; /** width of the wing at the shoulder */ chord: number; /** 0 rounded wing, 1 long and pointed */ point: number;
-  back: C3; belly: C3; head: C3; tip: C3; /** where the dark wing tip starts */ tipAt?: number; under?: C3; beak: [length: number, thickness: number, color: C3, hook?: number]; fat?: number; neck?: number; /** 0 square tail, 1 deep fork, -1 wedge */ fork?: number; tail?: number; tailColor?: C3;
-  legs?: [length: number, color: C3]; /** legs held out behind in flight */ trail?: boolean; /** beats a second */ beat: number; /** how much of the time it glides */ glide: number; crest?: boolean; pouch?: C3; cap?: C3;
-}
-export const BIRDS: Record<string, Bird> = {
-  gull: { cm: 60, span: 2.25, chord: .30, point: .75, back: '#8f9aa5', belly: '#f4f4f0', head: '#f7f7f4', tip: '#15171a', tipAt: .78, beak: [.085, .016, '#e8b12c', .3], legs: [.20, '#e0a58c'], beat: 2.6, glide: .55 },
-  tern: { cm: 36, span: 2.35, chord: .21, point: 1, back: '#b4bdc6', belly: '#f8f8f6', head: '#f8f8f6', cap: '#141416', tip: '#5b636c', tipAt: .82, beak: [.12, .011, '#d8432c'], fork: 1, tail: .34, legs: [.08, '#d8432c'], beat: 3.4, glide: .25 },
-  frigate: { cm: 100, span: 2.35, chord: .27, point: 1, back: '#15161a', belly: '#1b1c20', head: '#141418', tip: '#0d0d10', beak: [.125, .012, '#8b8f94', 1], fork: 1, tail: .46, pouch: '#c8261c', beat: 1.4, glide: .92 },
-  booby: { cm: 80, span: 1.95, chord: .25, point: .9, back: '#5b4a3c', belly: '#f3f0e8', head: '#c9bba6', tip: '#3a2f28', tipAt: .3, beak: [.12, .022, '#7d9bb0'], fork: -1, legs: [.14, '#36a6d8'], beat: 2.4, glide: .5 },
-  northerngannet: { cm: 92, span: 1.95, chord: .23, point: 1, back: '#f6f5f0', belly: '#f8f7f3', head: '#e8c67c', tip: '#141416', tipAt: .72, beak: [.11, .020, '#a9bccb'], fork: -1, beat: 2.3, glide: .5 },
-  albatross: { cm: 115, span: 2.85, chord: .20, point: .95, back: '#f3f3ef', belly: '#f8f8f5', head: '#f8f8f5', tip: '#17181b', tipAt: .42, under: '#f2f2ee', beak: [.12, .022, '#e6b59a', .7], fat: 1.1, tail: .16, legs: [.16, '#c9b8b8'], beat: 1.1, glide: .96 },
-  skua: { cm: 58, span: 2.2, chord: .31, point: .6, back: '#5a4636', belly: '#75604c', head: '#4d3c30', tip: '#2b221c', beak: [.08, .018, '#222', .8], fat: 1.15, legs: [.18, '#26221f'], beat: 2.5, glide: .4 },
-  petrel: { cm: 40, span: 2.2, chord: .25, point: .8, back: '#25292e', belly: '#f2f3f1', head: '#1c2024', tip: '#17191d', under: '#e8e9e6', beak: [.06, .014, '#1c1c1e', .6], beat: 3, glide: .6 },
-  pelican: { cm: 130, span: 1.75, chord: .34, point: .35, back: '#7c7466', belly: '#5e564b', head: '#ece6d2', tip: '#2b2825', tipAt: .6, beak: [.24, .022, '#a79a78', .3], pouch: '#8a7a58', neck: .5, fat: 1.15, legs: [.14, '#4a4640'], tail: .13, beat: 1.4, glide: .65 },
-  egret: { cm: 62, span: 1.65, chord: .34, point: .1, back: '#fbfbf8', belly: '#fbfbf8', head: '#fbfbf8', tip: '#f4f4f0', beak: [.14, .012, '#22201c'], neck: 1, trail: true, fat: .75, legs: [.42, '#26241f'], tail: .12, beat: 2, glide: .3 },
-  heron: { cm: 95, span: 1.85, chord: .36, point: .1, back: '#8e99a5', belly: '#d9dcdd', head: '#f2f2f0', cap: '#1d1f24', tip: '#2c3138', tipAt: .5, beak: [.14, .014, '#dca53a'], neck: 1, trail: true, fat: .75, legs: [.44, '#9a8a5a'], tail: .12, beat: 1.7, glide: .3, crest: true },
-  ibis: { cm: 60, span: 1.65, chord: .30, point: .2, back: '#e0301c', belly: '#e83a22', head: '#e8412a', tip: '#1a1010', tipAt: .88, beak: [.24, .010, '#4a2a26', .9], neck: .7, trail: true, fat: .85, legs: [.32, '#e58a80'], tail: .14, beat: 2.6, glide: .35 },
-  crane: { cm: 140, span: 1.7, chord: .32, point: .1, back: '#f6f6f3', belly: '#f6f6f3', head: '#1c1d20', cap: '#c22a20', tip: '#17181b', tipAt: .62, beak: [.12, .012, '#8a8a72'], neck: 1.2, trail: true, fat: .85, legs: [.5, '#24252a'], tail: .12, beat: 1.5, glide: .4 },
-  kite: { cm: 60, span: 2.45, chord: .32, point: .25, back: '#5a3d28', belly: '#6d4c33', head: '#8a6c50', tip: '#1c1512', tipAt: .72, beak: [.045, .018, '#2a2a2c', 1], fork: .35, tail: .30, legs: [.10, '#d8b23c'], beat: 1.8, glide: .9 },
-  crow: { cm: 48, span: 1.95, chord: .36, point: .2, back: '#16171b', belly: '#1a1b20', head: '#131418', tip: '#0e0f12', beak: [.10, .020, '#17171a', .3], legs: [.18, '#141416'], beat: 2.6, glide: .3 },
-  swallow: { cm: 18, span: 1.75, chord: .24, point: 1, back: '#1d2c4a', belly: '#efe4d2', head: '#1d2c4a', tip: '#12151d', beak: [.035, .012, '#18181a'], fork: 1, tail: .36, fat: .9, beat: 6, glide: .4 },
-  cormorant: { cm: 85, span: 1.55, chord: .28, point: .4, back: '#1b1d1c', belly: '#1f211f', head: '#17191a', tip: '#0f1110', beak: [.10, .013, '#7c7c70', 1], neck: .8, pouch: '#d8a53a', legs: [.13, '#141414'], tail: .22, fork: -1, beat: 3.2, glide: .15 },
-  plover: { cm: 16, span: 2.0, chord: .28, point: .8, back: '#b39a78', belly: '#fbfaf6', head: '#c5ad8a', tip: '#4c4338', beak: [.09, .014, '#1c1b1a'], fat: 1.25, legs: [.24, '#2a2826'], beat: 6, glide: .1 },
-  duck: { cm: 56, span: 1.6, chord: .24, point: .6, back: '#8c8071', belly: '#cfc9bd', head: '#0f5a3c', tip: '#4a453e', beak: [.10, .020, '#d8b636'], fat: 1.3, neck: .35, legs: [.12, '#e07a2c'], beat: 5, glide: .1 },
-  swan: { cm: 150, span: 1.5, chord: .30, point: .4, back: '#fbfaf5', belly: '#fbfaf5', head: '#fbfaf5', tip: '#fbfaf5', beak: [.08, .016, '#e07a2c'], fat: 1.2, neck: 1.3, legs: [.12, '#1c1c1c'], beat: 2.2, glide: .1 },
-  macaw: { cm: 90, span: 1.2, chord: .25, point: .5, back: '#19307c', belly: '#1b3488', head: '#182e78', tip: '#101f58', beak: [.05, .035, '#1b1b1d', 1], tail: .55, fork: -1, legs: [.08, '#2a2a2c'], beat: 3.2, glide: .15 },
-};
 type V3 = [number, number, number];
-class Net { P: number[] = []; C: number[] = []; W: number[] = []; I: number[] = []; c = new THREE.Color();
-  v(p: V3, col: THREE.Color | string, w = 0, side = 0) { this.c.set(col); this.P.push(...p); this.C.push(this.c.r, this.c.g, this.c.b); this.W.push(w, side); return this.P.length / 3 - 1; }
-  grid(b: number, n: number, m: number) { for (let i = 0; i < n - 1; i++) for (let j = 0; j < m - 1; j++) { const a = b + i * m + j; this.I.push(a, a + m, a + 1, a + 1, a + m, a + m + 1); } }
+class Net {
+  P: number[] = [];
+  C: number[] = [];
+  W: number[] = [];
+  I: number[] = [];
+  c = new THREE.Color();
+  v(p: V3, col: THREE.Color | string, w = 0, side = 0) {
+    this.c.set(col);
+    this.P.push(...p);
+    this.C.push(this.c.r, this.c.g, this.c.b);
+    this.W.push(w, side);
+    return this.P.length / 3 - 1;
+  }
+  grid(b: number, n: number, m: number) {
+    for (let i = 0; i < n - 1; i++)
+      for (let j = 0; j < m - 1; j++) {
+        const a = b + i * m + j;
+        this.I.push(a, a + m, a + 1, a + 1, a + m, a + m + 1);
+      }
+  }
   /** A tube through rings: centre, half height, half width, colour above, colour below. */
-  tube(R: { c: V3; h: number; w: number; top: C3; low: C3 }[], m = 14) { const b = this.P.length / 3, a = new THREE.Color(), q = new THREE.Color(); for (const r of R) for (let j = 0; j < m; j++) { const t = j / (m - 1) * Math.PI * 2, y = Math.cos(t), z = Math.sin(t); a.set(r.low).lerp(q.set(r.top), THREE.MathUtils.smoothstep(y, -.25, .25)); this.v([r.c[0], r.c[1] + y * r.h, r.c[2] + z * r.w], a.clone()); } this.grid(b, R.length, m); }
-  geometry() { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); g.setAttribute('aWing', new THREE.Float32BufferAttribute(this.W, 2)); g.setIndex(this.I); g.computeVertexNormals(); return g; }
+  tube(R: { c: V3; h: number; w: number; top: C3; low: C3 }[], m = 14) {
+    const b = this.P.length / 3;
+    const a = new THREE.Color();
+    const q = new THREE.Color();
+    for (const r of R)
+      for (let j = 0; j < m; j++) {
+        const t = (j / (m - 1)) * Math.PI * 2;
+        const y = Math.cos(t);
+        const z = Math.sin(t);
+        a.set(r.low).lerp(q.set(r.top), THREE.MathUtils.smoothstep(y, -0.25, 0.25));
+        this.v([r.c[0], r.c[1] + y * r.h, r.c[2] + z * r.w], a.clone());
+      }
+    this.grid(b, R.length, m);
+  }
+  geometry() {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute("position", new THREE.Float32BufferAttribute(this.P, 3));
+    g.setAttribute("color", new THREE.Float32BufferAttribute(this.C, 3));
+    g.setAttribute("aWing", new THREE.Float32BufferAttribute(this.W, 2));
+    g.setIndex(this.I);
+    g.computeVertexNormals();
+    return g;
+  }
 }
 export function birdGeometry(b: Bird, stand: boolean) {
-  const n = new Net(), f = .098 * (b.fat ?? 1), long = b.neck ?? 0, tail = b.tail ?? .2, cap = b.cap ?? b.head, up = stand ? long * .42 + .07 : long > .9 && !b.trail ? 0 : .02, hx = stand ? .30 + (long > .5 ? .02 : .06) : .36 + (b.trail ? -.03 : long * .08);
+  const n = new Net();
+  const f = 0.098 * (b.fat ?? 1);
+  const long = b.neck ?? 0;
+  const tail = b.tail ?? 0.2;
+  const cap = b.cap ?? b.head;
+  const up = stand ? long * 0.42 + 0.07 : long > 0.9 && !b.trail ? 0 : 0.02;
+  const hx = stand ? 0.3 + (long > 0.5 ? 0.02 : 0.06) : 0.36 + (b.trail ? -0.03 : long * 0.08);
   // body from tail to breast
-  const mid = b.trail ? .05 : 0, R = [[-.5 + tail * .8, .012, .3], [-.30, f * .45, .55], [-.18, f * .82, .85], [-.02, f, 1], [.12, f * .98, 1], [.22, f * .72, .8]].map(([x, h, w]) => ({ c: [x + mid, stand ? .02 + x * .28 : 0, 0] as V3, h, w: h * (.7 + .3 * w), top: b.back, low: b.belly }));
-  const last = R[R.length - 1].c, H: V3 = [hx, (stand ? last[1] : 0) + up, 0], hr = (.052 + .008 * (b.fat ?? 1)) * (long > .9 ? .62 : 1), N = long > .3 ? 7 : 2; for (let i = 1; i <= N; i++) { const u = i / (N + 1), s = Math.sin(u * Math.PI), S = stand && long > .3 ? Math.sin(u * Math.PI * 2) * .07 * long : 0; R.push({ c: [last[0] + (H[0] - last[0]) * u + S - (b.trail && !stand ? s * .02 : 0), last[1] + (H[1] - last[1]) * u - (b.trail && !stand ? s * .09 : 0), 0], h: THREE.MathUtils.lerp(f * .6, hr * (long > .3 ? .62 : .95), Math.min(1, u * (long > .3 ? 2.2 : 1))), w: THREE.MathUtils.lerp(f * .55, hr * (long > .3 ? .6 : .9), Math.min(1, u * (long > .3 ? 2.2 : 1))), top: u > .5 ? b.head : b.back, low: u > .5 ? b.head : b.belly }); }
-  R.push({ c: H, h: hr, w: hr * .85, top: cap, low: b.head }, { c: [H[0] + hr * .7, H[1] + .002, 0], h: hr * .88, w: hr * .72, top: cap, low: b.head }, { c: [H[0] + hr * 1.35, H[1] - hr * .1, 0], h: hr * .42, w: hr * .38, top: b.head, low: b.head }); n.tube(R);
-  const [bl, bt, bc, hook = 0] = b.beak, bx = H[0] + hr * 1.2, by = H[1] - hr * .12; n.tube([0, .35, .7, .92, 1].map((u, i) => ({ c: [bx + bl * u, by - hook * bl * .22 * u * u, 0] as V3, h: bt * [1, .8, .6, .5, .08][i], w: bt * [.8, .6, .42, .3, .05][i], top: bc, low: b.pouch ?? bc })), 8);
-  if (b.pouch) n.tube([0, .3, .7, 1].map((u, i) => ({ c: [bx - hr * .6 + (bl + hr * .3) * u * .9, by - bt * [.5, 1.6, 1.1, .5][i], 0] as V3, h: bt * [.6, 1.5, .9, .1][i], w: bt * [.5, .9, .6, .1][i], top: b.pouch!, low: b.pouch! })), 8);
-  for (const s of [1, -1]) n.tube([[-.006, .001], [-.004, .006], [0, .0085], [.004, .006], [.006, .001]].map(([z, r]) => ({ c: [H[0] + hr * .55, H[1] + hr * .28, s * (hr * .70 + z)] as V3, h: r, w: .0001, top: '#0a0a0a', low: '#0a0a0a' })), 8);
-  if (b.crest) { const i = n.v([H[0] - .01, H[1] + hr * .7, 0], cap), j = n.v([H[0] - .16, H[1] + hr * .4, .004], cap), k = n.v([H[0] - .01, H[1] + hr * .3, 0], cap); n.I.push(i, j, k); }
+  const mid = b.trail ? 0.05 : 0;
+  const R = [
+    [-0.5 + tail * 0.8, 0.012, 0.3],
+    [-0.3, f * 0.45, 0.55],
+    [-0.18, f * 0.82, 0.85],
+    [-0.02, f, 1],
+    [0.12, f * 0.98, 1],
+    [0.22, f * 0.72, 0.8],
+  ].map(([x, h, w]) => ({ c: [x + mid, stand ? 0.02 + x * 0.28 : 0, 0] as V3, h, w: h * (0.7 + 0.3 * w), top: b.back, low: b.belly }));
+  const last = R[R.length - 1].c;
+  const H: V3 = [hx, (stand ? last[1] : 0) + up, 0];
+  const hr = (0.052 + 0.008 * (b.fat ?? 1)) * (long > 0.9 ? 0.62 : 1);
+  const N = long > 0.3 ? 7 : 2;
+  for (let i = 1; i <= N; i++) {
+    const u = i / (N + 1);
+    const s = Math.sin(u * Math.PI);
+    const S = stand && long > 0.3 ? Math.sin(u * Math.PI * 2) * 0.07 * long : 0;
+    R.push({
+      c: [
+        last[0] + (H[0] - last[0]) * u + S - (b.trail && !stand ? s * 0.02 : 0),
+        last[1] + (H[1] - last[1]) * u - (b.trail && !stand ? s * 0.09 : 0),
+        0,
+      ],
+      h: THREE.MathUtils.lerp(f * 0.6, hr * (long > 0.3 ? 0.62 : 0.95), Math.min(1, u * (long > 0.3 ? 2.2 : 1))),
+      w: THREE.MathUtils.lerp(f * 0.55, hr * (long > 0.3 ? 0.6 : 0.9), Math.min(1, u * (long > 0.3 ? 2.2 : 1))),
+      top: u > 0.5 ? b.head : b.back,
+      low: u > 0.5 ? b.head : b.belly,
+    });
+  }
+  R.push(
+    { c: H, h: hr, w: hr * 0.85, top: cap, low: b.head },
+    { c: [H[0] + hr * 0.7, H[1] + 0.002, 0], h: hr * 0.88, w: hr * 0.72, top: cap, low: b.head },
+    { c: [H[0] + hr * 1.35, H[1] - hr * 0.1, 0], h: hr * 0.42, w: hr * 0.38, top: b.head, low: b.head },
+  );
+  n.tube(R);
+  const [bl, bt, bc, hook = 0] = b.beak;
+  const bx = H[0] + hr * 1.2;
+  const by = H[1] - hr * 0.12;
+  n.tube(
+    [0, 0.35, 0.7, 0.92, 1].map((u, i) => ({
+      c: [bx + bl * u, by - hook * bl * 0.22 * u * u, 0] as V3,
+      h: bt * [1, 0.8, 0.6, 0.5, 0.08][i],
+      w: bt * [0.8, 0.6, 0.42, 0.3, 0.05][i],
+      top: bc,
+      low: b.pouch ?? bc,
+    })),
+    8,
+  );
+  if (b.pouch)
+    n.tube(
+      [0, 0.3, 0.7, 1].map((u, i) => ({
+        c: [bx - hr * 0.6 + (bl + hr * 0.3) * u * 0.9, by - bt * [0.5, 1.6, 1.1, 0.5][i], 0] as V3,
+        h: bt * [0.6, 1.5, 0.9, 0.1][i],
+        w: bt * [0.5, 0.9, 0.6, 0.1][i],
+        top: b.pouch!,
+        low: b.pouch!,
+      })),
+      8,
+    );
+  for (const s of [1, -1])
+    n.tube(
+      [
+        [-0.006, 0.001],
+        [-0.004, 0.006],
+        [0, 0.0085],
+        [0.004, 0.006],
+        [0.006, 0.001],
+      ].map(([z, r]) => ({
+        c: [H[0] + hr * 0.55, H[1] + hr * 0.28, s * (hr * 0.7 + z)] as V3,
+        h: r,
+        w: 0.0001,
+        top: "#0a0a0a",
+        low: "#0a0a0a",
+      })),
+      8,
+    );
+  if (b.crest) {
+    const i = n.v([H[0] - 0.01, H[1] + hr * 0.7, 0], cap);
+    const j = n.v([H[0] - 0.16, H[1] + hr * 0.4, 0.004], cap);
+    const k = n.v([H[0] - 0.01, H[1] + hr * 0.3, 0], cap);
+    n.I.push(i, j, k);
+  }
   // tail
-  const tb = n.P.length / 3, ty = stand ? -.09 : 0, fork = b.fork ?? 0; for (let i = 0; i <= 5; i++) for (let j = 0; j <= 8; j++) { const u = i / 5, w = j / 4 - 1, len = tail * (1 + (fork > 0 ? (Math.abs(w) - 1) * .65 * fork : (Math.abs(w)) * .45 * fork)), wide = (stand ? .035 : fork > 0 ? .045 + .02 * u : .05 + .09 * u); n.v([-.5 + tail * .92 - len * u * .95 + mid, ty * (.6 + u * .6) + .012, w * wide * (fork > 0 ? 1 + u * .7 : 1)], b.tailColor ?? (u > .5 ? b.back : b.back)); } n.grid(tb, 6, 9);
-  const half = b.span / 2, wx = .16 + mid;
-  if (!stand) for (const s of [1, -1]) for (const side of [1, -1]) { // each wing has an upper and a lower skin
-    const w0 = n.P.length / 3, NS = 18, NC = 8, col = new THREE.Color(), t = new THREE.Color(b.tip); for (let i = 0; i < NS; i++) for (let j = 0; j < NC; j++) { const u = i / (NS - 1), c = j / (NC - 1), hand = Math.max(0, u - .42) / .58, lead = wx + .06 * Math.sin(Math.min(1, u / .42) * Math.PI * .5) - hand * hand * (.10 + .22 * b.point) , ch = b.chord * (u < .42 ? 1 - .12 * u : (1 - .05) * Math.pow(Math.max(0, 1 - Math.pow(hand, 1.4 + (1 - b.point) * 2.6)), .75)) + .004, finger = b.point < .3 && u > .8 && c > .5 ? -.035 * Math.abs(Math.sin(u * 70)) : 0;
-      const z = s * (f * .55 + u * (half - f * .55)), x = lead - c * ch + finger, y = f * .45 + Math.sin(Math.min(1, c * 1.5) * Math.PI) * .018 * (1 - u) * side + side * .004; col.set(side > 0 ? b.back : b.under ?? b.belly); if (side > 0 && c > .72) col.multiplyScalar(.8); if (u > (b.tipAt ?? .9)) col.lerp(t, THREE.MathUtils.smoothstep(u + (c - .5) * .12, b.tipAt ?? .9, (b.tipAt ?? .9) + .05)); n.v([x, y, z], col.clone(), u, s); }
-    if (s * side > 0) n.grid(w0, NS, NC); else for (let i = 0; i < NS - 1; i++) for (let j = 0; j < NC - 1; j++) { const a = w0 + i * NC + j; n.I.push(a, a + 1, a + NC, a + 1, a + NC + 1, a + NC); } }
-  else for (const s of [1, -1]) n.tube([[.20, .3], [.10, .85], [-.05, 1], [-.22, .72], [-.38, .4], [-.52, .06]].map(([x, h], i) => ({ c: [x + mid, .035 + x * .26, s * f * .62 * (i > 3 ? .6 : 1)] as V3, h: f * .72 * h, w: f * .30 * h + .003, top: i > 3 ? b.tip : b.back, low: i > 3 ? b.tip : b.back })), 10);
-  if (b.legs) { const [l, c] = b.legs; for (const s of [1, -1]) { const z = s * f * .4; if (stand) { n.tube([[0, 0], [-.012, .5], [.012, .52], [0, 1]].map(([x, u]) => ({ c: [x + .02, -f * .6 - l * u, z] as V3, h: .001, w: .009, top: c, low: c })), 6); const i = n.v([.10, -f * .6 - l, z + .035], c), j = n.v([.10, -f * .6 - l, z - .035], c), k = n.v([-.01, -f * .6 - l + .006, z], c); n.I.push(i, j, k); for (const d of [-.006, .006]) { const p = [n.v([.02 + d, -f * .5, z], c), n.v([.028 + d, -f * .6 - l, z], c), n.v([.02 - d, -f * .5, z], c)]; n.I.push(...p); } } else if (b.trail) n.tube([0, .5, 1].map(u => ({ c: [-.22 + mid - u * l, -.02, z * .4] as V3, h: .008, w: .008, top: c, low: c })), 6); } }
+  const tb = n.P.length / 3;
+  const ty = stand ? -0.09 : 0;
+  const fork = b.fork ?? 0;
+  for (let i = 0; i <= 5; i++)
+    for (let j = 0; j <= 8; j++) {
+      const u = i / 5;
+      const w = j / 4 - 1;
+      const len = tail * (1 + (fork > 0 ? (Math.abs(w) - 1) * 0.65 * fork : Math.abs(w) * 0.45 * fork));
+      const wide = stand ? 0.035 : fork > 0 ? 0.045 + 0.02 * u : 0.05 + 0.09 * u;
+      n.v(
+        [-0.5 + tail * 0.92 - len * u * 0.95 + mid, ty * (0.6 + u * 0.6) + 0.012, w * wide * (fork > 0 ? 1 + u * 0.7 : 1)],
+        b.tailColor ?? (u > 0.5 ? b.back : b.back),
+      );
+    }
+  n.grid(tb, 6, 9);
+  const half = b.span / 2;
+  const wx = 0.16 + mid;
+  if (!stand)
+    for (const s of [1, -1])
+      for (const side of [1, -1]) {
+        // each wing has an upper and a lower skin
+        const w0 = n.P.length / 3;
+        const NS = 18;
+        const NC = 8;
+        const col = new THREE.Color();
+        const t = new THREE.Color(b.tip);
+        for (let i = 0; i < NS; i++)
+          for (let j = 0; j < NC; j++) {
+            const u = i / (NS - 1);
+            const c = j / (NC - 1);
+            const hand = Math.max(0, u - 0.42) / 0.58;
+            const lead = wx + 0.06 * Math.sin(Math.min(1, u / 0.42) * Math.PI * 0.5) - hand * hand * (0.1 + 0.22 * b.point);
+            const ch =
+              b.chord * (u < 0.42 ? 1 - 0.12 * u : (1 - 0.05) * Math.max(0, 1 - hand ** (1.4 + (1 - b.point) * 2.6)) ** 0.75) + 0.004;
+            const finger = b.point < 0.3 && u > 0.8 && c > 0.5 ? -0.035 * Math.abs(Math.sin(u * 70)) : 0;
+            const z = s * (f * 0.55 + u * (half - f * 0.55));
+            const x = lead - c * ch + finger;
+            const y = f * 0.45 + Math.sin(Math.min(1, c * 1.5) * Math.PI) * 0.018 * (1 - u) * side + side * 0.004;
+            col.set(side > 0 ? b.back : (b.under ?? b.belly));
+            if (side > 0 && c > 0.72) col.multiplyScalar(0.8);
+            if (u > (b.tipAt ?? 0.9))
+              col.lerp(t, THREE.MathUtils.smoothstep(u + (c - 0.5) * 0.12, b.tipAt ?? 0.9, (b.tipAt ?? 0.9) + 0.05));
+            n.v([x, y, z], col.clone(), u, s);
+          }
+        if (s * side > 0) n.grid(w0, NS, NC);
+        else
+          for (let i = 0; i < NS - 1; i++)
+            for (let j = 0; j < NC - 1; j++) {
+              const a = w0 + i * NC + j;
+              n.I.push(a, a + 1, a + NC, a + 1, a + NC + 1, a + NC);
+            }
+      }
+  else
+    for (const s of [1, -1])
+      n.tube(
+        [
+          [0.2, 0.3],
+          [0.1, 0.85],
+          [-0.05, 1],
+          [-0.22, 0.72],
+          [-0.38, 0.4],
+          [-0.52, 0.06],
+        ].map(([x, h], i) => ({
+          c: [x + mid, 0.035 + x * 0.26, s * f * 0.62 * (i > 3 ? 0.6 : 1)] as V3,
+          h: f * 0.72 * h,
+          w: f * 0.3 * h + 0.003,
+          top: i > 3 ? b.tip : b.back,
+          low: i > 3 ? b.tip : b.back,
+        })),
+        10,
+      );
+  if (b.legs) {
+    const [l, c] = b.legs;
+    for (const s of [1, -1]) {
+      const z = s * f * 0.4;
+      if (stand) {
+        n.tube(
+          [
+            [0, 0],
+            [-0.012, 0.5],
+            [0.012, 0.52],
+            [0, 1],
+          ].map(([x, u]) => ({ c: [x + 0.02, -f * 0.6 - l * u, z] as V3, h: 0.001, w: 0.009, top: c, low: c })),
+          6,
+        );
+        const i = n.v([0.1, -f * 0.6 - l, z + 0.035], c);
+        const j = n.v([0.1, -f * 0.6 - l, z - 0.035], c);
+        const k = n.v([-0.01, -f * 0.6 - l + 0.006, z], c);
+        n.I.push(i, j, k);
+        for (const d of [-0.006, 0.006]) {
+          const p = [n.v([0.02 + d, -f * 0.5, z], c), n.v([0.028 + d, -f * 0.6 - l, z], c), n.v([0.02 - d, -f * 0.5, z], c)];
+          n.I.push(...p);
+        }
+      } else if (b.trail)
+        n.tube(
+          [0, 0.5, 1].map((u) => ({ c: [-0.22 + mid - u * l, -0.02, z * 0.4] as V3, h: 0.008, w: 0.008, top: c, low: c })),
+          6,
+        );
+    }
+  }
   return n.geometry();
 }
 /** aFly: phase of the beat, strength of the beat, how far the wings are raised in a glide, pecking. */
 export function birdMaterial() {
-  return patch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .75, side: THREE.DoubleSide, envMapIntensity: .35 }), { key: 'bird', vertexHead: 'attribute vec2 aWing; attribute vec4 aFly; varying vec3 vBP;',
+  return patch(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75, side: THREE.DoubleSide, envMapIntensity: 0.35 }), {
+    key: "bird",
+    vertexHead: "attribute vec2 aWing; attribute vec4 aFly; varying vec3 vBP;",
     vertex: `vBP = position; if(aWing.x > 0.){ float u = aWing.x, s = aWing.y, in1 = min(u,.42), out1 = max(u-.42,0.), L = abs(position.z)/max(u,.02), a = aFly.y*(sin(aFly.x)*.62+.10) + aFly.z, b = a - aFly.y*.75*cos(aFly.x) - aFly.z*1.5; transformed.y += L*(sin(a)*in1 + sin(b)*out1); transformed.z = s*L*(cos(a)*in1 + cos(b)*out1); transformed.x -= aFly.y*out1*.16*(1.+cos(aFly.x)); }
       if(aFly.w > 0. && position.x > .14){ float k = aFly.w*smoothstep(.14,.36,position.x), c = cos(k*1.5), q = sin(k*1.5); vec2 o = vec2(.10,-.02), d = transformed.xy-o; transformed.xy = o + vec2(d.x*c+d.y*q, d.y*c-d.x*q); }`,
-    fragmentHead: `varying vec3 vBP; ${NOISE}`, color: 'diffuseColor.rgb *= .84+.30*n3(vec3(vBP.x*26., vBP.y*60., vBP.z*(abs(vBP.z) > .12 ? 48. : 60.))) ;', emissive: 'totalEmissiveRadiance += diffuseColor.rgb*.2;' });
+    fragmentHead: `varying vec3 vBP; ${NOISE}`,
+    color: "diffuseColor.rgb *= .84+.30*n3(vec3(vBP.x*26., vBP.y*60., vBP.z*(abs(vBP.z) > .12 ? 48. : 60.))) ;",
+    emissive: "totalEmissiveRadiance += diffuseColor.rgb*.2;",
+  });
 }
