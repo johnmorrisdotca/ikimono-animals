@@ -118,7 +118,7 @@
     "preview": "node scripts/serve.mjs 8500",
     "angles": "vite",
     "lint": "biome lint .",
-    "typecheck": "tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json",
+    "typecheck": "pnpm build && tsc -p tsconfig.check.json && tsc -p tsconfig.tools.json",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:package": "node scripts/check-package.ts",
