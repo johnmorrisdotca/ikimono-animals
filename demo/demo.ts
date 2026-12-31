@@ -1,167 +1,213 @@
-import "@johnmorrisdotca/kazoku-ui/page-frame/define";
-import "@johnmorrisdotca/kazoku-ui/language-picker/define";
-import "@johnmorrisdotca/kazoku-ui/theme-switch/define";
 import "@johnmorrisdotca/kazoku-ui/embed-panel/define";
-import type { EmbedPanelElement } from "@johnmorrisdotca/kazoku-ui/embed-panel/element";
-import { ANIMALS, type Animal, animal, search } from "../src/index.ts";
-import { setAssetBase } from "../src/three.ts";
-import { Stage } from "./stage.ts";
-import { snippet } from "./snippets.ts";
-import { type Language, say } from "./words.ts";
+import "@johnmorrisdotca/kazoku-ui/view-controls/define";
+import { ANIMALS, type Animal, animal } from "../src/index.ts";
+import { type IkimonoAnimal, setAssetBase, type View } from "../src/element.ts";
+import { type Background, type Choice, embedCode, readChoice, sceneCode, writeChoice } from "./code.ts";
+import { creditsOf, factsOf, lengthOf, rowsOf } from "./facts.ts";
+import { filterBar, kindOf, nameOf } from "./filters.ts";
+import { type Language, type Word, WORDS } from "./words.ts";
 
-const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const files = new URL("assets/", document.baseURI).href;
-setAssetBase(files);
-const lang = (): Language => (document.documentElement.lang.startsWith("ja") ? "ja" : "en");
-const box = $<HTMLInputElement>("search");
-const list = $("list");
-const stage = new Stage($("stage"));
-const panel = $<EmbedPanelElement>("use");
-let group = "";
-let now: Animal = animal(new URLSearchParams(location.search).get("animal") ?? "") ?? ANIMALS[0];
-const nameOf = (a: Animal) => (lang() === "ja" ? (a.name.ja ?? a.latin) : a.name.en);
-function link(href: string, text: string) {
-  const a = document.createElement("a");
-  a.href = href;
-  a.textContent = text;
-  a.rel = "noopener";
-  return a;
-}
-function button(text: string, press: () => void) {
-  const b = document.createElement("button");
-  b.type = "button";
-  b.className = "fam-button";
-  b.textContent = text;
-  b.addEventListener("click", press);
-  return b;
-}
+declare const __VERSION__: string;
+declare const familyLanguage: (options: { id: string; words: typeof WORDS; onChange: (lang: Language) => void }) => { lang: Language };
 
-function drawList() {
-  const L = lang();
-  const found = search(box.value).filter((a) => !group || a.group.en === group);
-  $("count").textContent = found.length ? say(L, "count", { n: found.length }) : say(L, "none");
-  list.replaceChildren(
-    ...found.map((a) => {
-      const li = document.createElement("li");
-      const b = button("", () => {
-        void show(a);
-      });
-      const img = document.createElement("img");
-      img.src = `${files}fish/${a.id}.webp`;
-      img.alt = "";
-      img.loading = "lazy";
-      img.width = 84;
-      img.height = 62;
-      img.onerror = () => {
-        img.hidden = true;
-      };
-      b.append(img, nameOf(a));
-      b.dataset.id = a.id;
-      if (a.id === now.id) b.setAttribute("aria-current", "true");
-      li.append(b);
-      return li;
-    }),
-  );
-}
-function drawGroups() {
-  const L = lang();
-  const all = [...new Map(ANIMALS.map((a) => [a.group.en, a.group])).values()].sort((a, b) => a[L].localeCompare(b[L], L));
-  $("groups").replaceChildren(
-    ...[{ en: "", ja: "" }, ...all].map((g) => {
-      const b = button(g.en ? g[L] : say(L, "all"), () => {
-        group = g.en;
-        drawGroups();
-        drawList();
-      });
-      b.setAttribute("aria-pressed", String(group === g.en));
-      return b;
-    }),
-  );
-}
-function drawFacts() {
-  const L = lang();
-  const f = now.facts;
-  const rows: [string, string, string?][] = [[say(L, "kind"), now.group[L]]];
-  const cm = (n: number) => (n >= 100 ? `${+(n / 100).toFixed(2)} m` : `${n} cm`);
-  if (f.longest)
-    rows.push([say(L, "longest"), cm(f.longest.value) + (f.longest.measure ? ` (${say(L, f.longest.measure)})` : ""), f.longest.source]);
-  if (f.wingspan) rows.push([say(L, "wingspan"), cm(f.wingspan.value), f.wingspan.source]);
-  if (f.depth) rows.push([say(L, "depth"), `${f.depth.value.join(" – ")} m`, f.depth.source]);
-  if (f.temperature) rows.push([say(L, "temperature"), `${f.temperature.value.join(" – ")} °C`, f.temperature.source]);
-  if (f.oldest) rows.push([say(L, "oldest"), say(L, "years", { n: f.oldest.value }), f.oldest.source]);
-  if (now.part) rows.push([say(L, "part"), say(L, now.part)]);
-  if (f.status) rows.push([say(L, "status"), `${say(L, f.status.value)} (${f.status.read})`, f.status.source]);
-  $("name").textContent = nameOf(now);
-  $("latin").textContent = now.latin;
-  $("stage").setAttribute("aria-label", nameOf(now));
-  panel.update();
-  $("facts").replaceChildren(
-    ...rows.flatMap(([k, v, s]) => {
-      const t = document.createElement("dt");
-      const d = document.createElement("dd");
-      t.textContent = k;
-      d.append(v);
-      if (s) d.append(" ", link(s, say(L, "source")));
-      return [t, d];
-    }),
-  );
-  const c = $("credit");
-  c.replaceChildren();
-  if (!now.credits.length) c.textContent = say(L, "drawn");
-  else
-    for (const x of now.credits)
-      c.append(
-        `${say(L, "picture")} `,
-        link(x.url, new URL(x.url).hostname),
-        x.by ? ` ${say(L, "by", { who: x.by })}` : "",
-        ` (${x.licence}). `,
-      );
-}
-function drawBar() {
-  const L = lang();
-  $("use-title").textContent = say(L, "use");
-  $("groups").setAttribute("aria-label", say(L, "kind"));
-  $("play").textContent = say(L, stage.playing ? "play" : "paused");
-  $("startle").textContent = say(L, "startle");
-  $("search-label").textContent = say(L, "search");
-}
-async function show(a: Animal) {
-  now = a;
-  const u = new URL(location.href);
-  u.searchParams.set("animal", a.id);
-  history.replaceState(null, "", u);
-  for (const b of list.querySelectorAll("button")) b.toggleAttribute("aria-current", b.dataset.id === a.id);
-  list.querySelector(`[data-id="${a.id}"]`)?.setAttribute("aria-current", "true");
-  drawFacts();
-  if (await stage.show(a.id)) $("stage").dataset.shows = a.id;
-}
-panel.generate = ({ kind, size }) => snippet(kind, now.id, size, lang());
-panel.preview = () => {
-  const p = document.createElement("img");
-  p.src = `${files}fish/${now.id}.webp`;
-  p.alt = nameOf(now);
-  p.style.maxWidth = "100%";
-  return p;
+const byId = <T extends HTMLElement = HTMLElement>(id: string): T => document.getElementById(id) as T;
+const pressed = (group: string, value: string): void => {
+  for (const button of byId(group).querySelectorAll<HTMLButtonElement>("button"))
+    button.setAttribute("aria-pressed", String((button.dataset.value ?? "") === value));
 };
-const draw = () => {
-  drawGroups();
-  drawList();
-  drawFacts();
-  drawBar();
-};
-box.addEventListener("input", drawList);
-$("play").addEventListener("click", () => {
-  stage.play(!stage.playing);
-  drawBar();
-});
-$("startle").addEventListener("click", () => {
-  if (!stage.playing) {
-    stage.play(true);
-    drawBar();
+const asset = (path: string): string => new URL(`assets/${path}`, document.baseURI).href;
+setAssetBase(asset(""));
+
+const ids = ANIMALS.map((one) => one.id);
+// An animal has an address of its own, manta/, and every page of the site can be opened under one.
+const inPath = (): string | undefined => location.pathname.split("/").findLast((part) => ids.includes(part));
+let choice: Choice = { ...readChoice(location.search, ids), ...(inPath() && { id: inPath()! }) };
+let lang: Language = "en";
+const word = (key: Word): string => WORDS[lang][key];
+const chosen = (): Animal => animal(choice.id)!;
+
+// The living animal, and the family's controls to turn it.
+const scene = byId<IkimonoAnimal>("scene");
+const controls = byId("turn") as HTMLElement & { front(): void; fit(): void; state: View };
+controls.addEventListener("kazoku-viewchange", (event) => scene.drive((event as CustomEvent<View>).detail));
+scene.addEventListener("ikimono-show", () => (byId("no3d").hidden = true));
+scene.addEventListener("ikimono-error", () => (byId("no3d").hidden = false));
+
+const slider = byId<HTMLInputElement>("count");
+const isPet = (): boolean => kindOf(chosen()) === "land";
+function settings(): void {
+  const { count, background } = choice;
+  byId("play").textContent = word(scene.playing ? "pause" : "play");
+  byId("many").hidden = isPet();
+  slider.value = String(count ?? 1);
+  byId("count-now").textContent = slider.value;
+  pressed("grounds", background ?? "");
+}
+function keepAddress(): void {
+  const address = new URL(`${choice.id}/`, document.baseURI);
+  address.search = location.search;
+  address.searchParams.delete("animal");
+  writeChoice(address.searchParams, choice);
+  history.replaceState(history.state, "", address);
+}
+/** Puts what was chosen on the element. An attribute that did not change starts nothing. */
+function present(): void {
+  const { id, count, background } = choice;
+  const wanted = { animal: id, count: isPet() ? undefined : count, background, label: nameOf(chosen(), lang) };
+  for (const [name, value] of Object.entries(wanted)) {
+    if (value === undefined) scene.removeAttribute(name);
+    else if (scene.getAttribute(name) !== String(value)) scene.setAttribute(name, String(value));
   }
-  stage.startle();
+  const kind = kindOf(chosen());
+  const code = sceneCode(choice, kind === "land" ? "looks" : kind === "air" ? "flies" : "swims");
+  byId("import").textContent = code;
+  byId("copy").setAttribute("data-family-copy", code);
+  settings();
+}
+const change = (next: Partial<Choice>): void => {
+  choice = { ...choice, ...next };
+  present();
+  keepAddress();
+};
+byId("play").addEventListener("click", () => {
+  if (scene.playing) scene.pause();
+  else scene.play();
+  settings();
 });
-new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-if (matchMedia("(prefers-reduced-motion: reduce)").matches) stage.playing = false;
-draw();
-void show(now);
+byId("startle").addEventListener("click", () => {
+  scene.startle();
+  settings();
+});
+byId("reset").addEventListener("click", () => {
+  controls.front();
+  controls.fit();
+  change({ count: undefined, background: undefined });
+});
+slider.addEventListener("input", () => change({ count: slider.value === "1" ? undefined : Number(slider.value) }));
+for (const button of byId("grounds").querySelectorAll<HTMLButtonElement>("button"))
+  button.addEventListener("click", () => change({ background: (button.dataset.value || undefined) as Background | undefined }));
+
+// The chooser: its cards scroll inside their own block, and the page stays where it is.
+const grid = byId("cards");
+const cards = [...grid.querySelectorAll<HTMLButtonElement>("button")];
+const cardById = new Map(cards.map((card) => [card.dataset.value!, card]));
+let visible = cards;
+// The block's top edge always falls between two rows. Near the end of the list, room is added below so that it still can.
+const bringIntoView = (): void => {
+  const card = cardById.get(choice.id)!;
+  if (card.hidden || !grid.clientHeight) return;
+  grid.style.paddingBottom = "";
+  const edge = visible[0].offsetTop;
+  const least = card.offsetTop + card.offsetHeight + edge - grid.clientHeight;
+  const top = least <= 0 ? 0 : (visible.find((one) => one.offsetTop - edge >= least) ?? card).offsetTop - edge;
+  const room = grid.scrollHeight - grid.clientHeight;
+  if (top > room) grid.style.paddingBottom = `${edge + top - room}px`;
+  grid.scrollTop = top;
+};
+new ResizeObserver(bringIntoView).observe(grid);
+
+function facts(): void {
+  const one = chosen();
+  const figures = factsOf(one, lang);
+  const longest = one.facts.longest?.value;
+  byId("facts-name").textContent = nameOf(one, lang);
+  byId("summary").textContent = [one.latin, one.group[lang], longest && lengthOf(longest)].filter(Boolean).join(" · ");
+  byId("facts").replaceChildren(
+    ...rowsOf([
+      { label: word("latin"), text: one.latin },
+      { label: word("group"), text: one.group[lang] },
+      ...(one.part ? [{ label: word("part"), text: word(one.part) }] : []),
+      ...(figures.length ? figures : [{ label: word("longest"), text: word("noFacts") }]),
+      ...creditsOf(one, lang),
+    ]),
+  );
+}
+function choose(id: string): void {
+  choice = { ...choice, id };
+  for (const card of cards) card.setAttribute("aria-pressed", String(card.dataset.value === id));
+  bringIntoView();
+  present();
+  facts();
+}
+for (const card of cards)
+  card.addEventListener("click", () => {
+    choose(card.dataset.value!);
+    keepAddress();
+  });
+
+const bar = filterBar((results) => {
+  visible = results.map((one) => cardById.get(one.id)!);
+  const shown = new Set(visible);
+  for (const card of cards) card.hidden = !shown.has(card);
+  grid.append(...visible);
+  grid.style.paddingBottom = "";
+  grid.scrollTop = 0;
+  grid.closest("aside")!.hidden = !results.length;
+  bringIntoView();
+});
+addEventListener(
+  "popstate",
+  () => {
+    choice = { ...readChoice(location.search, ids), id: inPath() ?? choice.id };
+    bar.restore();
+    choose(choice.id);
+  },
+  true,
+);
+document.addEventListener("family-tab", (event) => {
+  if ((event as CustomEvent<{ tab: string }>).detail.tab === "browse" && !inPath()) keepAddress();
+});
+
+function sources(): void {
+  byId("source-cards").replaceChildren(
+    ...ANIMALS.map((one) => {
+      const card = Object.assign(document.createElement("article"), { className: "fam-panel" });
+      const list = document.createElement("dl");
+      list.append(...rowsOf([...creditsOf(one, lang), ...factsOf(one, lang)]));
+      card.append(Object.assign(document.createElement("h3"), { textContent: nameOf(one, lang) }), list);
+      return card;
+    }),
+  );
+}
+
+// The embed panel on the "use" tab.
+interface Context {
+  kind: string;
+  size: number;
+  preview: boolean;
+}
+type Credits = (string | { text: string; href: string })[];
+const panel = byId("panel") as HTMLElement & {
+  items: { id: string; label: string }[];
+  value: string;
+  openHref: string;
+  credits: () => Credits;
+  generate: (context: Context) => string;
+  preview: (context: Context) => Node;
+  update(): void;
+};
+const picked = (): Choice => (panel.value && panel.value !== choice.id ? { id: panel.value } : choice);
+panel.generate = ({ kind, size, preview }) => embedCode(kind, picked(), size, __VERSION__, preview ? "" : undefined);
+panel.preview = ({ size }) =>
+  Object.assign(new Image(size, Math.round(size * 0.75)), { src: asset(`fish/${picked().id}.webp`), alt: "", className: "preview" });
+panel.credits = () =>
+  creditsOf(animal(picked().id)!, lang).flatMap(({ text, link }) => [
+    text,
+    ...(link ? [" · ", { text: link.text, href: link.href }] : []),
+    " ",
+  ]);
+panel.addEventListener("kazoku-embedchange", () => {
+  panel.openHref = `embed.html?animal=${picked().id}`;
+});
+
+function words(next: Language): void {
+  lang = next;
+  for (const card of cards) card.querySelector(".card-name")!.textContent = nameOf(animal(card.dataset.value!)!, lang);
+  bar.language(lang);
+  panel.items = ANIMALS.map((one) => ({ id: one.id, label: nameOf(one, lang) }));
+  choose(choice.id);
+  sources();
+}
+words(familyLanguage({ id: "ikimono-animals", words: WORDS, onChange: words }).lang);
+panel.value = choice.id;
+panel.openHref = `embed.html?animal=${choice.id}`;

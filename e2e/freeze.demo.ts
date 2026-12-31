@@ -2,7 +2,8 @@
 import { COUNT_SCRIPT, canvasSize, gpuObjects, readCounts } from "@johnmorrisdotca/kazoku-ui/testing";
 import { expect, type Page, test } from "@playwright/test";
 
-const shows = (page: Page, id: string) => expect(page.locator("#stage")).toHaveAttribute("data-shows", id, { timeout: 60_000 });
+const shows = (page: Page, id: string) =>
+  expect(page.locator(`ikimono-animal[data-view="3d"][data-shows="${id}"]`)).toBeAttached({ timeout: 60_000 });
 const drew = async (page: Page, ms: number) => {
   const a = await readCounts(page);
   await page.waitForTimeout(ms);
@@ -45,7 +46,7 @@ test("changing animals gives back what they took", async ({ page }) => {
   await shows(page, "clownfish");
   const round = async () => {
     for (const id of ["bluetang", "greatwhite", "hermitcrab", "clownfish"]) {
-      await page.locator(`#list [data-id="${id}"]`).click();
+      await page.locator(`#cards [data-value="${id}"]`).evaluate((card: HTMLButtonElement) => card.click());
       await shows(page, id);
     }
     await page.waitForTimeout(400);

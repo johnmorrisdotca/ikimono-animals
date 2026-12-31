@@ -1,7 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test } from "vitest";
-import { say } from "../demo/words.ts";
 import { ANIMALS, animal, search } from "../src/index.ts";
 import { pictured, ROOT } from "./files.ts";
 
@@ -57,10 +56,6 @@ test("search reads English, Japanese, Latin and hiragana", () => {
 test("one animal by its id", () => {
   expect(animal("manta")?.latin).toMatch(/^Mobula/);
   expect(animal("toString")).toBeUndefined();
-});
-test("the demo has its words in both languages", () => {
-  expect(say("ja", "count", { n: 3 })).toBe("3種類");
-  expect(say("en", "count", { n: 3 })).toBe("3 animals");
 });
 test("the core needs neither three.js nor a browser", () => {
   const seen = execFileSync(

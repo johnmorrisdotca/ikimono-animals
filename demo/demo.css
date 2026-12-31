@@ -1,140 +1,415 @@
-@import "@johnmorrisdotca/kazoku-ui/family.css";
-body {
-  margin: 0;
+/* What is Ikimono Animals' own on the family's pages. */
+#filter-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
 }
-.top {
+.search-row,
+#active-filters,
+.filter-row > div {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 20px;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 10px 16px;
-  box-sizing: border-box;
+  gap: 6px;
 }
-.top kazoku-page-header {
-  flex: 1 1 260px;
+.search-row {
+  gap: 8px;
+}
+#find {
+  flex: 1 1 18rem;
+}
+#result-count,
+.choice-count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+[aria-pressed="true"] > .choice-count {
+  color: inherit;
+}
+#result-count,
+#none {
+  font-size: 0.88rem;
+}
+#filter-bar .fam-button {
+  padding-inline: 10px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+#filters[aria-expanded="true"] {
+  background: var(--tray);
+}
+#kind {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+#filter-bar #kind button {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr) auto;
+  padding-block: 6px;
+  text-align: left;
+  font-size: 0.9rem;
+}
+#kind .thumb {
+  height: 46px;
+  align-items: center;
+}
+#kind .choice-count {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+#active-filters button {
+  font-size: 0.8rem;
+}
+#filter-panel {
+  display: grid;
+  gap: 9px;
+  padding: 10px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.filter-row {
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 8px;
+}
+.filter-row .fam-label {
+  display: flex;
+  align-items: center;
+  min-height: var(--control-height);
+  font-size: 0.78rem;
+}
+@media (max-width: 900px) {
+  #filter-bar #kind button:first-child {
+    grid-column: 1 / -1;
+  }
+  #kind {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filter-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .filter-row .fam-label {
+    min-height: 0;
+  }
+}
+@media (max-width: 640px) {
+  #filter-bar {
+    --control-height: 44px;
+  }
+  #find {
+    flex-basis: 100%;
+  }
+  #result-count {
+    flex: 1;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  #none {
+    order: 1;
+    flex-basis: 100%;
+  }
+  #filter-bar #kind button {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 0 5px;
+    padding-inline: 6px;
+    font-size: 0.8rem;
+  }
+  #kind .thumb {
+    grid-row: span 2;
+    height: 40px;
+  }
+  #kind .choice-count {
+    align-self: start;
+  }
+  #filter-bar .fam-button {
+    padding-inline: 8px;
+  }
+}
+
+/* Browse: the chosen animal large, and beside it (under it on a phone) a block of the same height to choose from. */
+.browse {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.browse:has(.chooser[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.browse > .fam-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+#scene {
+  height: clamp(320px, 100vh - 460px, 640px);
+  aspect-ratio: auto;
+  border-radius: 10px;
+}
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+}
+.caption h3 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+.caption p {
+  margin: 0;
 }
 .tools {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 152px;
+}
+.tools .fam-fine {
+  margin: 0;
+}
+.settings,
+.ground {
+  display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  align-items: center;
+  gap: 8px 14px;
 }
-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
-  gap: 20px;
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 16px 24px;
-  box-sizing: border-box;
+.ground {
+  gap: 6px 10px;
 }
-.look,
-.pick {
-  min-width: 0;
+.settings .fam-actions {
+  margin: 0;
 }
-.use {
-  grid-column: 1 / -1;
-  min-width: 0;
+#play {
+  min-width: 5.5rem;
 }
-.use h2 {
-  font-size: 1.2rem;
-}
-#stage {
-  height: min(56vh, 560px);
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: #0f5670;
-}
-#stage canvas {
-  display: block;
-}
-.bar {
+/* The slider as the family draws it. */
+.slide {
   display: flex;
+  flex: 1;
+  align-items: center;
   gap: 8px;
-  margin: 10px 0;
+  min-width: 220px;
 }
-.bar button {
-  min-height: 44px;
-}
-#name {
-  margin: 8px 0 0;
-  font-size: 1.6rem;
-}
-#latin {
-  margin: 2px 0 10px;
-  font-style: italic;
-}
-#facts {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 4px 16px;
-  margin: 0;
-}
-#facts dd {
-  margin: 0;
-}
-a {
-  color: inherit;
-}
-#search {
-  box-sizing: border-box;
-  width: 100%;
-  min-height: 44px;
-  margin: 6px 0 10px;
-  padding: 0 12px;
-  border: 1px solid var(--muted);
-  border-radius: var(--control-radius);
-  background: var(--surface);
-  color: inherit;
-  font: inherit;
-  font-size: 1rem;
-}
-#groups {
-  display: flex;
-  gap: 6px;
-  overflow-x: auto;
-  min-width: 0;
-  margin: 0;
-  padding: 2px 2px 8px;
-  border: 0;
-}
-#groups button {
-  flex: none;
-  min-height: 44px;
-}
-#list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-  gap: 8px;
-  max-height: 540px;
-  overflow-y: auto;
-  margin: 0;
-  padding: 3px;
-  list-style: none;
-}
-#list button {
-  display: grid;
-  justify-items: center;
-  gap: 6px;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-}
-#list img {
-  object-fit: contain;
-}
-#list img[hidden] {
+.slide[hidden] {
   display: none;
 }
-@media (max-width: 800px) {
-  main {
+.slide input {
+  flex: 1;
+  min-width: 0;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 30px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.slide input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+.slide input::-moz-range-track {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--rule);
+}
+.slide input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 50%;
+  background: var(--on);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+.slide input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--on);
+  border: 3px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--ink);
+}
+#count-now {
+  min-width: 1.6em;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The chooser takes no height of its own on a desk: it is as tall as the picture beside it, and its cards scroll. */
+.chooser {
+  contain: size;
+}
+.chooser h3 {
+  margin: 0;
+}
+.cards {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: max-content;
+  align-content: start;
+  gap: 6px;
+  padding: 3px;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 3px;
+}
+.cards button {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: end;
+  gap: 3px;
+  padding: 8px 4px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  scroll-snap-align: start;
+}
+.cards button[hidden] {
+  display: none;
+}
+.cards button[aria-pressed="true"] {
+  border-color: var(--on);
+  box-shadow: inset 0 0 0 2px var(--on);
+}
+.thumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 62px;
+}
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.card-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.chosen {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.chosen > .fam-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+.chosen h3,
+.sources h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+@media (max-width: 760px) {
+  .browse,
+  .chosen {
     grid-template-columns: minmax(0, 1fr);
   }
-  #stage {
-    height: 44vh;
+  #scene {
+    height: 320px;
   }
-  #list {
-    max-height: none;
+  .chooser {
+    contain: none;
+    height: 460px;
+  }
+}
+
+.facts,
+.sources dl {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+.facts > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  gap: 8px;
+}
+.facts dt,
+.sources dt {
+  color: var(--muted);
+}
+.facts dd,
+.sources dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.facts small,
+.sources small {
+  display: block;
+  color: var(--muted);
+}
+pre {
+  margin: 0;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  white-space: pre-wrap;
+  font-size: 0.78rem;
+}
+pre code {
+  font-size: inherit;
+  background: none;
+  padding: 0;
+}
+.sources {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+.sources > .fam-panel {
+  margin: 0;
+  align-content: start;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 220px;
+}
+.preview {
+  object-fit: contain;
+}
+@media (max-width: 560px) {
+  .facts > div {
+    grid-template-columns: 7.5rem minmax(0, 1fr);
+  }
+  .ground,
+  #grounds {
+    width: 100%;
+  }
+  #grounds {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  #grounds button {
+    padding-inline: 2px;
+    font-size: 0.8rem;
   }
 }

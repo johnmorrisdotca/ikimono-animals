@@ -1,0 +1,54 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  font:
+    14px / 1.4 system-ui,
+    sans-serif;
+  color: #101d29;
+  background: #f7f4ec;
+}
+main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+}
+ikimono-animal {
+  flex: 1;
+  aspect-ratio: auto;
+}
+.label {
+  position: absolute;
+  z-index: 1;
+  bottom: 6px;
+  left: 8px;
+  max-width: calc(100% - 16px);
+  box-sizing: border-box;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: rgb(0 20 30 / 70%);
+  color: #fff;
+  font-size: 0.75rem;
+}
+.label a {
+  color: inherit;
+}
+h1 {
+  margin: 0;
+  font-size: 0.9rem;
+}
+kazoku-page-credits {
+  padding: 4px 8px 6px;
+  text-align: center;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #f2efe4;
+    background: #1b1d20;
+  }
+}

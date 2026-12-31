@@ -1,36 +1,110 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ikimono Animals · living 3D animals</title>
-<meta name="description" content="244 living 3D animals for three.js, with their swimming, sourced facts and names in English and Japanese.">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./demo.css">
-</head>
-<body>
-<header class="top">
-<kazoku-page-header meta name="Ikimono Animals" name-ja="生き物 Ikimono Animals" what="244 living animals in 3D" what-ja="3Dで動く201の生き物" description="244 living 3D animals for three.js, with their swimming, sourced facts and names in English and Japanese." description-ja="three.jsで動く201の生き物。泳ぎ方、出典つきの事実、英語と日本語の名前つき。">Ikimono Animals 生き物</kazoku-page-header>
-<div class="tools"><kazoku-language-picker address></kazoku-language-picker><kazoku-theme-switch address></kazoku-theme-switch></div>
-</header>
-<main>
-  <section class="look">
-    <div id="stage" role="img" aria-label="Animal"></div>
-    <div class="bar"><button type="button" class="fam-button" id="play">Pause</button><button type="button" class="fam-button" id="startle">Startle it</button></div>
-    <h1 id="name">Clownfish</h1>
-    <p id="latin" lang="la"></p>
-    <dl id="facts"></dl>
-    <p id="credit"></p>
-  </section>
-  <section class="pick">
-    <label for="search" id="search-label">Find an animal</label>
-    <input id="search" type="search" autocomplete="off" spellcheck="false">
-    <fieldset id="groups"></fieldset>
-    <p id="count" role="status"></p>
-    <ul id="list"></ul>
-  </section>
-  <section class="use"><h2 id="use-title">Put it in your page</h2><kazoku-embed-panel id="use" kinds="module react vue svelte angular iframe" sizes="320 480 640" size="480" aspect="0.75" address></kazoku-embed-panel></section>
-</main>
-<kazoku-page-credits credits="Photographs and scans: their makers, CC0 and CC BY 4.0." credits-ja="写真とスキャン：各作者（CC0、CC BY 4.0）。" href="https://github.com/johnmorrisdotca/ikimono-animals/blob/main/CREDITS.md"></kazoku-page-credits>
-<script type="module" src="./demo.ts"></script>
-</body>
+  <head>
+    <!--family:head-->
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="family.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <main>
+      <!--family:header-->
+      <!--family:tabs-->
+      <!--tab:browse-->
+      <h2 class="fam-sr" data-say="choose">Choose an animal</h2>
+      <div id="filter-bar">
+        <div class="search-row">
+          <input class="fam-field" autocomplete="off" type="search" id="find" data-say-label="find" data-say-placeholder="searchExample" aria-label="Search the animals" />
+          <button type="button" class="fam-button" id="filters" aria-controls="filter-panel" aria-expanded="false">Filters</button>
+          <span id="result-count" role="status"></span>
+          <span id="none" hidden data-say="none">No animals match.</span>
+          <button type="button" class="fam-button" id="clear-filters" data-say="clearFilters">Clear</button>
+        </div>
+        <div id="kind" role="group" data-say-label="kind"></div>
+        <div id="active-filters" hidden></div>
+        <div id="filter-panel" hidden>
+          <div class="filter-row" role="group" data-say-label="group">
+            <span class="fam-label" data-say="group">Group</span>
+            <div id="group"></div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="size">
+            <span class="fam-label" data-say="size">Longest</span>
+            <div id="size"></div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="status">
+            <span class="fam-label" data-say="status">Red List</span>
+            <div id="status"></div>
+          </div>
+          <div class="filter-row" role="group" data-say-label="sort">
+            <span class="fam-label" data-say="sort">Sort</span>
+            <div id="sort">
+              <button type="button" class="fam-button" data-value="group" data-say="byGroup">Group</button>
+              <button type="button" class="fam-button" data-value="name" data-say="byName">Name</button>
+              <button type="button" class="fam-button" data-value="size" data-say="bySize">Size</button>
+              <button type="button" class="fam-button" id="reverse"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="browse">
+        <section class="fam-panel stage" aria-labelledby="facts-name">
+          <ikimono-animal id="scene"></ikimono-animal>
+          <div class="caption">
+            <h3 id="facts-name">Clownfish</h3>
+            <p id="summary"></p>
+            <p id="no3d" hidden data-say="no3d">This browser cannot show 3D, so you see the picture.</p>
+          </div>
+          <div class="tools">
+            <kazoku-view-controls id="turn" for="scene" tilt-max="80" zoom-min="0.5" zoom-max="6" layout="compact" zooming="focus"></kazoku-view-controls>
+            <p class="fam-fine" data-say="turnHint">Drag to turn it. Pinch or scroll to zoom. Tap the animal to startle it.</p>
+            <div class="settings">
+              <div class="fam-actions">
+                <button type="button" class="fam-button" id="play"></button>
+                <button type="button" class="fam-button" id="startle" data-say="startle">Startle</button>
+                <button type="button" class="fam-button" id="reset" data-say="reset">Reset</button>
+              </div>
+              <label class="slide" id="many"><span class="fam-label" data-say="howMany">How many</span><input type="range" id="count" min="1" max="{{MOST}}" step="1" /><output id="count-now" for="count">1</output></label>
+              <div class="ground">
+                <span class="fam-label" data-say="background">Background</span>
+                <div class="fam-seg" id="grounds" role="group" data-say-label="background"><button type="button" data-value="" data-say="own">Its own</button><button type="button" data-value="water" data-say="water">Water</button><button type="button" data-value="sky" data-say="sky">Sky</button><button type="button" data-value="room" data-say="room">Room</button><button type="button" data-value="none" data-say="clear">None</button></div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <aside class="fam-panel chooser" aria-labelledby="choose-h">
+          <h3 class="fam-sr" id="choose-h" data-say="choose">Choose an animal</h3>
+          <div class="cards" id="cards" role="group" data-say-label="choose">{{CARDS}}</div>
+        </aside>
+      </div>
+      <div class="chosen">
+        <section class="fam-panel" aria-labelledby="details-h">
+          <h3 id="details-h" data-say="details">Details</h3>
+          <dl class="facts" id="facts"></dl>
+        </section>
+        <section class="fam-panel" aria-labelledby="code-h">
+          <h3 id="code-h" data-say="code">Use it in your code</h3>
+          <pre><code id="import"></code></pre>
+          <div class="fam-actions"><button type="button" class="fam-button" data-primary="true" id="copy" data-family-copy="" data-say="copy">Copy</button></div>
+        </section>
+      </div>
+      <!--tab:sources-->
+      <h2 class="fam-sr" data-say="sourcesTab">Sources</h2>
+      <p data-say="sourcesLede">The photograph or scan each animal is made from, and the page each figure was read on.</p>
+      <div class="sources" id="source-cards"></div>
+      <p class="fam-actions">
+        <a class="fam-button" href="{{REPO}}/blob/main/NOTICE.md" data-say="notice">Notice and licence</a>
+      </p>
+      <!--tab:use-->
+      <p data-say="useLede">Put an animal in your own page.</p>
+      <!--family:install-->
+      <kazoku-embed-panel id="panel" heading kinds="html module react vue angular svelte iframe" sizes="160 240 320 480" size="320" aspect="0.75" docs-href="docs/"></kazoku-embed-panel>
+      <!--/family:tabs-->
+      <!--frame:credits-->
+      <!--family:unreviewed-->
+      <!--family:footer-->
+    </main>
+    <!--family:script-->
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="demo.js"></script>
+  </body>
 </html>
