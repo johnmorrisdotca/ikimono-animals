@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Page, test } from "@playwright/test";
+import { cutOuts } from "./cut-outs.ts";
 
 const shows = (page: Page, id: string) =>
   expect(page.locator(`ikimono-animal[data-view="3d"][data-shows="${id}"]`)).toBeAttached({ timeout: 60_000 });
@@ -18,40 +19,32 @@ test.afterEach(() => {
   expect(wrong).toEqual([]);
 });
 
-test("the cut-outs clear the background and keep the nearby fins and body", async ({ page }) => {
+test("the cut-outs keep their size, opacity and colours", async ({ page }) => {
   await page.goto("/");
-  const samples = [
-    { id: "mayancichlid", clear: [70, 75], keep: [55, 51] },
-    { id: "sheephead", clear: [985, 195], keep: [940, 200] },
-    { id: "yellowlab", clear: [297, 175], keep: [298, 159] },
-    { id: "damsel", clear: [319, 280], keep: [390, 259] },
-    { id: "koi", clear: [160, 132], keep: [160, 119] },
-    { id: "french", clear: [520, 538], keep: [520, 525] },
-    { id: "oscar", clear: [31, 381], keep: [31, 362] },
-    { id: "picasso", clear: [271, 465], keep: [271, 446] },
-    { id: "bannerfish", clear: [140, 124], keep: [140, 104] },
-    { id: "arcticchar", clear: [41, 25], keep: [41, 41] },
-    { id: "sergeant", clear: [71, 223], keep: [94, 222] },
-    { id: "bluemaomao", clear: [83, 165], keep: [106, 165] },
-    { id: "salema", clear: [76, 111], keep: [94, 111] },
-    { id: "gramma", clear: [66, 125], keep: [94, 125] },
-    { id: "napoleon", clear: [727, 374], keep: [727, 352] },
-    { id: "mextetra", clear: [207, 99], keep: [207, 116] },
-  ];
-  for (const sample of samples) {
-    const [background, animal] = await page.evaluate(async ({ id, clear, keep }) => {
-      const picture = new Image();
-      picture.src = `/assets/fish/${id}.webp`;
-      await picture.decode();
-      const canvas = document.createElement("canvas");
-      canvas.width = picture.naturalWidth;
-      canvas.height = picture.naturalHeight;
-      const context = canvas.getContext("2d")!;
+  for (const [id, width, height, digest, grid] of cutOuts) {
+    const actual = await page.evaluate(async (name) => {
+      const response = await fetch(`/assets/fish/${name}.webp`);
+      const file = await response.blob();
+      const hash = await crypto.subtle.digest("SHA-256", await file.arrayBuffer());
+      const picture = await createImageBitmap(file);
+      const { width, height } = picture;
+      const context = new OffscreenCanvas(width, height).getContext("2d")!;
       context.drawImage(picture, 0, 0);
-      return [clear, keep].map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]);
-    }, sample);
-    expect(background, sample.id).toBe(0);
-    expect(animal, sample.id).toBeGreaterThan(240);
+      picture.close();
+      const pixels = new Uint32Array(context.getImageData(0, 0, width, height).data.buffer);
+      const grid = new Uint32Array(12);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const cell = Math.floor((4 * x) / width) + 4 * Math.floor((3 * y) / height);
+          const pixel = pixels[y * width + x];
+          const alpha = pixel >>> 24;
+          // Canvas rounds translucent colours. The file digest covers those too.
+          grid[cell] = Math.imul(grid[cell] ^ (alpha === 255 ? pixel : alpha), 16777619);
+        }
+      }
+      return { width, height, digest: btoa(String.fromCharCode(...new Uint8Array(hash))), grid: Array.from(grid) };
+    }, id);
+    expect(actual, id).toEqual({ width, height, digest, grid });
   }
 });
 test("finds an animal, shows it alive and gives it an address of its own", async ({ page }) => {
