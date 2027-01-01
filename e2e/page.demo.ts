@@ -18,6 +18,42 @@ test.afterEach(() => {
   expect(wrong).toEqual([]);
 });
 
+test("the cut-outs clear the background and keep the nearby fins and body", async ({ page }) => {
+  await page.goto("/");
+  const samples = [
+    { id: "mayancichlid", clear: [70, 75], keep: [55, 51] },
+    { id: "sheephead", clear: [985, 195], keep: [940, 200] },
+    { id: "yellowlab", clear: [297, 175], keep: [298, 159] },
+    { id: "damsel", clear: [319, 280], keep: [390, 259] },
+    { id: "koi", clear: [160, 132], keep: [160, 119] },
+    { id: "french", clear: [520, 538], keep: [520, 525] },
+    { id: "oscar", clear: [31, 381], keep: [31, 362] },
+    { id: "picasso", clear: [271, 465], keep: [271, 446] },
+    { id: "bannerfish", clear: [140, 124], keep: [140, 104] },
+    { id: "arcticchar", clear: [41, 25], keep: [41, 41] },
+    { id: "sergeant", clear: [71, 223], keep: [94, 222] },
+    { id: "bluemaomao", clear: [83, 165], keep: [106, 165] },
+    { id: "salema", clear: [76, 111], keep: [94, 111] },
+    { id: "gramma", clear: [66, 125], keep: [94, 125] },
+    { id: "napoleon", clear: [727, 374], keep: [727, 352] },
+    { id: "mextetra", clear: [207, 99], keep: [207, 116] },
+  ];
+  for (const sample of samples) {
+    const [background, animal] = await page.evaluate(async ({ id, clear, keep }) => {
+      const picture = new Image();
+      picture.src = `/assets/fish/${id}.webp`;
+      await picture.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = picture.naturalWidth;
+      canvas.height = picture.naturalHeight;
+      const context = canvas.getContext("2d")!;
+      context.drawImage(picture, 0, 0);
+      return [clear, keep].map(([x, y]) => context.getImageData(x, y, 1, 1).data[3]);
+    }, sample);
+    expect(background, sample.id).toBe(0);
+    expect(animal, sample.id).toBeGreaterThan(240);
+  }
+});
 test("finds an animal, shows it alive and gives it an address of its own", async ({ page }) => {
   await page.goto("/");
   await shows(page, "clownfish");
