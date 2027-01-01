@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.1.1] - 2027-01-01
+
+- Cleaner pictures of 20 fish: leftover background is gone, and the fins and colours are whole.
+
+- 20種類の魚の写真をきれいにしました。残っていた背景を消し、ひれや色を元どおりにしました。
+
 ## [0.1.0] - 2026-12-31
 
 - 244 animals in 3D that move: fish, sharks, whales, penguins, octopuses, crabs, birds, insects and pets. They began in an aquarium app.

@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/ikimono-animals",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Ikimono Animals 生き物 — animals in 3D that move: 244 fish, sharks, whales, penguins, crabs, birds and pets for three.js or as one HTML tag, each with sourced facts and names in English and Japanese.",
   "keywords": [
     "animals",
